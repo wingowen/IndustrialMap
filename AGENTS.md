@@ -1,6 +1,6 @@
 # AGENTS.md · 工业地图（IndustrialMap）
 
-本仓库是产业链图谱与个股研究报告的**唯一发布源**。任何 agent 处理本仓库前先读本文件；目录约定、页面结构、写作口径都以这里为准。改动合并到 `main` 后，Netlify 自动部署，线上地址形如 `https://<site>.netlify.app/stocks/<slug>/`。
+本仓库是产业链图谱与个股研究报告的**唯一发布源**。任何 agent 处理本仓库前先读本文件；目录约定、页面结构、写作口径都以这里为准。改动合并到 `main` 后，Netlify 自动部署，线上地址 `https://wingo-industry-map.netlify.app/stocks/<slug>/`。
 
 ## 1. 目录结构与 URL 约定
 
@@ -62,7 +62,7 @@
 
 ## 6. 部署与维护
 
-- 托管：Netlify，`publish = "."`，无构建步骤，监听 `main`。
+- 托管：Netlify 站点 `wingo-industry-map`（https://wingo-industry-map.netlify.app/），`publish = "."`，无构建步骤，监听 `main`；push 后约 1 分钟自动生效。
 - 本地预览：`python3 -m http.server 8000` 后访问 `http://localhost:8000/`。
 - 提交信息用中文，格式 `新增：<公司>报告` / `更新：<行业>图谱` / `修正：<具体点>`。
 - 图谱是长期资产：**只增不删**；过时结论标「已失效」并保留原因与失效日期。
