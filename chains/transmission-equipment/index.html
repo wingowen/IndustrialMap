@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>输配电设备产业链图谱</title>
+<style>
+:root{--ink:#101827;--muted:#5f6b7a;--line:#e3e7ed;--bg:#f3f5f8;--navy:#12263f;--gold:#c19a5b;--red:#a8232c;--green:#1d6f55;--c1:#6b7f95;--c2:#1b3557;--c3:#2f6f6a;--c4:#8a6528;--c5:#4a5f8a;}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6;}
+.wrap{max-width:1440px;margin:0 auto;}
+.hero{background:linear-gradient(135deg,#0d1c30,#16304f 60%,#1c3d63);color:#fff;padding:26px 34px 20px;position:relative;overflow:hidden;}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:52px 52px;mask-image:linear-gradient(to bottom,rgba(0,0,0,.5),transparent 75%);}
+.hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;flex-wrap:wrap;position:relative;z-index:2;}
+.eyebrow{font-size:10.5px;letter-spacing:.2em;color:#c8b189;margin-bottom:7px;}
+h1{font-family:"Noto Serif SC","Songti SC","SimSun",serif;font-weight:900;font-size:28px;margin:0 0 5px;}
+.sub{font-size:12.5px;color:#b9c7da;}
+.acts{display:flex;gap:9px;align-items:center;flex-wrap:wrap;}
+.btn{display:inline-flex;align-items:center;gap:5px;padding:8px 13px;border-radius:3px;font-size:12px;text-decoration:none;border:1px solid rgba(255,255,255,.25);color:#e8eff8;background:rgba(255,255,255,.06);}
+.btn:hover{background:rgba(255,255,255,.13);}
+.btn.gold{background:#c19a5b;border-color:#c19a5b;color:#1b1205;font-weight:500;}
+.search{position:relative;z-index:2;margin-top:14px;max-width:440px;}
+.search input{width:100%;padding:9px 12px 9px 34px;border-radius:3px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.10);color:#fff;font-size:12.5px;outline:none;}
+.search input::placeholder{color:#9fb0c6;}
+.search .ico{position:absolute;left:11px;top:8px;color:#9fb0c6;font-size:13px;}
+.stats{display:flex;gap:22px;margin-top:12px;font-size:11.5px;color:#aebdd0;position:relative;z-index:2;flex-wrap:wrap;}
+.stats b{color:#fff;font-size:14px;margin-right:3px;}
+.tabs{display:flex;gap:2px;background:#fff;border-bottom:1px solid var(--line);padding:0 24px;position:sticky;top:42px;z-index:20;}
+.tab{padding:11px 14px;font-size:12.5px;color:#5f6b7a;background:none;border:none;border-bottom:2px solid transparent;cursor:pointer;}
+.tab:hover{color:var(--navy);}
+.tab.on{color:var(--navy);font-weight:700;border-bottom-color:var(--gold);}
+.legend{display:flex;gap:7px;flex-wrap:wrap;align-items:center;padding:11px 34px;background:#fff;border-bottom:1px solid var(--line);font-size:11px;color:var(--muted);}
+.legend .lab{margin-right:3px;color:#3d4755;}
+.relbadge{display:inline-block;padding:1px 6px;border-radius:2px;font-size:10px;line-height:1.7;white-space:nowrap;}
+.r-self{background:#f5eddc;color:#8a6528;}
+.r-comp{background:#fbecec;color:#8f2a32;}
+.r-peer{background:#efeaf7;color:#5b3f86;}
+.r-up{background:#eef1f5;color:#4b5664;}
+.r-cust{background:#e9f1f8;color:#26567f;}
+.r-comp2{background:#e9f4ee;color:#1d6f55;}
+.r-sub{background:#fdf2e3;color:#8a5a1f;}
+.view{display:none;}
+.view.on{display:block;}
+.board-wrap{padding:18px 20px 6px;overflow-x:auto;}
+.board{display:flex;align-items:stretch;min-width:1260px;}
+.col{flex:1;min-width:214px;display:flex;flex-direction:column;gap:9px;}
+.arrow{width:30px;display:flex;align-items:center;justify-content:center;color:#a9b5c4;font-size:16px;flex:0 0 30px;}
+.col-head{background:#fff;border-top:4px solid var(--cc);padding:9px 11px 8px;box-shadow:0 1px 2px rgba(16,24,39,.05);}
+.col-no{font-size:9.5px;letter-spacing:.18em;color:var(--cc);font-weight:700;}
+.col-title{font-size:15px;font-weight:700;color:var(--navy);margin:1px 0 0;font-family:"Noto Serif SC","Songti SC","SimSun",serif;}
+.col-sub{font-size:10.5px;color:var(--muted);margin-top:2px;line-height:1.5;}
+.node{background:#fff;border:1px solid var(--line);border-left:4px solid var(--cc);padding:9px 10px 7px;cursor:pointer;transition:box-shadow .15s,transform .15s;position:relative;}
+.node:hover{box-shadow:0 6px 16px rgba(16,24,39,.10);transform:translateY(-1px);}
+.node.dim{opacity:.3;}
+.node.hit{box-shadow:0 0 0 2px rgba(193,154,91,.55);}
+.node-top{display:flex;align-items:center;justify-content:space-between;gap:5px;}
+.node-name{font-size:13px;font-weight:700;color:#1c2836;}
+.hard{font-size:10px;color:#8a5a1f;background:#fdf6ea;border-left:2px solid #e0c48d;padding:2px 6px;margin:5px 0 6px;line-height:1.5;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.tech{display:flex;flex-wrap:wrap;gap:3px;margin-bottom:6px;}
+.tech span{font-size:9px;color:#5c6a7a;background:#f2f4f7;padding:1px 5px;border-radius:8px;white-space:nowrap;}
+.sline{display:flex;align-items:baseline;gap:4px;font-size:10px;padding:1.5px 0;border-bottom:1px dashed #f0f2f5;}
+.sline b{font-size:10.5px;font-weight:500;color:#243043;white-space:nowrap;}
+.sline em{font-style:normal;font-size:8.5px;color:#98a3b1;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.sline span{color:#6d7887;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.more{background:#fafbfc;border:1px dashed #d8dee6;padding:6px 9px;font-size:10px;color:#6d7887;text-align:center;}
+.node-hint{font-size:9px;color:#a0aab6;margin-top:6px;display:flex;justify-content:space-between;}
+.sec-title{font-size:11.5px;color:#3d4755;letter-spacing:.06em;margin:4px 0 9px;}
+.lines{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;padding:0 24px 24px;}
+.line-card{background:#fff;border:1px solid var(--line);padding:11px 13px;}
+.line-card h4{margin:0 0 3px;font-size:13px;color:var(--navy);}
+.line-card p{margin:0;font-size:11px;color:var(--muted);line-height:1.65;}
+.line-card span.k{display:block;font-size:9px;color:#a0aab6;letter-spacing:.12em;margin-bottom:3px;}
+
+/* tech view */
+.tech-wrap{padding:18px 24px 30px;}
+.tsec{margin-bottom:26px;}
+.tsec-head{display:flex;align-items:baseline;gap:10px;border-bottom:1px solid var(--line);padding-bottom:7px;margin-bottom:9px;}
+.tsec-head h3{font-family:"Noto Serif SC","Songti SC","SimSun",serif;font-size:17px;margin:0;color:var(--navy);}
+.tsec-head .hardline{font-size:10.5px;color:#8a5a1f;margin-left:auto;}
+table.tt{width:100%;border-collapse:collapse;font-size:11.5px;background:#fff;}
+table.tt th{background:#f6f7f9;color:#4b5664;font-weight:500;font-size:10.5px;text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);}
+table.tt td{padding:7px 8px;border-bottom:1px solid #eef1f4;vertical-align:top;color:#2c3644;line-height:1.6;}
+table.tt td.route{font-weight:500;color:#1c2836;width:20%;}
+table.tt td.hard{width:27%;color:#7a4c16;}
+table.tt td.comp{width:22%;color:#243043;}
+table.tt td.prog{color:#4b5664;}
+.trow.dim{opacity:.3;}
+
+/* matrix */
+.mx-wrap{padding:16px 24px 30px;}
+table.mx{width:100%;border-collapse:collapse;font-size:11.5px;background:#fff;}
+table.mx th{position:sticky;top:86px;background:#12263f;color:#e8eff8;font-weight:500;font-size:10.5px;padding:8px;text-align:left;z-index:5;white-space:nowrap;}
+table.mx td{padding:7px 8px;border-bottom:1px solid #eef1f4;vertical-align:top;line-height:1.55;}
+table.mx tr:hover td{background:#fafbfc;}
+table.mx td.nm{font-weight:500;color:#12263f;white-space:nowrap;}
+table.mx td.code{color:#8b95a2;font-variant-numeric:tabular-nums;white-space:nowrap;}
+table.mx td.edge{color:#2c3644;}
+table.mx td.prog{color:#1d6f55;}
+table.mx tr.dim{display:none;}
+.tier{display:inline-block;font-size:9px;padding:0 5px;border-radius:2px;white-space:nowrap;}
+.t1{background:#12263f;color:#fff;}
+.t2{background:#e9eff6;color:#2b4a6f;}
+.t3{background:#f1f3f5;color:#6d7887;}
+.mx-note{font-size:10px;color:#8b95a2;margin:8px 0 0;line-height:1.7;}
+
+footer{padding:15px 24px 26px;font-size:10.5px;color:#8b95a2;line-height:1.8;border-top:1px solid var(--line);background:#fff;}
+
+.scrim{position:fixed;inset:0;background:rgba(9,16,26,.45);opacity:0;pointer-events:none;transition:opacity .2s;z-index:40;}
+.scrim.on{opacity:1;pointer-events:auto;}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(560px,95vw);background:#fff;z-index:50;transform:translateX(102%);transition:transform .26s cubic-bezier(.2,.7,.3,1);display:flex;flex-direction:column;box-shadow:-8px 0 32px rgba(9,16,26,.18);}
+.drawer.on{transform:translateX(0);}
+.dhead{padding:20px 22px 15px;background:linear-gradient(135deg,#12263f,#1d3a5c);color:#fff;position:relative;}
+.dhead .k{font-size:10px;letter-spacing:.16em;color:#c8b189;}
+.dhead h3{font-family:"Noto Serif SC","Songti SC","SimSun",serif;font-size:21px;margin:3px 0 5px;font-weight:700;}
+.dhead .dsub{font-size:11px;color:#bac9db;}
+.dclose{position:absolute;right:14px;top:11px;background:none;border:none;color:#cfdaea;font-size:21px;cursor:pointer;line-height:1;}
+.dbody{padding:16px 22px;overflow-y:auto;flex:1;}
+.dbody h5{margin:14px 0 6px;font-size:10.5px;letter-spacing:.1em;color:#8a6528;font-weight:500;}
+.dbody h5:first-child{margin-top:0;}
+.dbody p{margin:0 0 10px;font-size:12.5px;color:#29313d;line-height:1.7;text-align:justify;}
+.dtags{display:flex;flex-wrap:wrap;gap:5px;}
+.dtags span{font-size:10.5px;background:#f2f4f7;color:#4b5664;padding:2px 7px;border-radius:10px;}
+.srow{border-bottom:1px solid #eceff3;padding:7px 0;}
+.srow .sn{font-size:12.5px;font-weight:500;color:#12263f;}
+.srow .sn em{font-style:normal;font-size:10px;color:#98a3b1;margin-left:5px;font-variant-numeric:tabular-nums;}
+.srow .sa{font-size:11px;color:#4b5664;margin-top:1px;}
+.srow .sr{font-size:10.5px;color:#8a6528;margin-top:1px;}
+.srow .sp{font-size:10.5px;color:#1d6f55;margin-top:1px;}
+.metrics{background:#f8f9fb;border-left:3px solid var(--gold);padding:9px 11px;font-size:11.5px;color:#4b5664;line-height:1.65;}
+.dfoot{padding:11px 22px 16px;border-top:1px solid var(--line);display:flex;gap:9px;align-items:center;}
+.dfoot a{flex:1;text-align:center;text-decoration:none;background:#12263f;color:#fff;padding:9px;font-size:12px;border-radius:3px;}
+.dfoot .tip{font-size:9.5px;color:#93a0af;line-height:1.5;width:132px;}
+@media (max-width:1000px){
+  .board{flex-direction:column;min-width:0;}
+  .arrow{width:auto;height:22px;transform:rotate(90deg);}
+  .lines{grid-template-columns:1fr;}
+  .hero{padding:22px 18px 16px;}
+  .tabs{padding:0 8px;overflow-x:auto;}
+  .tech-wrap,.mx-wrap{padding:14px 12px 26px;}
+  table.mx th{top:84px;}
+}
+
+.snav{position:sticky;top:0;z-index:80;display:flex;align-items:center;gap:10px;height:42px;padding:0 18px;background:#0d1c30;border-bottom:1px solid rgba(255,255,255,.10);font-family:"Noto Sans SC",system-ui,sans-serif;font-size:12px;color:#b9c8da;box-sizing:border-box}
+.snav a{color:#b9c8da;text-decoration:none}
+.snav a:hover{color:#fff;text-decoration:none}
+.snav .brand{font-family:"Noto Serif SC","Songti SC",Georgia,serif;font-weight:700;letter-spacing:.08em;color:#fff;font-size:13px}
+.snav .sep{color:#5b6f88}
+.snav .sp{margin-left:auto}
+</style>
+</head>
+<body>
+<nav class="snav"><a class="brand" href="../../index.html">工业地图</a><span class="sep">/</span><span>产业链图谱</span><span class="sp"></span><a href="../../stocks/601179-china-xd/">中国西电报告 →</a></nav>
+
+<div class="wrap">
+
+<header class="hero">
+  <div class="hero-top">
+    <div>
+      <div class="eyebrow">产业链图谱 · 输配电设备 · 以中国西电为锚点</div>
+      <h1>输配电设备产业链</h1>
+      <div class="sub">19 个节点、27 只标的：谁在哪一环强、这一环难在哪、谁在哪条技术路线上有进展。</div>
+    </div>
+    <div class="acts">
+      <a class="btn gold" href="https://my.feishu.cn/docx/XNepdl3bQoOrGVxrr7Zcyhsjnqf" target="_blank" rel="noopener">打开详细文档 ↗</a>
+    </div>
+  </div>
+  <div class="search">
+    <span class="ico">⌕</span>
+    <input id="q" type="search" placeholder="搜索股票、代码、技术或优势，如：平高 / 601179 / 换流阀 / 真空" autocomplete="off" aria-label="搜索产业链">
+  </div>
+  <div class="stats">
+    <span><b>27</b>只标的</span>
+    <span><b>19</b>个节点</span>
+    <span><b>5</b>大环节</span>
+    <span><b>51</b>条技术路线</span>
+    <span id="hint">点击节点查看优势、难点与路线进展</span>
+  </div>
+</header>
+
+<div class="tabs" role="tablist">
+  <button class="tab on" data-view="chain" role="tab">产业链视图</button>
+  <button class="tab" data-view="tech" role="tab">技术路线视图</button>
+  <button class="tab" data-view="matrix" role="tab">标的清单</button>
+</div>
+
+<div class="legend">
+  <span class="lab">与西电的关系</span>
+  <span class="relbadge r-self">本体</span>
+  <span class="relbadge r-comp">直接竞争</span>
+  <span class="relbadge r-peer">同门</span>
+  <span class="relbadge r-up">上游</span>
+  <span class="relbadge r-cust">客户</span>
+  <span class="relbadge r-comp2">互补</span>
+  <span class="relbadge r-sub">替代 / 延展</span>
+  <span style="margin-left:auto;color:#9aa7b8;">数据截点 2026-12-01</span>
+</div>
+
+<!-- 产业链视图 -->
+<div class="view on" id="view-chain">
+  <div class="board-wrap"><div class="board" id="board"></div></div>
+  <div style="padding:6px 24px 0;"><div class="sec-title">三条主线 · 跟踪优先级</div></div>
+  <div class="lines">
+    <div class="line-card"><span class="k">主线一 · 确定性</span><h4>特高压主设备</h4><p>西电、平高、特变、保变、许继、南瑞。看招标批次与份额，2026 年前三批特高压设备招标 292.6 亿元，已超 2025 年全年。</p></div>
+    <div class="line-card"><span class="k">主线二 · 弹性</span><h4>主网设备的市场化与出海</h4><p>思源、金盘、神马、华明。看海外订单增速与毛利率能否高于国内，这是估值分化的关键。</p></div>
+    <div class="line-card"><span class="k">主线三 · 量</span><h4>配网、用电侧与数据中心</h4><p>南瑞、四方、东方电子、海兴、威胜、林洋、阳光。看批次招标量与 SST/800V DC 的落地节奏。</p></div>
+  </div>
+</div>
+
+<!-- 技术路线视图 -->
+<div class="view" id="view-tech">
+  <div class="tech-wrap" id="techWrap"></div>
+</div>
+
+<!-- 标的清单 -->
+<div class="view" id="view-matrix">
+  <div class="mx-wrap">
+    <table class="mx" id="mxTable">
+      <thead><tr><th>公司</th><th>代码</th><th>环节</th><th>核心优势</th><th>技术路线</th><th>进展 / 突破</th><th>关系</th><th>优先级</th></tr></thead>
+      <tbody id="mxBody"></tbody>
+    </table>
+    <p class="mx-note">优先级：一线＝与西电关系最直接、市值与份额领先；二线＝细分龙头、弹性或出海清晰；观察＝环节配套，需等订单或价格信号。行情与财务口径见同目录个股报告，2026-12-01。</p>
+  </div>
+</div>
+
+<footer>本页为产业链总览，详细的关系表与维护记录在同目录《产业链图谱-输配电设备》文档。优势、难点与技术进展基于公开披露与行业常识整理，不构成投资建议。</footer>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="dhead">
+    <div class="k" id="dK">环节</div>
+    <h3 id="dTitle">节点</h3>
+    <div class="dsub" id="dSub"></div>
+    <button class="dclose" id="dClose" aria-label="关闭">×</button>
+  </div>
+  <div class="dbody">
+    <h5>环节说明</h5><p id="dDesc"></p>
+    <h5>这一环难在哪</h5><p id="dHard"></p>
+    <h5>技术分支</h5><div class="dtags" id="dTags"></div>
+    <h5>标的：优势 / 路线 / 进展</h5><div id="dStocks"></div>
+    <h5>与西电的关系</h5><p id="dRel"></p>
+    <h5>跟踪指标</h5><div class="metrics" id="dMetrics"></div>
+  </div>
+  <div class="dfoot"><a href="https://my.feishu.cn/docx/XNepdl3bQoOrGVxrr7Zcyhsjnqf" target="_blank" rel="noopener">在飞书文档查看完整图谱 ↗</a><div class="tip">文档含全量标的池、关系图谱与维护记录</div></div>
+</aside>
+
+<script>
+const COLS=[
+{no:"01",title:"上游材料与零部件",sub:"成本端：硅钢与铜价决定变压器毛利率",cc:"#6b7f95",nodes:[
+ {id:"silicon",name:"取向硅钢",rel:"上游",relCls:"r-up",tier:"观察",
+  desc:"变压器铁芯的核心材料，磁感与铁损直接决定效率、体积与温升，是变压器毛利率最直接的上游变量。",
+  hard:"高磁感与低铁损的一致性、0.20—0.23mm 薄规格轧制、刻痕均匀性；高牌号产能爬坡慢，价格刚性强。",
+  routes:["高磁感取向硅钢","薄规格/激光刻痕","耐热刻痕"],
+  stocks:[["首钢股份","000959","高磁感取向硅钢主力供应商，薄规格轧制能力","0.23/0.20mm 高牌号、激光刻痕","高牌号产线扩产，特高压用钢供应提升","观察"],
+          ["宝钢股份","600019","取向硅钢龙头，牌号与带宽覆盖最全","高磁感取向硅钢、无取向硅钢","高端牌号稳定供应特高压变压器","观察"]],
+  relText:"上游原材料。硅钢价格上行直接压缩西电变压器毛利率（2025 年 18.43%，同比 +4.08pct）。",
+  metrics:"取向硅钢价格、钢厂排产、高牌号进口替代进度",
+  branches:[["高磁感取向硅钢","铁损与磁感一致性、薄规格轧制","首钢股份、宝钢股份","高牌号扩产，特高压用钢国产化"],
+            ["激光刻痕 / 薄规格","刻痕均匀性、0.20mm 以下轧制","宝钢股份、首钢股份","薄规格牌号逐步放量"]]},
+ {id:"copper",name:"铜材",rel:"上游",relCls:"r-up",tier:"观察",
+  desc:"变压器绕组、开关导电回路与电缆导体的基础原料，铜价按重量直接进入成本，通常通过点价或价格联动部分传导。",
+  hard:"铜价波动与点价时点、无氧铜氧含量、电磁线绕包一致性；成本传导存在 1—2 个季度滞后。",
+  routes:["铜杆连铸连轧","无氧铜/电磁线","铜资源扩产"],
+  stocks:[["江西铜业","600362","铜杆连铸连轧一体化，加工费稳定","铜杆、电磁线","产能平稳，跟随电网需求","观察"],
+          ["紫金矿业","601899","全球铜矿资源，成本曲线左侧","铜精矿扩产","铜产量持续扩张，价格弹性强","观察"]],
+  relText:"上游原材料。铜价上涨对一次设备是成本压力，对资源股是利润弹性，方向相反。",
+  metrics:"LME 铜价、现货升贴水、国内铜库存",
+  branches:[["铜杆连铸连轧","氧含量控制、表面质量","江西铜业","加工费平稳，产能随需求扩张"],
+            ["铜资源扩产","矿山品位、资本开支","紫金矿业","产量增长，成本优势突出"]]},
+ {id:"oltc",name:"分接开关",rel:"上游",relCls:"r-up",tier:"二线",
+  desc:"变压器有载调压的核心部件，动作频繁、可靠性要求极高，属于高壁垒、高毛利零部件。",
+  hard:"频繁动作下的机械寿命、油中熄弧能力、真空管同步切换与免维护设计。",
+  routes:["油中熄弧有载开关","真空有载开关"],
+  stocks:[["华明装备","002270","国内分接开关龙头，全球份额领先，毛利高","有载分接开关、真空切换","特高压分接开关国产化与海外拓展","二线"]],
+  relText:"上游供应商。分接开关占变压器成本比例不高，但失效会直接影响交付与口碑。",
+  metrics:"国网变压器招标量、分接开关份额与均价",
+  branches:[["油中熄弧有载开关","机械寿命、油质劣化","华明装备","特高压国产化替代"],
+            ["真空有载开关","真空管寿命、同步切换","华明装备","免维护型号推广"]]},
+ {id:"insulation",name:"绝缘与套管",rel:"上游",relCls:"r-up",tier:"二线",
+  desc:"绝缘子、套管与复合绝缘件决定外绝缘水平；特高压对污闪、机械强度与抗震要求更高。",
+  hard:"特高压外绝缘裕度、污闪与覆冰、套管芯体工艺与界面密封；复合绝缘的长期老化数据仍是门槛。",
+  routes:["瓷绝缘子","复合绝缘","空心套管"],
+  stocks:[["神马电力","603530","复合绝缘子/套管，材料配方与防污闪见长","复合绝缘、空心套管","特高压套管国产替代推进","二线"],
+          ["大连电瓷","002606","瓷绝缘子，线路侧配套","瓷绝缘子、避雷器","特高压线路中标，跟随线路节奏","观察"]],
+  relText:"上游供应商，同时存在部分替代关系：复合绝缘替代瓷绝缘是长期结构趋势。",
+  metrics:"特高压线路核准数量、绝缘件中标价格",
+  branches:[["瓷绝缘子","污闪、机械强度、尺寸公差","大连电瓷","特高压线路配套"],
+            ["复合绝缘 / 空心套管","芯体工艺、界面密封、老化","神马电力","特高压套管替代进口"]]},
+ {id:"arc",name:"真空灭弧室",rel:"上游",relCls:"r-up",tier:"观察",
+  desc:"断路器的“心脏”，开断能力取决于灭弧室设计与触头材料，是开关设备里技术密度最高的部件之一。",
+  hard:"大开断容量下的触头烧蚀、纵磁控制、真空度保持；高电压等级产品的一致性验证周期长。",
+  routes:["真空灭弧室","触头材料"],
+  stocks:[["宝光股份","600379","真空灭弧室主要供应商","真空灭弧、触头材料","高电压等级灭弧室研发","观察"]],
+  relText:"上游供应商。灭弧室性能决定 GIS 与断路器的开断等级，供应稳定性影响交付。",
+  metrics:"开关招标量、灭弧室价格与国产化率",
+  branches:[["真空灭弧室","开断容量、触头烧蚀","宝光股份","高电压等级产品研发"],
+            ["触头材料","CuCr 配比、抗熔焊","宝光股份","材料自研与一致性提升"]]}
+]},
+{no:"02",title:"一次设备",sub:"价值量最高、格局最稳：特高压主战场",cc:"#1b3557",nodes:[
+ {id:"transformer",name:"变压器",rel:"本体 / 竞争",relCls:"r-self",tier:"一线",
+  desc:"一次设备中价值量最大的品类。特高压变压器单台价值高、交付周期长，收入确认滞后于中标 12—24 个月；干变则跟随数据中心与新能源。",
+  hard:"特高压绝缘设计、损耗与温升控制、抗短路能力；SST 还要解决高频磁件、散热与可靠性。交付周期长，产能与工艺决定份额。",
+  routes:["油浸式特高压","干式变压器","固态变压器 SST"],
+  stocks:[["中国西电","601179","全品类一次设备、整站成套；特高压份额 17.5% 第一","油浸变压器、GIS、LCC/VSC、SST","800V SST 用于贵安；2026H1 获海外 AIDC 订单","一线"],
+          ["特变电工","600089","变压器龙头，海外 EPC 与多晶硅并行","特高压变压器、海外成套","海外输变电推进；多晶硅拖累利润","一线"],
+          ["保变电气","600550","大型变压器制造，兵装集团旗下","特高压/常规变压器","订单跟随国网批次，无显著技术突破","观察"],
+          ["思源电气","002028","一次+二次、海外占比高、民营机制","GIS、变压器、海外电网","海外扩张，毛利高于国内","一线"],
+          ["金盘科技","688676","干式变压器，数据中心与新能源配套","干变、储能、AIDC 供电","数据中心订单增加，海外产能布局","二线"]],
+  relText:"西电的本体环节。直接竞争者是特变、保变、思源；西电变压器毛利率 18.43%，低于开关 27.32%，是利润弹性也是短板。",
+  metrics:"特高压招标批次、变压器毛利率、硅钢与铜价、海外收入占比",
+  branches:[["油浸式特高压变压器","绝缘设计、损耗、抗短路","中国西电、特变电工、保变电气","±800kV 批量交付；西电毛利率 +4.08pct"],
+            ["干式变压器","散热、局放、容量上限","金盘科技、中国西电","数据中心配套放量"],
+            ["固态变压器 SST","高频磁件、散热、可靠性","中国西电、金盘科技","西电 800V SST 落地贵安与海外 AIDC"]]},
+ {id:"switch",name:"开关 / GIS",rel:"竞争 + 同门",relCls:"r-comp",tier:"一线",
+  desc:"气体绝缘开关设备，特高压 GIS 格局最集中，是站内设备中毛利最高的品类之一。",
+  hard:"绝缘裕度与密封、大开断能力、环保气体替代（g³）的绝缘性能与成本；现场安装洁净度要求极高。",
+  routes:["GIS","罐式断路器","环保气体替代"],
+  stocks:[["中国西电","601179","GIS 与断路器全电压等级，整站配套","GIS、罐式断路器、环保气体","2026 年特高压开关批次中标","一线"],
+          ["平高电气","600312","特高压 GIS 主力供应商，开关份额领先","GIS、罐式断路器、环保气体","特高压批次中标；环保气体 GIS 推广","一线"],
+          ["思源电气","002028","中高压开关，海外占比高","GIS、柱上开关、海外电网","海外订单增长，毛利率较优","一线"]],
+  relText:"直接竞争，且平高与西电同属中国电气装备集团，存在同业竞争与整合预期——这是“同门”而非普通竞争。",
+  metrics:"特高压 GIS 中标份额、国网输变电批次招标、环保气体渗透率",
+  branches:[["GIS","绝缘裕度、密封、开断","平高电气、中国西电、思源电气","特高压批次中标，份额向头部集中"],
+            ["罐式断路器","灭弧室匹配、机械寿命","中国西电、平高电气","随 GIS 成套交付"],
+            ["环保气体替代","g³ 绝缘性能、成本","平高电气、中国西电","试点推广阶段，尚未大规模替代 SF6"]]},
+ {id:"valve",name:"换流阀",rel:"竞争 + 同门",relCls:"r-comp",tier:"一线",
+  desc:"特高压直流的核心设备，价值量与技术门槛最高；柔性直流与 IGBT 国产化正在改变供应链结构。",
+  hard:"阀塔绝缘与均压、冷却系统、IGBT/晶闸管可靠性；柔直对桥臂控制与故障穿越要求更高。",
+  routes:["LCC 常规直流","VSC 柔性直流","IGBT 国产化"],
+  stocks:[["中国西电","601179","换流阀与直流成套能力","LCC/VSC 换流阀","特高压直流工程配套","一线"],
+          ["许继电气","000400","换流阀+直流控保一体化","LCC/VSC 换流阀、阀控","直流工程配套，控保协同","一线"]],
+  relText:"与许继电气部分直接竞争，同时许继同属中国电气装备；换流阀通常与直流控保打包招标，格局绑定。",
+  metrics:"直流工程核准数量、换流阀中标份额、IGBT 国产化率",
+  branches:[["LCC 常规直流","阀塔绝缘、均压、冷却","中国西电、许继电气","特高压直流批量配套"],
+            ["VSC 柔性直流","IGBT 可靠性、桥臂控制","中国西电、许继电气、国电南瑞","柔直工程渗透率提升"],
+            ["IGBT 国产化","芯片一致性、长期可靠性","国电南瑞、许继电气","国产替代推进，验证周期长"]]},
+ {id:"cap",name:"电容器 / 避雷器",rel:"本体",relCls:"r-self",tier:"观察",
+  desc:"无功补偿与过电压保护设备，配套特高压、新能源并网与串补工程，单机价值低但需求稳定。",
+  hard:"内绝缘与局放控制、金属氧化物阀片的能量吸收与老化；串补对谐振与阻尼设计要求高。",
+  routes:["并联电容器","金属氧化物避雷器","串补/阻尼"],
+  stocks:[["中国西电","601179","电容器、避雷器、电阻器成套","并联电容、MOA、串补","随特高压与新能源配套","观察"]],
+  relText:"西电的本体业务之一，规模不大但完善“站内成套”能力，是整站投标的加分项。",
+  metrics:"容配比变化、避雷器批次招标、串补工程开工",
+  branches:[["并联电容器","内绝缘、局放","中国西电","随特高压/新能源配套"],
+            ["金属氧化物避雷器","能量吸收、老化","中国西电","特高压配套"],
+            ["串补 / 阻尼","谐振控制、保护配合","中国西电","串补工程配套"]]}
+]},
+{no:"03",title:"二次设备与自动化",sub:"电网的“大脑”和“免疫系统”，西电的相对短板",cc:"#2f6f6a",nodes:[
+ {id:"dispatch",name:"调度与继电保护",rel:"互补 / 竞争",relCls:"r-comp2",tier:"一线",
+  desc:"调度自动化与继电保护构成二次系统核心，客户粘性强、软件属性重，国网系南瑞占据主导。",
+  hard:"实时性与海量新能源建模、复杂故障下的正确动作率、通信时延与策略闭锁；软件与现场经验壁垒高。",
+  routes:["调度自动化","继电保护","稳控/广域测量"],
+  stocks:[["国电南瑞","600406","调度自动化、继保、直流控保，国网系龙头","D5000、直流控保、配网数字化","新型电力系统调度升级、虚拟电厂","一线"],
+          ["四方股份","601126","继电保护与配网自动化","保护测控、配电终端","持续中标国网二次设备批次","二线"]],
+  relText:"与西电以互补为主（西电强在一次），但在直流控保上竞争；南瑞同时是国网系企业，客户与竞争者身份重叠。",
+  metrics:"国网数字化投资、二次设备中标份额、软件收入占比",
+  branches:[["调度自动化","实时性、海量新能源建模","国电南瑞、东方电子","新型电力系统调度升级"],
+            ["继电保护","正确动作率、复杂故障识别","国电南瑞、四方股份","新能源并网保护改造"],
+            ["稳控 / 广域测量","通信时延、策略闭锁","国电南瑞、四方股份","特高压交直流混联稳控"]]},
+ {id:"control",name:"直流控制保护",rel:"竞争",relCls:"r-comp",tier:"一线",
+  desc:"直流输电的控制保护系统，与换流阀强绑定，可靠性要求极高，属于典型的双寡头格局。",
+  hard:"冗余架构、故障穿越、阀控同步与抗干扰；任何误动都可能造成直流闭锁，验证周期长。",
+  routes:["常规直流控保","柔性直流控保","阀控系统"],
+  stocks:[["国电南瑞","600406","直流控保主力，工程经验最全","常规/柔直控保","特高压直流工程配套","一线"],
+          ["许继电气","000400","直流控保与阀控一体化","控保、阀控、换流阀","与换流阀打包中标","一线"]],
+  relText:"西电在换流阀上有布局，但控保环节相对弱势；这一环的份额决定直流项目的利润率归属。",
+  metrics:"直流工程数量、控保中标金额、国产化率",
+  branches:[["常规直流控保","冗余、故障穿越","国电南瑞、许继电气","特高压直流配套"],
+            ["柔性直流控保","阀控同步、快速保护","国电南瑞、许继电气、中国西电","柔直工程配套"],
+            ["阀控系统","触发一致性、抗干扰","许继电气、中国西电","与换流阀打包交付"]]},
+ {id:"distribution",name:"配网自动化",rel:"互补",relCls:"r-comp2",tier:"二线",
+  desc:"配电网改造与数字化的主战场，量大面广、单价低、竞争分散，受国网批次招标节奏驱动明显。",
+  hard:"海量终端接入与通信可靠性、就地决策算法、台区拓扑自动识别；单价低、毛利承压。",
+  routes:["馈线自动化","台区智能终端","配电通信"],
+  stocks:[["东方电子","000682","配网自动化、电表、信息化","馈线自动化、AMI","配网改造中标，毛利率承压","观察"],
+          ["四方股份","601126","配网终端与保护","配电终端、保护","随配网批次招标","二线"],
+          ["许继电气","000400","配网成套与终端","配网终端、环网柜","配网板块稳定贡献","一线"]],
+  relText:"与西电的一次设备互补；西电在配网环节存在感较弱，是“主网强、配网弱”的结构性短板。",
+  metrics:"国网配网批次招标量、台区智能终端单价、配电自动化覆盖率",
+  branches:[["馈线自动化","故障定位、就地决策","东方电子、四方股份、许继电气","配网改造中标"],
+            ["台区智能终端","海量接入、通信可靠","威胜信息、东方电子","台区数字化推进"],
+            ["配电通信","公网/专网融合、时延","威胜信息","HPLC/5G 混合组网"]]},
+ {id:"storage",name:"储能与构网",rel:"替代 / 协同",relCls:"r-sub",tier:"二线",
+  desc:"新能源并网带来调峰调频与惯量支撑需求，构网型储能把电力电子设备与电网稳定性直接绑定。",
+  hard:"构网控制（惯量、阻尼）、并网标准与短路比适应、循环寿命与安全；收益依赖峰谷价差与容量补偿。",
+  routes:["构网型储能","跟网型 PCS","长时储能"],
+  stocks:[["南网科技","688248","南网系储能、调试试验与技术服务","构网型储能、电网试验","储能系统集成与调频服务","观察"],
+          ["阳光电源","300274","储能 PCS 与光储系统全球份额领先","PCS、构网型储能","构网型控制与海外储能扩张","二线"]],
+  relText:"技术替代与协同并存：构网型储能、固态变压器正在与传统一次设备在 AIDC、新能源场景正面相遇。",
+  metrics:"储能中标规模、峰谷价差、构网型项目占比",
+  branches:[["构网型储能","惯量支撑、稳定性","阳光电源、南网科技","示范项目落地，标准逐步明确"],
+            ["跟网型 PCS","效率、并网标准","阳光电源、南网科技","海外储能扩张"],
+            ["长时储能","成本、循环寿命","南网科技、阳光电源","仍处早期，路线未定"]]}
+]},
+{no:"04",title:"电网投资与总包",sub:"需求总开关：两网投资计划决定整条链景气",cc:"#8a6528",nodes:[
+ {id:"grid",name:"国家电网",rel:"客户",relCls:"r-cust",tier:"客户",
+  desc:"最大的客户与投资主体。“十五五”固定资产投资约 4 万亿元，较“十四五”2.9 万亿元增长约 38%；2026 年投资首超 8000 亿元。",
+  hard:"特高压跨区消纳与受端短路比、配网投资回报、巨额资本的落地节奏；招标批次与预算拨付决定设备商现金流。",
+  routes:["特高压直流","特高压交流","配网数字化"],
+  stocks:[["国家电网","未上市","投资主体与招标人","特高压、配网、抽蓄","十五五投资 4 万亿","客户"]],
+  relText:"客户。2026 年上半年国网与南网合计贡献西电营收 57.22 亿元，占 46.9%，客户集中度极高。",
+  metrics:"年度投资计划（每年1月）、特高压核准、设备批次招标金额",
+  branches:[["特高压直流","受端短路比、消纳","—","十五五规划投运 15 回"],
+            ["特高压交流","线路走廊、电磁环境","—","随直流配套核准"],
+            ["配网数字化","投资回报、标准统一","—","国网持续推进"]]},
+ {id:"csg",name:"南方电网",rel:"客户",relCls:"r-cust",tier:"客户",
+  desc:"南方区域电网投资主体，2026 年安排固定资产投资 1800 亿元，两网合计首破 1 万亿元。",
+  hard:"西电东送通道利用率、配网可靠性、储能与调频资源协调。",
+  routes:["西电东送","配网升级","储能调频"],
+  stocks:[["南方电网","未上市","区域投资主体","西电东送、配网、储能","2026 年投资 1800 亿元","客户"]],
+  relText:"客户。南网系设备与服务体系相对独立（南网科技等），西电以主设备供应商身份参与。",
+  metrics:"南网年度投资计划、框架招标中标结果",
+  branches:[["西电东送","通道利用率、送受端协调","—","通道扩容"],
+            ["配网升级","可靠性、投资效率","—","持续改造"],
+            ["储能调频","调频资源、商业模式","南网科技","储能示范"]]},
+ {id:"epc",name:"EPC 总包",rel:"下游",relCls:"r-cust",tier:"观察",
+  desc:"电网与新能源工程的施工总包，设备采购的下游环节，新签合同额领先设备交付约 1—2 年。",
+  hard:"工期与海外合规、汇率与当地政局、施工窗口（尤其海上风电）；毛利率普遍低于设备。",
+  routes:["输变电 EPC","海上风电 EPC","新能源基地 EPC"],
+  stocks:[["中国电建","601669","电力工程 EPC，全球最大承包商之一","输变电/海风 EPC","海外电网 EPC 订单","观察"],
+          ["中国能建","601868","电力 EPC+设计院资源","特高压线路、抽蓄","抽蓄与新能源基地建设","观察"]],
+  relText:"下游客户/总包方。EPC 中标是设备订单的先行指标，尤其在海外的联合投标中。",
+  metrics:"新签合同额、电网工程开工、海外 EPC 占比",
+  branches:[["输变电 EPC","工期、海外合规","中国电建、中国能建","海外订单增长"],
+            ["海上风电 EPC","施工窗口、吊装能力","中国电建、中国能建","海风放量"],
+            ["新能源基地 EPC","配套电网、消纳","中国电建、中国能建","沙戈荒基地推进"]]}
+]},
+{no:"05",title:"输电与用电侧",sub:"线路、电表、数据中心：链条末端与新增量",cc:"#4a5f8a",nodes:[
+ {id:"cable",name:"海缆 / 导线",rel:"互补",relCls:"r-comp2",tier:"二线",
+  desc:"线路侧设备，与站内设备互补；海上风电与特高压线路是需求增量，电压等级与长度决定单价。",
+  hard:"大长度海缆制造与软接头、敷设船资源、OPGW 弧垂与耐腐蚀；海缆壁垒集中在工艺与船队。",
+  routes:["高压海缆","OPGW/导线"],
+  stocks:[["中天科技","600522","海缆+导线+光通信一体化","高压海缆、OPGW","高压海缆交付能力提升","二线"],
+          ["亨通光电","600487","海缆与光纤光缆","海缆、光纤","海缆订单随海风放量","观察"]],
+  relText:"互补关系：西电做“站内”，海缆企业做“线路”，同一笔电网投资的不同采购包。",
+  metrics:"海上风电核准、海缆中标单价、特高压线路开工",
+  branches:[["高压海缆","大长度制造、软接头","中天科技、亨通光电","高压等级交付能力提升"],
+            ["OPGW / 导线","弧垂、耐腐蚀","中天科技、亨通光电","特高压线路配套"]]},
+ {id:"meter",name:"智能电表",rel:"弱相关",relCls:"r-up",tier:"二线",
+  desc:"用电侧计量与通信设备，国网批次招标量大、单价低；海外市场（亚非拉、欧洲）是主要增量与利润来源。",
+  hard:"通信协议与海外认证、防窃电与安全芯片、批量一致性；国网招标价格竞争激烈。",
+  routes:["AMI 智能计量","预付费/防窃电","双模通信"],
+  stocks:[["海兴电力","603556","海外电表与配用电方案，亚非拉市场","AMI、预付费电表","海外扩张，毛利率高于国内","二线"],
+          ["威胜信息","688100","配用电物联网与通信模块","HPLC/NB-IoT、台区终端","配网数字化订单增长","观察"],
+          ["林洋能源","601222","智能电表+储能双主业","电表、储能系统","储能业务扩张","观察"]],
+  relText:"与西电弱相关，但需求同源于电网资本开支；海外电表是观察“出海能力”的另一个样本。",
+  metrics:"国网电表招标量、海外收入增速、单价与毛利率",
+  branches:[["AMI 智能计量","通信可靠、海外认证","海兴电力、威胜信息、林洋能源","海外市场扩张"],
+            ["预付费 / 防窃电","安全芯片、费率管理","海兴电力、林洋能源","亚非拉市场渗透"],
+            ["双模通信","HPLC+RF 切换","威胜信息","国网新标准落地"]]},
+ {id:"aidc",name:"AIDC 供电（SST）",rel:"延展",relCls:"r-sub",tier:"观察",
+  desc:"智算中心高功率密度供电方案，正从传统 UPS 转向 800V 高压直流与固态变压器；传统一次设备厂商的新战场。",
+  hard:"800V 直流生态与保护配合、SST 高频化与效率、冗余与热管理；标准未统一，客户认证周期长。",
+  routes:["800V DC 供电","固态变压器 SST","中压整流"],
+  stocks:[["中国西电","601179","10kV/2.42MVA/800V SST，已用于贵安数据中心","800V SST、高压直流","2026H1 获海外 13.8kVAC/800VDC 订单","一线"],
+          ["金盘科技","688676","干变与数据中心供电配套","干变、数据中心电源","数据中心订单增加","二线"],
+          ["阳光电源","300274","电源与储能，场景相邻","PCS、数据中心电源","探索数据中心供电方案","二线"]],
+  relText:"西电的技术延展方向：海外 AIDC 订单已落地，但收入占比仍很低，属于期权而非当期利润。",
+  metrics:"智算中心开工量、SST 订单、800V DC 渗透率",
+  branches:[["800V DC 供电","生态标准、保护配合","中国西电、金盘科技、阳光电源","海外 AIDC 订单落地"],
+            ["固态变压器 SST","高频化、效率、可靠性","中国西电","贵安/西安园区挂网运行"],
+            ["中压整流","谐波、绝缘","中国西电、金盘科技","试点阶段"]]}
+]}];
+
+const $=id=>document.getElementById(id);
+const index={};
+const flat=[];
+COLS.forEach(col=>col.nodes.forEach(n=>{
+  n.colTitle=col.title; n.colNo=col.no; n.cc=col.cc; index[n.id]=n;
+  n.stocks.forEach(s=>{
+    if(s[1]==="未上市") return;
+    let f=flat.find(x=>x.code===s[1]);
+    if(f){ if(f.seg.indexOf(n.name)<0) f.seg+=" / "+n.name; }
+    else flat.push({name:s[0],code:s[1],seg:n.name,edge:s[2],route:s[3],prog:s[4],rel:n.rel,relCls:n.relCls,tier:s[5]});
+  });
+}));
+
+/* 产业链视图 */
+const board=$("board");
+COLS.forEach((col,ci)=>{
+  const c=document.createElement("div"); c.className="col"; c.style.setProperty("--cc",col.cc);
+  let h='<div class="col-head" style="border-top-color:'+col.cc+'"><div class="col-no" style="color:'+col.cc+'">'+col.no+'</div><div class="col-title">'+col.title+'</div><div class="col-sub">'+col.sub+'</div></div>';
+  col.nodes.forEach(n=>{
+    h+='<div class="node" data-id="'+n.id+'" tabindex="0" role="button" aria-label="'+n.name+'">'
+      +'<div class="node-top"><span class="node-name">'+n.name+'</span><span class="relbadge '+n.relCls+'">'+n.rel+'</span></div>'
+      +'<div class="hard">难点：'+n.hard.split("；")[0]+'</div>'
+      +'<div class="tech">'+n.routes.map(t=>'<span>'+t+'</span>').join('')+'</div>'
+      +n.stocks.slice(0,3).map(s=>'<div class="sline"><b>'+s[0]+'</b><em>'+s[1]+'</em><span>'+s[2]+'</span></div>').join('')
+      +(n.stocks.length>3?'<div class="node-hint" style="color:#6d7887;margin-top:3px">另 '+(n.stocks.length-3)+' 只标的，见详情</div>':'')
+      +'<div class="node-hint"><span>'+n.stocks.length+' 只标的</span><span>详情 →</span></div></div>';
+  });
+  c.innerHTML=h; board.appendChild(c);
+  if(ci<COLS.length-1){const a=document.createElement("div");a.className="arrow";a.textContent="→";board.appendChild(a);}
+});
+
+/* 技术路线视图 */
+const tw=$("techWrap");
+COLS.forEach(col=>{
+  let h='<div class="tsec"><div class="tsec-head"><h3>'+col.no+' '+col.title+'</h3><span class="hardline">'+col.sub+'</span></div>'
+   +'<table class="tt"><thead><tr><th>技术路线</th><th>重难点</th><th>代表标的</th><th>进展 / 突破</th></tr></thead><tbody>';
+  col.nodes.forEach(n=>{
+    n.branches.forEach(b=>{
+      const hay=(b[0]+b[1]+b[2]+b[3]+n.name).toLowerCase();
+      h+='<tr class="trow" data-hay="'+hay+'"><td class="route">'+b[0]+'<div style="font-size:9px;color:#98a3b1;font-weight:400">'+n.name+'</div></td>'
+        +'<td class="hard">'+b[1]+'</td><td class="comp">'+b[2]+'</td><td class="prog">'+b[3]+'</td></tr>';
+    });
+  });
+  h+='</tbody></table></div>';
+  tw.insertAdjacentHTML("beforeend",h);
+});
+
+/* 标的清单 */
+const order={一线:1,二线:2,观察:3,客户:4};
+flat.sort((a,b)=>(order[a.tier]||9)-(order[b.tier]||9));
+const mx=$("mxBody");
+flat.forEach(f=>{
+  const hay=(f.name+f.code+f.seg+f.edge+f.route+f.prog).toLowerCase();
+  mx.insertAdjacentHTML("beforeend",'<tr data-hay="'+hay+'"><td class="nm">'+f.name+'</td><td class="code">'+f.code+'</td><td>'+f.seg+'</td><td class="edge">'+f.edge+'</td><td>'+f.route+'</td><td class="prog">'+f.prog+'</td><td><span class="relbadge '+f.relCls+'">'+f.rel+'</span></td><td><span class="tier '+(f.tier==="一线"?"t1":f.tier==="二线"?"t2":"t3")+'">'+f.tier+'</span></td></tr>');
+});
+
+/* tabs */
+document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>{
+  document.querySelectorAll(".tab").forEach(x=>x.classList.remove("on"));
+  t.classList.add("on");
+  document.querySelectorAll(".view").forEach(v=>v.classList.remove("on"));
+  $("view-"+t.dataset.view).classList.add("on");
+}));
+
+/* drawer */
+const scrim=$("scrim"),drawer=$("drawer");
+function openNode(id){
+  const n=index[id]; if(!n) return;
+  $("dK").textContent=n.colNo+" · "+n.colTitle;
+  $("dTitle").textContent=n.name;
+  $("dSub").innerHTML='<span class="relbadge '+n.relCls+'">'+n.rel+'</span>';
+  $("dDesc").textContent=n.desc;
+  $("dHard").textContent=n.hard;
+  $("dTags").innerHTML=n.routes.map(t=>'<span>'+t+'</span>').join('');
+  $("dStocks").innerHTML=n.stocks.map(s=>'<div class="srow"><div class="sn">'+s[0]+'<em>'+s[1]+'</em></div>'
+    +'<div class="sa">优势：'+s[2]+'</div><div class="sr">路线：'+s[3]+'</div><div class="sp">进展：'+s[4]+'</div></div>').join('');
+  $("dRel").textContent=n.relText;
+  $("dMetrics").textContent=n.metrics;
+  drawer.classList.add("on");scrim.classList.add("on");drawer.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";
+}
+function closeDrawer(){drawer.classList.remove("on");scrim.classList.remove("on");drawer.setAttribute("aria-hidden","true");document.body.style.overflow="";}
+board.addEventListener("click",e=>{const n=e.target.closest(".node");if(n)openNode(n.dataset.id);});
+board.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){const n=e.target.closest(".node");if(n){e.preventDefault();openNode(n.dataset.id);}}});
+$("dClose").addEventListener("click",closeDrawer);
+scrim.addEventListener("click",closeDrawer);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDrawer();});
+
+/* search */
+const q=$("q");
+q.addEventListener("input",()=>{
+  const v=q.value.trim().toLowerCase();
+  let hit=0;
+  document.querySelectorAll(".node").forEach(n=>{
+    const d=index[n.dataset.id];
+    const hay=(d.name+d.hard+d.routes.join("")+d.stocks.map(s=>s[0]+s[1]+s[2]).join("")).toLowerCase();
+    const ok=!v||hay.includes(v);
+    n.classList.toggle("dim",!ok); n.classList.toggle("hit",!!v&&ok); if(v&&ok)hit++;
+  });
+  document.querySelectorAll(".trow").forEach(r=>{
+    const ok=!v||r.dataset.hay.includes(v);
+    r.classList.toggle("dim",!ok); if(v&&ok)hit++;
+  });
+  document.querySelectorAll(".mx tr").forEach(r=>{
+    if(!r.dataset.hay) return;
+    const ok=!v||r.dataset.hay.includes(v);
+    r.classList.toggle("dim",!ok);
+  });
+  $("hint").textContent=v?("匹配 "+hit+" 个节点/路线"):"点击节点查看优势、难点与路线进展";
+});
+</script>
+</body>
+</html>

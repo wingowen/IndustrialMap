@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中国西电（601179.SH）投资研究报告</title>
+<style>
+:root{
+  --ink:#101827; --navy:#12263f; --navy2:#1b3557; --gold:#c19a5b;
+  --muted:#5f6b7a; --line:#e2e6ec; --bg:#eff1f4; --card:#ffffff;
+  --red:#a8232c; --green:#1d6f55; --blue:#2b5f92;
+}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-weight:400;line-height:1.75;-webkit-font-smoothing:antialiased;}
+.page{max-width:1060px;margin:32px auto 56px;background:var(--card);
+  box-shadow:0 1px 2px rgba(16,24,39,.06),0 18px 48px rgba(16,24,39,.08);}
+.hero{position:relative;overflow:hidden;background:
+  radial-gradient(1200px 500px at 85% -10%,rgba(193,154,91,.20),transparent 60%),
+  linear-gradient(135deg,#0d1c30 0%,#152c49 55%,#1b3a5e 100%);
+  color:#fff;padding:46px 56px 34px;}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),
+                    linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+  background-size:56px 56px;mask-image:linear-gradient(to bottom,rgba(0,0,0,.55),transparent 70%);}
+.eyebrow{font-size:12px;letter-spacing:.22em;color:#c8b189;text-transform:uppercase;margin-bottom:14px;}
+.hero h1{font-family:"Noto Serif SC","Songti SC",serif;font-weight:900;font-size:40px;
+  line-height:1.2;margin:0 0 10px;letter-spacing:.02em;}
+.hero h1 span{font-family:"Noto Sans SC",sans-serif;font-weight:300;font-size:18px;
+  color:#c9d4e2;letter-spacing:.06em;margin-left:12px;}
+.hero h2{font-family:"Noto Serif SC","Songti SC","SimSun",serif;font-weight:500;font-size:19px;color:#e7dcc7;
+  margin:0 0 26px;letter-spacing:.03em;}
+.kpi{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border-top:1px solid rgba(255,255,255,.16);
+  border-bottom:1px solid rgba(255,255,255,.16);}
+.kpi div{padding:14px 12px 14px 0;border-right:1px solid rgba(255,255,255,.10);}
+.kpi div:last-child{border-right:none;}
+.kpi .lab{display:block;font-size:11px;color:#9fb0c6;letter-spacing:.08em;margin-bottom:4px;}
+.kpi .val{display:block;font-size:19px;font-weight:700;font-variant-numeric:tabular-nums;}
+.kpi .val small{font-size:12px;font-weight:400;color:#c9d4e2;margin-left:2px;}
+.hero-foot{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;font-size:12px;color:#aebdd0;}
+.pill{border:1px solid rgba(255,255,255,.22);padding:3px 12px;border-radius:20px;letter-spacing:.04em;}
+.pill.gold{border-color:rgba(193,154,91,.65);color:#e5cf9f;background:rgba(193,154,91,.10);}
+.body{padding:6px 56px 20px;}
+section{padding:34px 0 8px;border-bottom:1px solid var(--line);}
+section:last-of-type{border-bottom:none;}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:18px;}
+.num{font-family:"Noto Serif SC","Songti SC","SimSun",serif;font-size:13px;color:var(--gold);letter-spacing:.14em;font-weight:700;}
+.sec-head h3{font-family:"Noto Serif SC","Songti SC","SimSun",serif;font-size:25px;margin:0;font-weight:700;letter-spacing:.02em;}
+.sec-head em{font-style:normal;font-size:12px;color:var(--muted);margin-left:auto;letter-spacing:.04em;}
+p{margin:0 0 14px;font-size:15px;color:#29313d;text-align:justify;}
+.lead{font-size:16px;color:#1a2433;}
+.lead strong{color:var(--navy);}
+.hl{background:linear-gradient(transparent 62%,rgba(193,154,91,.28) 62%);padding:0 2px;}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0 6px;}
+.card{background:#f8f9fb;border:1px solid var(--line);border-top:3px solid var(--navy);
+  padding:16px 18px;border-radius:2px;}
+.card .t{font-size:11px;letter-spacing:.14em;color:var(--muted);margin-bottom:8px;}
+.card .m{font-size:20px;font-weight:700;color:var(--navy);line-height:1.35;}
+.card .d{font-size:12.5px;color:#59636f;margin-top:6px;line-height:1.6;}
+.card.warn{border-top-color:var(--red);} .card.warn .m{color:var(--red);}
+.quote{border-left:3px solid var(--gold);background:#fbf9f4;padding:16px 20px;margin:22px 0;
+  font-size:14px;color:#4a3f2a;line-height:1.8;}
+h4{font-size:17px;margin:26px 0 10px;color:var(--navy);font-weight:700;letter-spacing:.01em;}
+h4::before{content:"";display:inline-block;width:6px;height:6px;background:var(--gold);
+  transform:rotate(45deg);margin-right:9px;vertical-align:2px;}
+table{width:100%;border-collapse:collapse;margin:12px 0 8px;font-size:13.5px;
+  font-variant-numeric:tabular-nums;}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:middle;}
+th{background:#f6f7f9;color:#3d4755;font-weight:500;font-size:12.5px;letter-spacing:.03em;text-align:right;}
+th:first-child,td:first-child{text-align:left;}
+td.n,th.n{text-align:right;}
+tr.total td{border-top:1px solid #c9d0d9;border-bottom:1px solid #c9d0d9;font-weight:700;background:#fafbfc;}
+.neg{color:var(--red);} .pos{color:var(--green);}
+.note{font-size:11.5px;color:#77818e;line-height:1.7;margin:4px 0 10px;}
+.figure{margin:18px 0 22px;border:1px solid var(--line);background:#fff;padding:18px 18px 10px;}
+.fig-title{font-size:12.5px;color:#3d4755;font-weight:500;margin-bottom:2px;}
+.fig-title span{color:#8b95a2;font-weight:400;margin-left:8px;}
+svg{display:block;width:100%;height:auto;}
+.legend{display:flex;gap:18px;font-size:11.5px;color:#67717e;margin:2px 0 0 4px;}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:5px;vertical-align:1px;}
+.bars{margin:10px 0 6px;}
+.bar-row{display:grid;grid-template-columns:92px 1fr 116px;gap:12px;align-items:center;
+  padding:7px 0;border-bottom:1px dashed #eceff3;font-size:13px;}
+.bar-row .nm{color:#3d4755;}
+.bar-track{background:#f1f3f6;height:10px;position:relative;}
+.bar-fill{height:10px;background:linear-gradient(90deg,#24466d,#3f6d9b);}
+.bar-fill.g2{background:linear-gradient(90deg,#4a5c70,#71869c);}
+.bar-row .rt{text-align:right;color:#59636f;font-size:12.5px;font-variant-numeric:tabular-nums;}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+.callout{background:#fdf5f5;border:1px solid #efd9db;padding:14px 16px;margin:14px 0;font-size:13.5px;color:#5d2a2e;}
+.callout b{color:var(--red);}
+.callout.blue{background:#f3f7fb;border-color:#d7e2ec;color:#26405a;}
+.callout.blue b{color:var(--blue);}
+ul{margin:8px 0 14px;padding-left:20px;}
+li{font-size:14.5px;margin-bottom:7px;color:#29313d;}
+li b{color:var(--navy);}
+.matrix td{text-align:center;} .matrix td:first-child{text-align:left;}
+.matrix .cur{background:#fbf6ea;font-weight:700;color:#8a6528;}
+.tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:2px;background:#eef1f5;color:#4b5664;margin-left:4px;}
+.tag.red{background:#fbecec;color:#8f2a32;}
+.tag.green{background:#eaf4f0;color:#1d6f55;}
+.foot{background:#0f1c2d;color:#9fb0c6;padding:26px 56px 34px;font-size:11.5px;line-height:1.85;}
+.foot strong{color:#d8e0ea;font-weight:500;}
+.foot .disc{margin-top:10px;color:#8494a8;}
+@media (max-width:820px){
+  .hero,.body,.foot{padding-left:24px;padding-right:24px;}
+  .kpi{grid-template-columns:repeat(2,1fr);}
+  .kpi div:nth-child(2n){border-right:none;}
+  .cards,.two{grid-template-columns:1fr;}
+  .hero h1{font-size:29px;}
+  .hero h1 span{display:block;margin:8px 0 0;}
+  .bar-row{grid-template-columns:78px 1fr 96px;}
+}
+@media print{body{background:#fff}.page{box-shadow:none;margin:0;max-width:none}}
+
+.snav{position:sticky;top:0;z-index:80;display:flex;align-items:center;gap:10px;height:42px;padding:0 18px;background:#0d1c30;border-bottom:1px solid rgba(255,255,255,.10);font-family:"Noto Sans SC",system-ui,sans-serif;font-size:12px;color:#b9c8da;box-sizing:border-box}
+.snav a{color:#b9c8da;text-decoration:none}
+.snav a:hover{color:#fff;text-decoration:none}
+.snav .brand{font-family:"Noto Serif SC","Songti SC",Georgia,serif;font-weight:700;letter-spacing:.08em;color:#fff;font-size:13px}
+.snav .sep{color:#5b6f88}
+.snav .sp{margin-left:auto}
+</style>
+</head>
+<body>
+<nav class="snav"><a class="brand" href="../../index.html">工业地图</a><span class="sep">/</span><span>个股研究</span><span class="sp"></span><a href="../../chains/transmission-equipment/">产业链图谱 →</a></nav>
+
+<div class="page">
+
+<!-- ===== 头部 ===== -->
+<header class="hero">
+  <div class="eyebrow">个股深度研究 · 输配电装备 · A股</div>
+  <h1>中国西电<span>601179.SH</span></h1>
+  <h2>订单周期向上，现金流与估值是两道坎</h2>
+  <div class="kpi">
+    <div><span class="lab">收盘价（2026/12/01）</span><span class="val">10.54<small>元</small></span></div>
+    <div><span class="lab">总市值</span><span class="val">540.27<small>亿元</small></span></div>
+    <div><span class="lab">PE（TTM）</span><span class="val">36.4<small>倍</small></span></div>
+    <div><span class="lab">PB</span><span class="val">2.31<small>倍</small></span></div>
+    <div><span class="lab">研究观点</span><span class="val" style="color:#e5cf9f">中性 / 持有</span></div>
+  </div>
+  <div class="hero-foot">
+    <span class="pill gold">12个月合理区间 9.0–11.5 元</span>
+    <span class="pill">2026E PE 33.4x</span>
+    <span class="pill">2027E PE 26.7x</span>
+    <span class="pill">股息率 0.96%</span>
+    <span class="pill">数据截至 2026年三季度</span>
+  </div>
+</header>
+
+<div class="body">
+
+<!-- ===== 核心结论 ===== -->
+<section>
+  <div class="sec-head"><span class="num">00</span><h3>核心结论</h3><em>先给判断，再给证据</em></div>
+
+  <p class="lead">中国西电是本轮电网投资上行周期中，A股<b>品类最全、弹性最直接</b>的一次设备平台。2026年前三季度营收187.9亿元（+10.8%）、归母净利11.5亿元（+23.0%），三季度单季扣非增速42.5%，综合毛利率24.34%、同比提升2.21个百分点；1—7月特高压设备中标51.3亿元、份额17.5%，主网变电中标42.3亿元、份额8%，均列行业第一。<span class="hl">产业方向没有争议，争议在价格与现金。</span></p>
+
+  <p>前三季度经营性现金流净流出25.5亿元（上年同期净流入5.6亿元），应收账款108.6亿元、存货67.1亿元，增长由营运资金垫付；同时现价对应2026年一致预期约33倍PE，高于平高电气（22倍）、特变电工（23倍）等直接可比公司。我们的判断是：<b>基本面向上，但估值已把2028年的共识盈利提前兑现</b>，给予“中性/持有”，12个月合理区间9.0—11.5元；更好的风险回报出现在9元以下，或四季度回款让全年现金流转正、并得到年报验证之后。</p>
+
+  <div class="cards">
+    <div class="card">
+      <div class="t">基本面</div>
+      <div class="m">利润加速，毛利抬升</div>
+      <div class="d">9M26 归母净利 +23.0%，Q3 扣非 +42.5%；毛利率 24.34%，同比 +2.21pct；扣非净利高于归母，非经常项为负。</div>
+    </div>
+    <div class="card warn">
+      <div class="t">关键约束</div>
+      <div class="m">现金流出，应收高企</div>
+      <div class="d">9M26 经营现金流 -25.5亿元；应收 108.6亿元、约为归母净利的 8.6 倍；存货较年初 +27.1%。</div>
+    </div>
+    <div class="card">
+      <div class="t">估值</div>
+      <div class="m">已计入较多预期</div>
+      <div class="d">36.4x TTM / 33.4x 2026E，较可比均值溢价约四成；持有至2028年基准回报仅约8.6%/年。</div>
+    </div>
+  </div>
+
+  <div class="quote">
+    <b>最可能改变结论的两个未知项：</b>① 2026年四季度回款能否让全年经营现金流转正（2025年Q4单季经营现金流曾达+21.9亿元）；② 2027年特高压设备招标能否维持在250亿元以上——2026年前三批已达292.6亿元，高基数下的回落幅度决定2027—2028年的交付曲线。
+  </div>
+</section>
+
+<!-- ===== 1 需求与份额 ===== -->
+<section>
+  <div class="sec-head"><span class="num">01</span><h3>为什么是它：需求、份额与结构</h3><em>周期位置比短期业绩更重要</em></div>
+
+  <h4>1.1 十五五电网投资是“总盘子”，特高压是“放大器”</h4>
+  <p>国家电网“十五五”固定资产投资规划约4万亿元，较“十四五”的2.9万亿元增长约38%；国家能源局口径下，全国电网固定资产投资有望突破5万亿元，较“十四五”增长八成以上。2026年国网投资将首次超过8000亿元、同比增长15%以上，南网安排1800亿元，两网合计首破1万亿元；上半年国网已完成投资超3100亿元，同比+12.6%。</p>
+  <p>更关键的是结构：国网“十五五”规划投产15项特高压直流工程，跨省区输电能力提升35%，2030年在运在建跨区直流预计达40回、输电规模超3亿千瓦，较2025年底扩大两倍以上。反映到采购端，2026年前三批特高压设备招标金额292.61亿元，已超过2025年全年的220.62亿元，而2025年前三批仅37.80亿元。<span class="hl">招标高峰在2026年，收入与利润的高峰在2026—2028年逐步确认。</span></p>
+
+  <h4>1.2 中标份额第一，订单能见度覆盖一年多营收</h4>
+  <table>
+    <thead><tr><th>披露时间</th><th>项目</th><th class="n">中标金额（亿元）</th><th class="n">占2025年营收</th></tr></thead>
+    <tbody>
+      <tr><td>2026年6月</td><td>国网2026年特高压项目第二批设备</td><td class="n">18.99</td><td class="n">8.0%</td></tr>
+      <tr><td>2026年7月</td><td>国网2026年特高压项目第三批设备</td><td class="n">26.32</td><td class="n">11.1%</td></tr>
+      <tr><td>2026年7月</td><td>国网2026年输变电第三批变电设备</td><td class="n">14.97</td><td class="n">6.3%</td></tr>
+      <tr><td>2026年11月</td><td>国网2026年输变电第五批变电设备</td><td class="n">11.15</td><td class="n">4.7%</td></tr>
+      <tr class="total"><td>合计（公告原始口径）</td><td>—</td><td class="n">71.43</td><td class="n">30.1%</td></tr>
+    </tbody>
+  </table>
+  <p class="note">口径说明：以上为四次中标公告金额直接加总，未剔除可能重复计入的标包；中标不等于签署合同，合同不等于当期收入，特高压设备通常在中标后12—24个月分批交付确认。</p>
+  <p>份额层面，据中金公司统计，截至2026年7月底，公司特高压设备累计中标51.3亿元、市占率约17.5%，居行业第一；主网变电设备中标42.32亿元、市占率约8%，同样第一。在7月第三批特高压招标中，前五名供应商合计份额约70.77%，头部集中格局稳固——这既是公司的护城河，也是其估值溢价的来源。</p>
+
+  <h4>1.3 收入结构：变压器是压舱石，也是毛利短板</h4>
+  <div class="figure">
+    <div class="fig-title">2025年主营业务收入构成（亿元，括号内为毛利率）<span>合计 234.82 亿元</span></div>
+    <div class="bars">
+      <div class="bar-row"><span class="nm">变压器</span><span class="bar-track"><span class="bar-fill" style="width:100%"></span></span><span class="rt">100.79 ｜ 42.9% ｜ 18.43%</span></div>
+      <div class="bar-row"><span class="nm">开关</span><span class="bar-track"><span class="bar-fill" style="width:86.3%"></span></span><span class="rt">87.01 ｜ 37.1% ｜ 27.32%</span></div>
+      <div class="bar-row"><span class="nm">电力电子</span><span class="bar-track"><span class="bar-fill g2" style="width:39.4%"></span></span><span class="rt">39.72 ｜ 16.9% ｜ 16.49%</span></div>
+      <div class="bar-row"><span class="nm">研发检测</span><span class="bar-track"><span class="bar-fill g2" style="width:7.2%"></span></span><span class="rt">7.30 ｜ 3.1% ｜ 56.06%</span></div>
+    </div>
+  </div>
+  <p>变压器贡献四成以上收入，但2025年毛利率仅18.43%，比开关低8.9个百分点；其毛利率一年内提升4.08个百分点，是全年毛利改善的主要来源。开关业务毛利率27.32%、提升0.80个百分点，盈利质量更稳。这意味着公司的利润弹性主要来自<b>变压器交付结构向特高压倾斜、以及原材料点价与合同价格联动</b>，而非简单的产品组合升级——一旦特高压交付占比回落，变压器毛利率能否守住18%是重要观察点。</p>
+  <p>分市场看，2025年国内收入191.31亿元（+0.7%）、毛利率24.98%（+3.25pct）；海外收入43.52亿元（+54.0%）、占比升至18.3%，但毛利率仅11.96%、同比下降1.83个百分点。<b>海外是增量，短期也是毛利拖累</b>，其价值取决于设备类订单占比提升后能否把毛利率抬到13%以上。</p>
+
+  <h4>1.4 第二曲线：固态变压器与AIDC，期权而非利润</h4>
+  <p>子公司西安西电电力电子已具备固态变压器（SST）自主研制能力：10kV/2.42MVA/800V产品应用于贵安国家“东数西算”数据中心，10kV/2MVA/750V产品在西安高新区光储充园区挂网；2026年上半年再获海外数据中心13.8kVAC/800VDC订单，供货北美大型AI智算中心。但公司明确提示“产能规模偏小、以销定产、收入占比仍很低”，当前阶段应按<b>期权价值</b>而非当期盈利定价。为支撑技术迭代，前三季度研发费用10.72亿元、同比+54.8%，研发费率升至5.7%。</p>
+
+  <h4>1.5 产业链定位：西电站在链条的哪个位置</h4>
+  <p>一次设备是整条输配电链上价值量最高、格局最稳的环节，而西电的独特性在于“站内设备成套”：变压器、开关、换流阀、电容器、避雷器同时具备，可以承接整站招标，这是与单一品类公司的根本差异；代价是资源分散、单项份额被专精对手分流，资本回报率因此不高。</p>
+  <table>
+    <thead><tr><th>环节</th><th>代表标的（代码）</th><th>与西电的关系</th></tr></thead>
+    <tbody>
+      <tr><td>变压器</td><td>特变电工（600089）、保变电气（600550）、思源电气（002028）</td><td>直接竞争，西电变压器毛利率 18.4% 处于同业中低位</td></tr>
+      <tr><td>开关 / GIS</td><td>平高电气（600312）、思源电气（002028）</td><td>直接竞争；平高与西电同属中国电气装备集团</td></tr>
+      <tr><td>换流阀 / 直流控保</td><td>许继电气（000400）、国电南瑞（600406）</td><td>部分竞争；许继同门，南瑞为国网系龙头</td></tr>
+      <tr><td>二次设备 / 配网自动化</td><td>南瑞、四方股份（601126）、东方电子（000682）</td><td>互补：西电以一次设备为主，二次是短板</td></tr>
+      <tr><td>关键零部件</td><td>华明装备（002270）、神马电力（603530）、宝光股份（600379）</td><td>上游供应商，成本与交付的上游约束</td></tr>
+      <tr><td>电表 / 用电侧</td><td>海兴电力（603556）、威胜信息（688100）、林洋能源（601222）</td><td>弱相关，需求同源于电网资本开支</td></tr>
+    </tbody>
+  </table>
+  <p>三条主线值得分别跟踪：<b>特高压主设备</b>（西电、平高、特变、保变、许继、南瑞）看招标金额与份额；<b>主网设备市场化与出海</b>（思源、金盘科技、神马、华明）看海外毛利；<b>配网与用电侧</b>（南瑞、四方、东方电子、海兴、威胜、林洋）看批次招标量。研究优先级上，国电南瑞、思源电气、平高电气、许继电气、特变电工为必跟的五家，它们与西电在份额、估值与现金流三条线上构成最直接的参照。</p>
+  <p class="note">完整 27 只标的、三段式关系图谱与研究优先级，见同目录《产业链图谱-输配电设备》。</p>
+</section>
+
+<!-- ===== 2 财务 ===== -->
+<section>
+  <div class="sec-head"><span class="num">02</span><h3>财务核验：利润与现金的裂缝</h3><em>增长是真的，垫资也是真的</em></div>
+
+  <h4>2.1 三年一期：利润率改善确定，现金流转弱同样确定</h4>
+  <table>
+    <thead><tr><th>指标</th><th class="n">2023</th><th class="n">2024</th><th class="n">2025</th><th class="n">2026 Q1–Q3</th></tr></thead>
+    <tbody>
+      <tr><td>营业收入（亿元）</td><td class="n">210.01</td><td class="n">221.75</td><td class="n">237.56</td><td class="n">187.91</td></tr>
+      <tr><td>营收同比</td><td class="n">+13.2%</td><td class="n">+5.6%</td><td class="n">+7.1%</td><td class="n pos">+10.8%</td></tr>
+      <tr><td>归母净利润（亿元）</td><td class="n">8.97</td><td class="n">10.54</td><td class="n">12.70</td><td class="n">11.54</td></tr>
+      <tr><td>归母同比</td><td class="n">+44.9%</td><td class="n">+17.5%</td><td class="n">+20.5%</td><td class="n pos">+23.0%</td></tr>
+      <tr><td>扣非净利润（亿元）</td><td class="n">6.41</td><td class="n">9.97</td><td class="n">11.95</td><td class="n">11.83</td></tr>
+      <tr><td>销售毛利率</td><td class="n">—</td><td class="n">20.75%</td><td class="n">22.75%</td><td class="n pos">24.34%</td></tr>
+      <tr><td>经营活动现金流净额（亿元）</td><td class="n">12.65</td><td class="n">34.99</td><td class="n">27.40</td><td class="n neg">-25.52</td></tr>
+      <tr><td>加权ROE</td><td class="n">4.09%</td><td class="n">4.79%</td><td class="n">5.52%</td><td class="n">4.96%</td></tr>
+    </tbody>
+  </table>
+  <p class="note">2026年三季度扣非净利（11.83亿元）高于归母净利（11.54亿元），差额为负的非经常性损益，说明经营层面的利润质量好于报表利润；加权ROE为前三季度累计口径，未年化。</p>
+
+  <div class="figure">
+    <div class="fig-title">营业收入与归母净利润<span>2022—2026E，单位：亿元；2026E为券商一致预期区间中值</span></div>
+    <svg viewBox="0 0 720 320" role="img" aria-label="营业收入与归母净利润走势">
+      <line x1="60" y1="270" x2="700" y2="270" stroke="#d5dbe3"/>
+      <line x1="60" y1="200" x2="700" y2="200" stroke="#eceff3"/>
+      <line x1="60" y1="130" x2="700" y2="130" stroke="#eceff3"/>
+      <line x1="60" y1="60" x2="700" y2="60" stroke="#eceff3"/>
+      <text x="30" y="274" font-size="11" fill="#8b95a2" text-anchor="end">0</text>
+      <text x="30" y="204" font-size="11" fill="#8b95a2" text-anchor="end">100</text>
+      <text x="30" y="134" font-size="11" fill="#8b95a2" text-anchor="end">200</text>
+      <text x="30" y="64" font-size="11" fill="#8b95a2" text-anchor="end">300</text>
+        <rect x="78" y="140.1" width="64" height="129.9" fill="#24466d" opacity=".9"/>
+        <rect x="208" y="123" width="64" height="147" fill="#2a4f79" opacity=".9"/>
+        <rect x="338" y="114.8" width="64" height="155.2" fill="#305780" opacity=".9"/>
+        <rect x="468" y="103.7" width="64" height="166.3" fill="#365f86" opacity=".9"/>
+        <rect x="598" y="83.1" width="64" height="186.9" fill="#8ba3bd" opacity=".9"/>
+      <text x="110" y="132" font-size="11.5" fill="#3d4755" text-anchor="middle">185.5</text>
+      <text x="240" y="115" font-size="11.5" fill="#3d4755" text-anchor="middle">210.0</text>
+      <text x="370" y="107" font-size="11.5" fill="#3d4755" text-anchor="middle">221.8</text>
+      <text x="500" y="96" font-size="11.5" fill="#3d4755" text-anchor="middle">237.6</text>
+      <text x="630" y="75" font-size="11.5" fill="#3d4755" text-anchor="middle">267E</text>
+      <polyline points="110,226.7 240,207.2 370,196.2 500,181.1 630,156.6" fill="none" stroke="#c19a5b" stroke-width="2"/>
+      <circle cx="110" cy="226.7" r="3.2" fill="#c19a5b"/><circle cx="240" cy="207.2" r="3.2" fill="#c19a5b"/>
+      <circle cx="370" cy="196.2" r="3.2" fill="#c19a5b"/><circle cx="500" cy="181.1" r="3.2" fill="#c19a5b"/>
+      <circle cx="630" cy="156.6" r="3.2" fill="#c19a5b"/>
+      <text x="122" y="220" font-size="10.5" fill="#8a6528">6.2</text>
+      <text x="252" y="200" font-size="10.5" fill="#8a6528">9.0</text>
+      <text x="382" y="189" font-size="10.5" fill="#8a6528">10.5</text>
+      <text x="512" y="174" font-size="10.5" fill="#8a6528">12.7</text>
+      <text x="642" y="150" font-size="10.5" fill="#8a6528">16.2</text>
+      <text x="110" y="292" font-size="11" fill="#77818e" text-anchor="middle">2022</text>
+      <text x="240" y="292" font-size="11" fill="#77818e" text-anchor="middle">2023</text>
+      <text x="370" y="292" font-size="11" fill="#77818e" text-anchor="middle">2024</text>
+      <text x="500" y="292" font-size="11" fill="#77818e" text-anchor="middle">2025</text>
+      <text x="630" y="292" font-size="11" fill="#77818e" text-anchor="middle">2026E</text>
+    </svg>
+    <div class="legend"><span><i style="background:#2a4f79"></i>营业收入（左轴）</span><span><i style="background:#c19a5b"></i>归母净利润（右轴，0—30亿元）</span></div>
+  </div>
+
+  <h4>2.2 现金流桥接：31亿元的摆动来自哪里</h4>
+  <table>
+    <thead><tr><th>项目</th><th class="n">2026 Q1–Q3</th><th class="n">2025 Q1–Q3</th><th class="n">变动</th></tr></thead>
+    <tbody>
+      <tr><td>经营活动现金流净额（亿元）</td><td class="n neg">-25.52</td><td class="n">+5.55</td><td class="n neg">-31.07</td></tr>
+      <tr><td>销售商品、提供劳务收到的现金（同比增量）</td><td class="n" colspan="3">+10.89</td></tr>
+      <tr><td>购买商品、接受劳务支付的现金（同比增量）</td><td class="n" colspan="3">+39.08</td></tr>
+      <tr><td>购销环节净缺口</td><td class="n" colspan="3">-28.19</td></tr>
+      <tr class="total"><td>残差（税费、薪酬及其他经营性项目）</td><td class="n" colspan="3">约 -2.88</td></tr>
+    </tbody>
+  </table>
+  <p class="note">桥接口径：以2025年三季报为基期，按现金流量表“销售收现”“购买付现”两项同比增量与经营净现金流变动额对照；残差为差额倒挤，未逐项勾稽。</p>
+  <p>拆开看，这不是“利润造假”式的背离，而是典型的<b>订单驱动型营运资金占用</b>：收入增长10.8%、销售收现只增10.89亿元，采购付现却多支出39.08亿元，差额被存货与预付账款吸收。三季度末存货67.1亿元，较年初增长27.1%；应收账款108.58亿元，同比仅增1.83%。公司在10月投资者交流中称“订单持续增长、在手订单充裕”，存货上升对应的是为四季度及2027年交付备货。</p>
+  <p>但另一面必须承认：应收账款相当于2025年营收的45.7%、约167天周转，是归母净利的8.6倍。电网客户信用等级高、坏账风险低，可回款节奏由工程验收与预算拨付决定，<b>公司对现金流的控制力弱于对订单的获取力</b>。2025年四季度单季经营现金流曾达+21.9亿元，若2026年Q4复制这一季节性，全年现金流有望回到零附近；若Q4回款不及预期，2027年的分红与扩产都将依赖账面现金（三季度末货币资金78.19亿元、有息负债仅12.06亿元，短期无流动性压力）。</p>
+
+  <div class="two">
+    <div>
+      <h4>2.3 资本回报：净现金之外的ROE只有约8.7%</h4>
+      <p>2025年加权ROE 5.52%，三季度末归母净资产235.85亿元，扣除约66亿元净现金（货币资金78.19亿元减去有息负债12.06亿元）后，以TTM归母净利14.85亿元计算的经营性ROE约8.7%。这一水平说明：<b>公司赚的是制造与交付的钱，不是资本回报的钱</b>；估值中的溢价必须由成长兑现，而不能由ROE支撑。</p>
+    </div>
+    <div>
+      <h4>2.4 分红：派息率提升，但股息率不足1%</h4>
+      <p>2025年度现金分红合计5.18亿元（中期2.41亿元+年度2.77亿元），派息率40.78%，较往年明显提升；按现价计算股息率仅0.96%。在现金流为负的年份，分红依靠存量现金而非当年经营成果覆盖，<b>它不构成估值底，也不足以吸引绝对收益资金</b>。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 3 估值 ===== -->
+<section>
+  <div class="sec-head"><span class="num">03</span><h3>估值：现价已经买下了什么</h3><em>用可比与反推，而不是目标价口号</em></div>
+
+  <h4>3.1 可比公司：溢价四成，盈利质量并不占优</h4>
+  <table>
+    <thead><tr><th>公司</th><th>代码</th><th class="n">总市值（亿元）</th><th class="n">PE（TTM）</th><th class="n">PB</th><th class="n">2026E PE</th><th>业务特征</th></tr></thead>
+    <tbody>
+      <tr><td><b>中国西电</b></td><td>601179.SH</td><td class="n">540.27</td><td class="n">36.4</td><td class="n">2.31</td><td class="n">33.4</td><td>一次设备全品类平台</td></tr>
+      <tr><td>平高电气</td><td>600312.SH</td><td class="n">305.58</td><td class="n">22.3</td><td class="n">2.56</td><td class="n">—</td><td>开关（GIS）为主</td></tr>
+      <tr><td>许继电气</td><td>000400.SZ</td><td class="n">271.65</td><td class="n">31.3</td><td class="n">—</td><td class="n">—</td><td>二次设备、直流控保</td></tr>
+      <tr><td>思源电气</td><td>002028.SZ</td><td class="n">893.44</td><td class="n">26.6</td><td class="n">5.09</td><td class="n">—</td><td>一次+二次、海外占比高</td></tr>
+      <tr><td>特变电工</td><td>600089.SH</td><td class="n">926.24</td><td class="n">23.1</td><td class="n">—</td><td class="n">—</td><td>变压器+多晶硅+煤炭</td></tr>
+    </tbody>
+  </table>
+  <p class="note">行情与估值为2026年12月1日收盘口径；PE为TTM。平高电气、许继电气与中国西电同属中国电气装备集团，业务重叠度最高，但三者业务结构与毛利率差异较大，比较仅作边界参考。</p>
+  <p>可比公司TTM PE均值约25.8倍，中国西电36.4倍，溢价约41%。溢价的合理性来自三点：特高压份额第一、品类最全带来的整站成套能力、以及固态变压器/AIDC的期权；但公司ROE（5.5%）低于平高电气与思源电气的资本回报水平，现金流质量亦不占优。<b>换句话说，市场买的是“周期弹性+主题期权”，不是“盈利质量”。</b></p>
+
+  <h4>3.2 反推：当前市值需要什么才能成立</h4>
+  <p>按两家券商预测中值，2026—2028年归母净利约16.2 / 20.2 / 25.5亿元，对应EPS 0.315 / 0.394 / 0.497元。现价10.54元对应33.4x / 26.7x / 21.2x。若持有至2028年底、以25倍退出，市值约638亿元，较当前540亿元仅高出18%，<b>两年年化回报约8.6%</b>；给30倍则年化约19%，给20倍则年化约-2.8%。在基准情形下，风险补偿并不充分。</p>
+
+  <h4>3.3 情景：三种2027年盈利下的股价区间</h4>
+  <table class="matrix">
+    <thead><tr><th>情景</th><th class="n">2027E归母（亿元）</th><th class="n">EPS（元）</th><th class="n">20x</th><th class="n">25x</th><th class="n">30x</th><th>核心假设</th></tr></thead>
+    <tbody>
+      <tr><td>悲观</td><td class="n">16.5</td><td class="n">0.322</td><td class="n">6.4</td><td class="n">8.0</td><td class="n">9.7</td><td>特高压交付后移、常规产品价格竞争、海外毛利率维持11%—12%</td></tr>
+      <tr><td>中性</td><td class="n">20.5</td><td class="n">0.400</td><td class="n">8.0</td><td class="n cur">10.0</td><td class="n">12.0</td><td>一致预期兑现，毛利率维持24%左右，海外小幅改善</td></tr>
+      <tr><td>乐观</td><td class="n">23.5</td><td class="n">0.458</td><td class="n">9.2</td><td class="n">11.5</td><td class="n">13.8</td><td>特高压+海外设备订单超预期，SST放量，毛利率升至26%</td></tr>
+    </tbody>
+  </table>
+  <p class="note">股价=EPS×PE，按总股本51.26亿股计算，未考虑分红与股本变动；区间为研究情景测算，不是收益承诺。</p>
+  <p>现价10.54元大致落在“中性情景×26.4倍”的位置，即市场已经按略高于可比均值的倍数，给了一致预期一个不低的定价。<span class="hl">向上需要盈利超预期或估值再扩张，向下只需要一个季度的回款或招标低于预期。</span></p>
+
+  <div class="figure">
+    <div class="fig-title">股价路径：2026年初的脉冲与之后的回撤<span>月度收盘价，2025/01—2026/12/01，元</span></div>
+    <svg viewBox="0 0 720 280" role="img" aria-label="中国西电月度收盘价走势">
+      <line x1="50" y1="240" x2="700" y2="240" stroke="#e2e6ec"/>
+      <line x1="50" y1="185.9" x2="700" y2="185.9" stroke="#eceff3"/>
+      <line x1="50" y1="124.7" x2="700" y2="124.7" stroke="#eceff3"/>
+      <line x1="50" y1="63.5" x2="700" y2="63.5" stroke="#eceff3"/>
+      <text x="40" y="189" font-size="10.5" fill="#8b95a2" text-anchor="end">10</text>
+      <text x="40" y="128" font-size="10.5" fill="#8b95a2" text-anchor="end">15</text>
+      <text x="40" y="67" font-size="10.5" fill="#8b95a2" text-anchor="end">20</text>
+      <line x1="361.3" y1="50" x2="361.3" y2="240" stroke="#c19a5b" stroke-dasharray="4 4" opacity=".7"/>
+      <text x="366" y="62" font-size="10" fill="#8a6528">2026年初行情启动</text>
+      <polyline points="50,218.2 78.3,224.7 106.6,226.1 134.9,231.3 163.2,231 191.5,232.1 219.8,227.1 248.1,227 276.4,224 304.7,209.7 333,205.3 361.3,195.9 389.6,129.7 417.9,110.3 446.2,121 474.5,100.1 502.8,104.4 531.1,124.6 559.4,144 587.7,152.4 616,165.2 644.3,180.9 672.6,177.2 700,178.3"
+        fill="none" stroke="#1b3557" stroke-width="2.2"/>
+      <circle cx="446.2" cy="54.3" r="4" fill="#a8232c"/>
+      <line x1="446.2" y1="58" x2="446.2" y2="121" stroke="#a8232c" stroke-dasharray="3 3" opacity=".6"/>
+      <text x="452" y="48" font-size="10.5" fill="#a8232c">盘中高点 20.65（3/10）</text>
+      <circle cx="700" cy="178.3" r="4" fill="#c19a5b"/>
+      <text x="694" y="196" font-size="10.5" fill="#8a6528" text-anchor="end">现价 10.54</text>
+      <text x="50" y="262" font-size="10" fill="#8b95a2">2025/01</text>
+      <text x="191.5" y="262" font-size="10" fill="#8b95a2" text-anchor="middle">2025/06</text>
+      <text x="361.3" y="262" font-size="10" fill="#8b95a2" text-anchor="middle">2025/12</text>
+      <text x="531.1" y="262" font-size="10" fill="#8b95a2" text-anchor="middle">2026/06</text>
+      <text x="700" y="262" font-size="10" fill="#8b95a2" text-anchor="end">2026/12</text>
+    </svg>
+  </div>
+  <p>股价在2026年1—3月由9.21元最高冲至20.65元（区间最大涨幅124%），随后回撤至11月的9.60元，最大回撤53%；现价较2025年末上涨15.8%。这轮脉冲由特高压招标放量、AIDC主题与央企市值管理预期共同驱动，<b>业绩只兑现了其中一部分，估值先走完了全程</b>。当前位置已回到2026年11月低点附近，情绪出清较为充分，但缺乏新的向上催化。</p>
+</section>
+
+<!-- ===== 4 风险与跟踪 ===== -->
+<section>
+  <div class="sec-head"><span class="num">04</span><h3>风险与跟踪：什么会推翻判断</h3><em>给出可验证的科目与窗口</em></div>
+
+  <table>
+    <thead><tr><th>风险</th><th>传导路径</th><th class="n">影响</th><th>观察信号</th></tr></thead>
+    <tbody>
+      <tr><td><b>现金流与应收（高）</b></td><td>订单放量→备货与垫资→经营现金流为负；若回款持续弱于收入，扩产与分红依赖存量现金</td><td class="n">高</td><td>Q4单季经营现金流；应收周转天数；应收增速是否持续高于收入增速</td></tr>
+      <tr><td><b>特高压招标高基数（中高）</b></td><td>2026年前三批招标292.6亿元为历史峰值，2027年同比回落将压制2028年交付</td><td class="n">中高</td><td>2027年特高压首批招标金额；国网年度投资计划</td></tr>
+      <tr><td><b>毛利率回落（中）</b></td><td>特高压交付占比下降、铜与硅钢价格上行、常规产品价格竞争</td><td class="n">中</td><td>单季毛利率是否守住23%；变压器毛利率能否维持18%以上</td></tr>
+      <tr><td><b>海外盈利（中）</b></td><td>海外收入占比升至18.3%但毛利率仅11.96%，扩张摊薄综合毛利；贸易政策与汇率扰动</td><td class="n">中</td><td>海外收入增速与毛利率；设备类订单占比</td></tr>
+      <tr><td><b>估值（高）</b></td><td>33x 2026E 已高于可比，若增速回落至15%以下，估值向22—25x 回归</td><td class="n">高</td><td>2026年报增速；机构一致预期的调整方向</td></tr>
+      <tr><td><b>同业与关联交易（低—中）</b></td><td>控股股东中国电气装备旗下平高、许继等存在业务重叠，关联采购与同业竞争受监管关注</td><td class="n">低—中</td><td>关联交易占比；集团整合与资产注入进展</td></tr>
+    </tbody>
+  </table>
+
+  <h4>跟踪清单（按披露窗口排序）</h4>
+  <table>
+    <thead><tr><th>时间</th><th>验证点</th><th>阈值（维持中性偏积极）</th></tr></thead>
+    <tbody>
+      <tr><td>2027年1月</td><td>国网2027年投资计划</td><td>固定资产投资不低于8000亿元，特高压直流动工数量不减少</td></tr>
+      <tr><td>2027年3—4月</td><td>2026年年报</td><td>全年经营现金流转正；综合毛利率≥23.5%；应收周转天数≤165天</td></tr>
+      <tr><td>2027年Q1—Q3</td><td>2027年特高压首批招标</td><td>公司中标金额≥40亿元、份额维持15%以上</td></tr>
+      <tr><td>2027年8月</td><td>2027年中报</td><td>海外收入毛利率≥13%；SST等新业务收入占比出现可量化提升</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout blue">
+    <b>什么会让我们转向更积极：</b>年报经营现金流转正且应收周转改善，同时股价回落至9元以下（对应2027E约22.5倍），即“基本面验证+估值折价”同时出现。 <b>什么会让我们转向更谨慎：</b>2027年首批特高压招标公司份额跌破12%，或单季毛利率跌破22%。
+  </div>
+</section>
+
+<!-- ===== 5 结论 ===== -->
+<section>
+  <div class="sec-head"><span class="num">05</span><h3>结论</h3><em>好公司，不等于好价格</em></div>
+  <p>中国西电处在“十五五”电网投资最确定的赛道上，份额、品类与订单三项指标都支持未来两年双位数增长；2026年三季度利润加速、毛利率抬升，证明特高压交付的盈利弹性是真实的。它的短板同样清晰：<b>资本回报率不高、现金流受制于电网结算节奏、海外业务毛利偏低</b>，这些决定了它更适合用“周期成长”而非“核心资产”的框架定价。</p>
+  <p>以10.54元计，市场给出的33倍2026年PE，已接近把2028年的共识盈利折现回来。<b>我们的结论是中性/持有</b>：不否认产业趋势，也不回避价格已透支；等待四季度现金流验证，或等待9元以下的估值折价，是更理性的介入时点。</p>
+</section>
+
+</div>
+
+<!-- ===== 页脚 ===== -->
+<footer class="foot">
+  <strong>数据来源与口径</strong><br>
+  行情、市值、PE/PB：Wind、同花顺，2026年12月1日收盘；财务数据：公司2025年年度报告、2026年第三季度报告（合并口径，人民币）；中标与份额：公司中标公告、上海证券报、中金公司统计；行业投资：国家电网、国家能源局、新华社公开信息；一致预期：华安证券（2026—2028年归母16.44/20.58/26.41亿元）、国联民生（15.87/19.88/24.58亿元），本报告取区间中值。
+  <div class="disc">
+    本报告为基于公开信息的研究观点，不构成投资建议，不承诺收益，不提供买卖指令、个性化仓位或止损安排。估值情景为条件化测算，实际结果可能因招标节奏、原材料价格、汇率与政策变化而与假设显著不同。报告截点为2026年12月1日，此后披露的信息可能改变结论。
+  </div>
+</footer>
+
+</div>
+</body>
+</html>

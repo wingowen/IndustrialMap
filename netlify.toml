@@ -1,0 +1,18 @@
+[build]
+  publish = "."
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[redirects]]
+  from = "/stocks/601179"
+  to = "/stocks/601179-china-xd/"
+  status = 301
+
+[[redirects]]
+  from = "/chains/transmission"
+  to = "/chains/transmission-equipment/"
+  status = 301
