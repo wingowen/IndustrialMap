@@ -457,7 +457,7 @@ def build_index(version="v2026.12.01"):
 </div>
 
 <main class="wrap">
-  <section class="section"><div class="pbar"><div><b>22 只重点标的，按 12 条链排好</b><p>只给档位、验证信号与证伪条件；估值与买点回到个股财报核对。</p></div><a href="picks/">打开标的清单 →</a></div></section>
+  <section class="section"><div class="pbar"><div><b>20 只重点标的，按 12 条链排好</b><p>只给档位、验证信号与证伪条件；估值与买点回到个股财报核对。</p></div><a href="picks/">打开标的清单 →</a></div></section>
 {sections}
   <section class="section">
     <div class="sec-head"><h2>从图谱到标的：8 个可跟踪的观察点</h2><em>先用环节位置筛，再用验证信号排序；估值另算</em></div>
