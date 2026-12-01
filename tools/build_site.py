@@ -85,7 +85,7 @@ CHAINS = [
    metrics=["国内晶圆厂资本开支与设备招标中标金额","出口管制清单与许可变化（月度跟踪）","存储价格与 HBM 产能爬坡节奏"],
    p0=["北方华创 002371","中微公司 688012","中船特气 688146"], p1=["拓荆科技 688072","沪硅产业 688126","兆易创新 603986","长电科技 600584"]),
 
- dict(slug="ai-computing", name="AI 算力与光模块", group="AI 与技术革命", status="brief",
+ dict(slug="ai-computing", name="AI 算力与光模块", group="AI 与技术革命", status="built",
    tagline="海外云厂资本开支上修叠加 1.6T 放量，算力链仍是全市场成交额的重心。",
    stage="高位景气 · 成交额集中",
    facts=["2026 年上半年 CPO 板块 +91.98%、PCB +76.60%、液冷服务器 +32.42%（财联社年中盘点）。",
@@ -102,7 +102,7 @@ CHAINS = [
    metrics=["北美四大云厂季度 Capex 与指引","800G/1.6T 光模块月度出货与价格","AI 服务器交付量与 GPU 供给"],
    p0=["中际旭创 300308","新易盛 300502","沪电股份 002463"], p1=["天孚通信 300394","胜宏科技 300476","工业富联 601138","寒武纪 688256"]),
 
- dict(slug="humanoid-robotics", name="人形机器人与具身智能", group="AI 与技术革命", status="brief",
+ dict(slug="humanoid-robotics", name="人形机器人与具身智能", group="AI 与技术革命", status="built",
    tagline="从样机走向量产，卡点不在整机，而在零部件一致性、成本与泛化能力。",
    stage="主题发酵 · 量产前夜",
    facts=["高盛把 2026 年全球人形机器人出货预测上调至 7.5 万台，2030 年约 89 万台、2035 年约 650 万台。",
@@ -119,7 +119,7 @@ CHAINS = [
    metrics=["特斯拉 Optimus 产量与 BOM 成本","国内人形机器人季度出货量与中标订单","核心零部件价格年降幅度"],
    p0=["三花智控 002050","拓普集团 601689","绿的谐波 688017"], p1=["双环传动 002472","鸣志电器 603728","兆威机电 003021","埃斯顿 002747"]),
 
- dict(slug="advanced-display", name="新型显示与玻璃基板", group="AI 与技术革命", status="brief",
+ dict(slug="advanced-display", name="新型显示与玻璃基板", group="AI 与技术革命", status="built",
    tagline="玻璃基板是先进封装与显示的交汇点，2026 上半年涨得最猛的分支之一。",
    stage="主升 · 2026H1 +106.66%",
    facts=["2026 年上半年玻璃基板板块上涨 106.66%，沃格光电为板块代表（财联社年中盘点）。",
@@ -134,7 +134,7 @@ CHAINS = [
    metrics=["面板价格与稼动率（月度）","玻璃基板送样/量产进度","Micro LED 与先进封装客户导入"],
    p0=["沃格光电 603773","京东方A 000725","凯盛科技 600552"], p1=["TCL科技 000100","彩虹股份 600707"]),
 
- dict(slug="solid-state-battery", name="固态电池", group="供需与资源", status="brief",
+ dict(slug="solid-state-battery", name="固态电池", group="供需与资源", status="built",
    tagline="半固态已经上车，全固态还在工程化深水区；主题热度高，兑现要看 2027。",
    stage="主题波动 · 工程化早期",
    facts=["2025 年国内半固态装车约 31.7GWh，占动力电池装机约 4%；2026 被视为半固态量产元年（新浪财经 2026-11-03）。",
@@ -150,7 +150,7 @@ CHAINS = [
    metrics=["全固态中试线投产与装车公告（区分下线/装车/规划）","电芯成本（元/Wh）与良率","车企定点与小批量订单"],
    p0=["宁德时代 300750","国轩高科 002074","当升科技 300073"], p1=["亿纬锂能 300014","容百科技 688005","璞泰来 603659","天赐材料 002709"]),
 
- dict(slug="rare-earth", name="稀土永磁与战略资源", group="供需与资源", status="brief",
+ dict(slug="rare-earth", name="稀土永磁与战略资源", group="供需与资源", status="built",
    tagline="供给刚性叠加机器人、新能源需求，战略资源正在被重新定价。",
    stage="低位反弹 · 供给约束",
    facts=["2026-12-01 稀土板块单日涨停潮，北方稀土、盛和资源、中稀有色、中国稀土集体封板。",
@@ -164,7 +164,7 @@ CHAINS = [
    metrics=["氧化镨钕现货价格（日度）","年度开采/冶炼配额与出口量","磁材企业开工率与库存"],
    p0=["北方稀土 600111","金力永磁 300748","中国稀土 000831"], p1=["盛和资源 600392","中稀有色 600259","正海磁材 300224"]),
 
- dict(slug="energy-storage", name="新型储能", group="政策主线", status="brief",
+ dict(slug="energy-storage", name="新型储能", group="政策主线", status="built",
    tagline="容量电价给独立储能“保底收益”，行业从装机导向转向效益导向。",
    stage="政策落地 · 结构升级",
    facts=["“十五五”新型电力系统规划：新增新型储能约 1.6 亿千瓦，2030 年达到 3 亿千瓦，其中电网侧独立储能 1.4 亿千瓦。",
@@ -179,7 +179,7 @@ CHAINS = [
    metrics=["各省容量电价细则与独立储能清单","储能 EPC 中标价格（元/Wh）","月度新增装机与利用小时"],
    p0=["阳光电源 300274","宁德时代 300750","科华数据 002335"], p1=["亿纬锂能 300014","派能科技 688063","南都电源 300068"]),
 
- dict(slug="low-altitude", name="低空经济", group="政策主线", status="brief",
+ dict(slug="low-altitude", name="低空经济", group="政策主线", status="built",
    tagline="从概念展示转入适航攻坚，2026 是取证与量产的关键年。",
    stage="适航攻坚 · 商业化前夜",
    facts=["新修订《民用航空法》2026-07-01 施行，首设“发展促进”专章，明确 300 米以下分类分级管理。",
@@ -195,7 +195,7 @@ CHAINS = [
    metrics=["型号合格证（TC）与生产许可证进度","起降场/航线开通数量","eVTOL 在手订单与交付"],
    p0=["万丰奥威 002085","中信海直 000099","莱斯信息 688631"], p1=["纵横股份 688070","宗申动力 001696"]),
 
- dict(slug="commercial-space", name="商业航天与卫星互联网", group="政策主线", status="brief",
+ dict(slug="commercial-space", name="商业航天与卫星互联网", group="政策主线", status="built",
    tagline="火箭复用与卫星批产降本，航空航天被列为新兴支柱产业。",
    stage="组网加速 · 降本竞赛",
    facts=["“十五五”规划把航空航天列为新兴支柱产业，政府工作报告提出加快发展卫星互联网。",
@@ -211,7 +211,7 @@ CHAINS = [
    metrics=["年度发射次数与入轨卫星数","单公斤入轨报价","星座组网完成率与终端出货"],
    p0=["中国卫星 600118","航天电子 600879","铖昌科技 001270"], p1=["上海瀚讯 300762","斯瑞新材 688102","铂力特 688333","中国卫通 601698"]),
 
- dict(slug="innovative-drugs", name="创新药", group="政策主线", status="brief",
+ dict(slug="innovative-drugs", name="创新药", group="政策主线", status="built",
    tagline="BD 出海从偶发事件变成系统性能力，行情开始检验真业绩。",
    stage="出海高景气 · 业绩验证",
    facts=["2026 上半年创新药 BD 共 81 笔、潜在总额约 1100 亿美元，已达 2025 年全年的约 80%（国家药监局）。",
@@ -227,7 +227,7 @@ CHAINS = [
    metrics=["季度 BD 笔数与首付款总额","重点品种 III 期数据读出（ASCO/ESMO/WCLC）","医保谈判与入院放量"],
    p0=["恒瑞医药 600276","百济神州 688235","荣昌生物 688331"], p1=["药明康德 603259","君实生物 688159","复星医药 600196"]),
 
- dict(slug="fusion", name="可控核聚变", group="未来产业", status="brief",
+ dict(slug="fusion", name="可控核聚变", group="未来产业", status="built",
    tagline="未来能源的终局选项，工程化仍在早期，二级市场以主题交易为主。",
    stage="主题早期 · 工程验证",
    facts=["“十五五”规划把氢能和核聚变能列为未来产业，要求构建未来产业全链条培育体系。",
@@ -373,6 +373,7 @@ def build_index(version="v2026.12.01"):
     n=len(codes)
     built=sum(1 for c in CHAINS if c['status']=='built')
     brief=len(CHAINS)-built
+    brief_badge=f'{brief_badge}' if brief else ''
     cards_by_group = {g: [] for g in GROUP_ORDER}
     for c in CHAINS:
         cards_by_group[c["group"]].append(card(c))
@@ -430,11 +431,14 @@ def build_index(version="v2026.12.01"):
 .wsub{{display:block;font-size:11px;color:#7b8698;margin-top:2px}}
 .wnote{{margin-top:10px;font-size:11.5px;color:#7b8698;line-height:1.8}}
 @media(max-width:900px){{.cards{{grid-template-columns:1fr 1fr}}.wtable{{display:block;overflow:auto}}}}
+.pbar{{display:flex;justify-content:space-between;align-items:center;gap:16px;background:#12263f;color:#fff;padding:18px 22px}}
+.pbar b{{font-size:15px}} .pbar p{{font-size:11.5px;color:#b9c8da;margin-top:4px}}
+.pbar a{{font-size:12px;color:#e8c987;white-space:nowrap;text-decoration:none}}
 @media(max-width:820px){{.cards{{grid-template-columns:1fr}}.stats{{grid-template-columns:repeat(2,1fr)}}}}
 </style>
 </head>
 <body>
-<nav class="snav"><a class="brand" href="index.html">工业地图</a><span class="sep">/</span><span>产业链总览</span><span class="sp"></span><a href="versions/">历史版本</a></nav>
+<nav class="snav"><a class="brand" href="index.html">工业地图</a><span class="sep">/</span><span>产业链总览</span><span class="sp"></span><a href="picks/">标的清单</a><span class="sep">|</span><a href="versions/">历史版本</a></nav>
 
 <header class="hero">
   <div class="wrap">
@@ -453,6 +457,7 @@ def build_index(version="v2026.12.01"):
 </div>
 
 <main class="wrap">
+  <section class="section"><div class="pbar"><div><b>22 只重点标的，按 12 条链排好</b><p>只给档位、验证信号与证伪条件；估值与买点回到个股财报核对。</p></div><a href="picks/">打开标的清单 →</a></div></section>
 {sections}
   <section class="section">
     <div class="sec-head"><h2>从图谱到标的：8 个可跟踪的观察点</h2><em>先用环节位置筛，再用验证信号排序；估值另算</em></div>

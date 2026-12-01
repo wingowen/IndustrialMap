@@ -137,7 +137,7 @@
     "slug": "ai-computing",
     "name": "AI 算力与光模块",
     "group": "AI 与技术革命",
-    "status": "brief",
+    "status": "built",
     "tagline": "海外云厂资本开支上修叠加 1.6T 放量，算力链仍是全市场成交额的重心。",
     "stage": "高位景气 · 成交额集中",
     "facts": [
@@ -207,7 +207,7 @@
     "slug": "humanoid-robotics",
     "name": "人形机器人与具身智能",
     "group": "AI 与技术革命",
-    "status": "brief",
+    "status": "built",
     "tagline": "从样机走向量产，卡点不在整机，而在零部件一致性、成本与泛化能力。",
     "stage": "主题发酵 · 量产前夜",
     "facts": [
@@ -277,7 +277,7 @@
     "slug": "advanced-display",
     "name": "新型显示与玻璃基板",
     "group": "AI 与技术革命",
-    "status": "brief",
+    "status": "built",
     "tagline": "玻璃基板是先进封装与显示的交汇点，2026 上半年涨得最猛的分支之一。",
     "stage": "主升 · 2026H1 +106.66%",
     "facts": [
@@ -335,7 +335,7 @@
     "slug": "solid-state-battery",
     "name": "固态电池",
     "group": "供需与资源",
-    "status": "brief",
+    "status": "built",
     "tagline": "半固态已经上车，全固态还在工程化深水区；主题热度高，兑现要看 2027。",
     "stage": "主题波动 · 工程化早期",
     "facts": [
@@ -400,7 +400,7 @@
     "slug": "rare-earth",
     "name": "稀土永磁与战略资源",
     "group": "供需与资源",
-    "status": "brief",
+    "status": "built",
     "tagline": "供给刚性叠加机器人、新能源需求，战略资源正在被重新定价。",
     "stage": "低位反弹 · 供给约束",
     "facts": [
@@ -454,7 +454,7 @@
     "slug": "energy-storage",
     "name": "新型储能",
     "group": "政策主线",
-    "status": "brief",
+    "status": "built",
     "tagline": "容量电价给独立储能“保底收益”，行业从装机导向转向效益导向。",
     "stage": "政策落地 · 结构升级",
     "facts": [
@@ -513,7 +513,7 @@
     "slug": "low-altitude",
     "name": "低空经济",
     "group": "政策主线",
-    "status": "brief",
+    "status": "built",
     "tagline": "从概念展示转入适航攻坚，2026 是取证与量产的关键年。",
     "stage": "适航攻坚 · 商业化前夜",
     "facts": [
@@ -576,7 +576,7 @@
     "slug": "commercial-space",
     "name": "商业航天与卫星互联网",
     "group": "政策主线",
-    "status": "brief",
+    "status": "built",
     "tagline": "火箭复用与卫星批产降本，航空航天被列为新兴支柱产业。",
     "stage": "组网加速 · 降本竞赛",
     "facts": [
@@ -641,7 +641,7 @@
     "slug": "innovative-drugs",
     "name": "创新药",
     "group": "政策主线",
-    "status": "brief",
+    "status": "built",
     "tagline": "BD 出海从偶发事件变成系统性能力，行情开始检验真业绩。",
     "stage": "出海高景气 · 业绩验证",
     "facts": [
@@ -705,7 +705,7 @@
     "slug": "fusion",
     "name": "可控核聚变",
     "group": "未来产业",
-    "status": "brief",
+    "status": "built",
     "tagline": "未来能源的终局选项，工程化仍在早期，二级市场以主题交易为主。",
     "stage": "主题早期 · 工程验证",
     "facts": [

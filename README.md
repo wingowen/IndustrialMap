@@ -11,13 +11,14 @@
 | `/` | 总入口：12 条热门产业链，按政策主线 / AI 与技术革命 / 供需与资源 / 未来产业分组 |
 | `/chains/transmission-equipment/` | 特高压与电网设备（已深研：19 节点 · 27 标的 · 51 路线，三视图） |
 | `/chains/semiconductor-equipment/` | 半导体设备与材料（已深研：17 节点 · 36 标的 · 29 条路线；节点抽屉 + 标的筛选 + 选股四步法） |
-| `/chains/ai-computing/` 等 10 条 | AI 算力、人形机器人、新型显示、固态电池、稀土、新型储能、低空经济、商业航天、创新药、可控核聚变（线索页） |
+| `/chains/ai-computing/` 等 10 条 | AI 算力、人形机器人、新型显示、固态电池、稀土、新型储能、低空经济、商业航天、创新药、可控核聚变（均已深研：地图 + 路线 + 标的 + 结论） |
+| `/picks/` | 全站标的清单：20 只重点标的，含为什么现在看、验证信号、证伪条件 |
 | `/stocks/601179-china-xd/` | 中国西电（601179.SH）投资研究报告 |
 | `/versions/` | 历史版本：每次改版保留一份入口快照，可回溯当时收录了哪些链条 |
 
 ## 生成与版本
 
-页面由 `tools/build_site.py` 生成，数据在脚本的 `CHAINS` 里，同时导出 `data/chains.json`。改完跑：
+10 条链页由 `tools/build_chains_deep.py` 生成，半导体页由 `tools/build_semi.py` 生成，入口与版本由 `tools/build_site.py` 生成。页面由 `tools/build_site.py` 生成，数据在脚本的 `CHAINS` 里，同时导出 `data/chains.json`。改完跑：
 
 ```bash
 python3 tools/build_site.py --version v2026.12.02 --date 2026-12-02 --summary "更新：……"

@@ -1,0 +1,94 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>标的清单 · 2026-12-01 | 工业地图</title><style>
+:root{--navy:#0d1c30;--ink:#12263f;--line:#e3e8ef;--muted:#6b7c93;--accent:#c8a45c;--bg:#f7f8fa}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Noto Sans SC","PingFang SC",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.snav{position:sticky;top:0;z-index:80;display:flex;align-items:center;gap:10px;height:42px;padding:0 18px;background:#0d1c30;border-bottom:1px solid rgba(255,255,255,.1);font-size:12px;color:#b9c8da}
+.snav a{color:#b9c8da}.snav a:hover{color:#fff}
+.snav .brand{font-family:"Noto Serif SC","Songti SC",Georgia,serif;font-weight:700;letter-spacing:.08em;color:#fff;font-size:13px}
+.snav .sep{color:#5b6f88}.snav .sp{margin-left:auto}
+.hero{background:linear-gradient(135deg,#0d1c30,#16304f 62%,#1c3d63);color:#e8eff8;padding:46px 0 40px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-100px;top:-120px;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(200,164,92,.16),transparent 68%)}
+.kicker{font-size:10.5px;letter-spacing:.22em;color:#c8b189;text-transform:uppercase;margin-bottom:12px}
+h1{font-family:"Noto Serif SC","Songti SC",Georgia,serif;font-size:34px;font-weight:700;letter-spacing:.04em;line-height:1.3}
+.tagline{margin-top:14px;max-width:720px;color:#bac9db;font-size:13.5px;line-height:1.9}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;align-items:center}
+.badge{font-size:11px;padding:3px 10px;border:1px solid rgba(255,255,255,.24);color:#e8eff8;background:rgba(255,255,255,.06)}
+.badge.solid{background:#c8a45c;border-color:#c8a45c;color:#0d1c30;font-weight:600}
+.main{padding:8px 0 40px}
+.block{padding:34px 0 6px;border-bottom:1px solid var(--line)}
+.block:last-child{border-bottom:0}
+h2{font-family:"Noto Serif SC","Songti SC",Georgia,serif;font-size:19px;font-weight:700;letter-spacing:.03em;margin-bottom:8px}
+.sub{font-size:11.5px;color:var(--muted);letter-spacing:.08em;margin-bottom:18px}
+.facts{list-style:none}
+.facts li{display:grid;grid-template-columns:14px 1fr;gap:10px;font-size:13.5px;color:#33475f;padding:9px 0;line-height:1.85}
+.facts li i{width:6px;height:6px;background:var(--accent);display:block;margin-top:9px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px}
+th{background:#12263f;color:#e8eff8;font-weight:500;font-size:11px;letter-spacing:.06em;padding:9px 10px;text-align:left}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top;color:#33475f}
+td.stage{color:#0d1c30;font-weight:600;white-space:nowrap}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:6px}
+.mini{background:#fff;border:1px solid var(--line);padding:16px 18px}
+.mini h4{font-size:13px;font-weight:600;margin-bottom:7px}
+.mini p{font-size:12.5px;color:var(--muted);line-height:1.8}
+.metrics{list-style:none}
+.metrics li{display:flex;gap:12px;padding:8px 0;font-size:13px;color:#33475f}
+.metrics li b{font-family:"Noto Serif SC",Georgia,serif;color:var(--accent);min-width:18px}
+.prio{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 6px}
+.prio span{font-size:12px;padding:5px 11px;border:1px solid var(--line);background:#fff}
+.prio span.p0{border-color:#e2d3ae;background:#fdfaf3;color:#8a6f34;font-weight:600}
+.note{font-size:11.5px;color:#8492a6;line-height:1.9;padding:22px 0 0}
+.sitefoot{border-top:1px solid var(--line);padding:22px 0 40px;font-size:11.5px;color:#8492a6;line-height:1.9}
+.back{display:inline-block;margin-top:6px;font-size:12px;color:#8a6f34}
+@media(max-width:820px){.grid3{grid-template-columns:1fr}h1{font-size:27px}.hero{padding:34px 0 30px}table{font-size:11.5px}td,th{padding:7px 6px}}
+
+.pick-hero{padding:52px 0 38px}
+.ptable{width:100%;border-collapse:collapse;background:#fff;border:1px solid #e3e8ef;font-size:12px}
+.ptable th{text-align:left;background:#12263f;color:#fff;padding:9px 10px;font-size:11px}
+.ptable td{padding:10px;border-bottom:1px solid #eef2f7;vertical-align:top;line-height:1.65}
+.ptable td:first-child{white-space:nowrap;width:110px}
+.ptable td:nth-child(2){width:170px}
+.code{font:10.5px ui-monospace,Menlo,monospace;color:#8a6f34}
+.sub{display:block;font-size:11px;color:#7b8698}
+.how{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0 4px}
+.how div{background:#fff;border:1px solid #e3e8ef;padding:14px}
+.how b{font-size:13px} .how p{font-size:11.5px;color:#6b7c93;line-height:1.75;margin-top:6px}
+@media(max-width:820px){.how{grid-template-columns:1fr 1fr}.ptable{display:block;overflow:auto}}
+</style></head><body>
+<nav class="snav"><a class="brand" href="../index.html">工业地图</a><span class="sep">/</span><span>标的清单</span><span class="sp"></span><a href="../index.html">全部产业链</a><span class="sep">|</span><a href="../versions/">历史版本</a></nav>
+<header class="hero pick-hero"><div class="wrap"><div class="kicker">2026-12-01 · v2026.12.01-2</div><h1>现在值得关注的标的</h1>
+<p class="tagline">从 12 条产业链里挑出「环节有增量、两个季度内能验证」的标的。只给档位与验证信号，不给目标价；估值与买点请回到个股财报核对。</p>
+<div class="meta-row"><span class="badge solid">20 只重点标的</span><span class="badge">12 条产业链</span><span class="badge">数据 2026-12-01</span></div></div></header>
+<main class="wrap main">
+<section class="block"><h2>怎么用这张表</h2><div class="how">
+<div><b>① 看环节</b><p>先确认标的是不是卡在增量环节：国产化率低、扩产最猛、价格上行。</p></div>
+<div><b>② 看验证</b><p>只选两个季度内能用订单、验收、价格或 BD 首付验证的逻辑。</p></div>
+<div><b>③ 看档位</b><p>重点＝现在跟；跟踪＝等信号；观察＝只记录。不要把所有名字当推荐。</p></div>
+<div><b>④ 看估值</b><p>本表不给 PE/目标价；高位板块（算力、设备）尤其要先算隐含预期。</p></div>
+</div></section>
+<section class="block"><h2>重点标的（20）</h2><div class="sub">按产业链顺序排列，不代表排名</div>
+<table class="ptable"><thead><tr><th>标的</th><th>链 / 环节</th><th>为什么现在看</th><th>验证信号</th><th>证伪条件</th></tr></thead><tbody><tr><td><b>中际旭创</b><br><span class='code'>300308</span></td><td>AI 算力与光模块<br><span class='sub'>光模块</span></td><td>全球份额第一，1.6T 批量交付、硅光自研</td><td>1.6T 出货占比与毛利率；云厂 Capex 指引</td><td>Capex 下修、1.6T 价格或良率不及预期</td></tr>
+<tr><td><b>新易盛</b><br><span class='code'>300502</span></td><td>AI 算力与光模块<br><span class='sub'>光模块</span></td><td>800G/1.6T 放量，成本与交付能力强</td><td>季度出货与毛利率</td><td>份额被挤压、价格战</td></tr>
+<tr><td><b>工业富联</b><br><span class='code'>601138</span></td><td>AI 算力与光模块<br><span class='sub'>AI 服务器/ODM</span></td><td>全球 AI 服务器代工主力，客户绑定深</td><td>AI 服务器收入占比与交付</td><td>GPU 供给受限、订单转移</td></tr>
+<tr><td><b>沪电股份</b><br><span class='code'>002463</span></td><td>AI 算力与光模块<br><span class='sub'>PCB/载板</span></td><td>高多层板龙头，AI 服务器/交换机主板</td><td>AI PCB 收入占比与毛利</td><td>扩产不及预期、价格竞争</td></tr>
+<tr><td><b>三花智控</b><br><span class='code'>002050</span></td><td>人形机器人与具身智能<br><span class='sub'>执行器/丝杠</span></td><td>热管理龙头切入机器人执行器，客户绑定强</td><td>执行器定点与量产订单</td><td>定点延迟、客户变更</td></tr>
+<tr><td><b>拓普集团</b><br><span class='code'>601689</span></td><td>人形机器人与具身智能<br><span class='sub'>执行器/丝杠</span></td><td>汽车Tier1平台，丝杠+执行器一体化</td><td>机器人业务收入确认</td><td>量产不及预期</td></tr>
+<tr><td><b>沃格光电</b><br><span class='code'>603773</span></td><td>新型显示与玻璃基板<br><span class='sub'>玻璃基板</span></td><td>TGV 玻璃基板与显示精加工，A 股主要映射</td><td>TGV 客户验证与订单</td><td>验证失败、主题退潮</td></tr>
+<tr><td><b>京东方A</b><br><span class='code'>000725</span></td><td>新型显示与玻璃基板<br><span class='sub'>面板/模组</span></td><td>LCD/OLED 双龙头，产能与客户</td><td>面板价格与 OLED 出货</td><td>价格下行、资本开支</td></tr>
+<tr><td><b>宁德时代</b><br><span class='code'>300750</span></td><td>固态电池<br><span class='sub'>固态电芯</span></td><td>硫化物全固态 500Wh/kg 目标，2027 小批量</td><td>中试线/装车节点</td><td>进度延期、成本失控</td></tr>
+<tr><td><b>北方稀土</b><br><span class='code'>600111</span></td><td>稀土永磁与战略资源<br><span class='sub'>稀土矿</span></td><td>白云鄂博资源，配额与冶炼一体化</td><td>氧化镨钕价格、配额</td><td>价格回落、配额放松</td></tr>
+<tr><td><b>中国稀土</b><br><span class='code'>000831</span></td><td>稀土永磁与战略资源<br><span class='sub'>稀土矿</span></td><td>中重稀土平台，资源稀缺</td><td>指令性计划与价格</td><td>整合不及预期</td></tr>
+<tr><td><b>金力永磁</b><br><span class='code'>300748</span></td><td>稀土永磁与战略资源<br><span class='sub'>永磁材料</span></td><td>车用/机器人磁材，客户覆盖广</td><td>磁材出货与机器人订单</td><td>价格战、稀土成本</td></tr>
+<tr><td><b>阳光电源</b><br><span class='code'>300274</span></td><td>新型储能<br><span class='sub'>PCS/变流</span></td><td>全球储能系统集成与 PCS 龙头</td><td>大储订单与海外占比</td><td>价格战、海外政策</td></tr>
+<tr><td><b>万丰奥威</b><br><span class='code'>002085</span></td><td>低空经济<br><span class='sub'>eVTOL 整机</span></td><td>通航飞机与 eVTOL 布局，A 股主要映射</td><td>适航/订单节点</td><td>取证延期、订单不及预期</td></tr>
+<tr><td><b>中国卫星</b><br><span class='code'>600118</span></td><td>商业航天与卫星互联网<br><span class='sub'>卫星制造</span></td><td>小卫星总体与批产</td><td>组网订单与交付</td><td>组网延期</td></tr>
+<tr><td><b>铖昌科技</b><br><span class='code'>001270</span></td><td>商业航天与卫星互联网<br><span class='sub'>载荷/相控阵</span></td><td>T/R 芯片，卫星/雷达</td><td>星载订单</td><td>订单波动</td></tr>
+<tr><td><b>恒瑞医药</b><br><span class='code'>600276</span></td><td>创新药<br><span class='sub'>大分子/ADC</span></td><td>ADC/双抗管线，BD 与商业化双轮</td><td>新 BD 首付/III 期数据</td><td>临床失败、BD 放缓</td></tr>
+<tr><td><b>西部超导</b><br><span class='code'>688122</span></td><td>可控核聚变<br><span class='sub'>超导材料</span></td><td>NbTi/Nb3Sn 超导线材，ITER 供应</td><td>聚变订单/带材出货</td><td>项目延期</td></tr>
+<tr><td><b>联创光电</b><br><span class='code'>600363</span></td><td>可控核聚变<br><span class='sub'>超导材料</span></td><td>高温超导磁体与应用</td><td>磁体订单</td><td>主题退潮</td></tr>
+<tr><td><b>国光电气</b><br><span class='code'>688776</span></td><td>可控核聚变<br><span class='sub'>真空/偏滤器</span></td><td>偏滤器/真空部件，聚变装置配套</td><td>ITER/BEST 订单</td><td>订单不及预期</td></tr></tbody></table>
+<div class="note">数据来自公开财报、公司公告/IR 与行业研报（2026Q1—Q3）；档位是研究优先级，不是买入建议。估值与仓位需结合个人约束另行判断。</div>
+</section>
+</main><footer class="footer"><div class="wrap">工业地图 · 标的清单 · v2026.12.01-2 · 数据 2026-12-01</div></footer></body></html>

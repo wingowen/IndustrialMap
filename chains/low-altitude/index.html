@@ -1,9 +1,6 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>低空经济 · 产业链简报 | 工业地图</title>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>低空经济 · 产业链图谱 | 工业地图</title>
 <style>
 :root{--navy:#0d1c30;--ink:#12263f;--line:#e3e8ef;--muted:#6b7c93;--accent:#c8a45c;--bg:#f7f8fa}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -48,75 +45,104 @@ td.stage{color:#0d1c30;font-weight:600;white-space:nowrap}
 .sitefoot{border-top:1px solid var(--line);padding:22px 0 40px;font-size:11.5px;color:#8492a6;line-height:1.9}
 .back{display:inline-block;margin-top:6px;font-size:12px;color:#8a6f34}
 @media(max-width:820px){.grid3{grid-template-columns:1fr}h1{font-size:27px}.hero{padding:34px 0 30px}table{font-size:11.5px}td,th{padding:7px 6px}}
-</style>
-</head>
-<body>
-<nav class="snav"><a class="brand" href="../../index.html">工业地图</a><span class="sep">/</span><span>产业链</span><span class="sp"></span><a href="../../index.html">全部产业链</a><span class="sep">|</span><a href="../../versions/">历史版本</a></nav>
 
-<header class="hero">
-  <div class="wrap">
-    <div class="kicker">政策主线 · Chain 09</div>
-    <h1>低空经济</h1>
-    <p class="tagline">从概念展示转入适航攻坚，2026 是取证与量产的关键年。</p>
-    <div class="meta-row">
-      <span class="badge solid">待深研</span>
-      <span class="badge">适航攻坚 · 商业化前夜</span>
-      <span class="badge">更新 2026-12-01</span>
-      <span class="badge">数据口径 2026-12-01</span>
-    </div>
-  </div>
-</header>
-
+.deep-hero{padding:50px 0 38px}
+.map{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.col{background:#fff;border:1px solid #e3e8ef}
+.colhead{padding:13px 14px 9px;border-bottom:1px solid #eef2f7;background:#fbfcfe}
+.colhead span{font:600 11px/1 ui-monospace,Menlo,monospace;color:#b08a3e;margin-right:6px}
+.colhead b{font-size:14px}
+.node{display:block;width:100%;text-align:left;background:#fff;border:0;border-bottom:1px solid #f0f3f8;padding:12px 14px;cursor:pointer;font-family:inherit}
+.node:hover{background:#faf7ef}
+.node .nh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.node .nh b{font-size:14.5px}
+.node .loc{font-size:10.5px;color:#8a6f34;background:#f8f1df;border:1px solid #eadfc4;padding:1px 6px;white-space:nowrap}
+.node p{margin:5px 0 6px;font-size:12px;color:#5c6676;line-height:1.55}
+.node .tags{font-size:11px;color:#3c4a5e}
+.node .who{margin-top:6px;font-size:11.5px;color:#8a6f34}
+#drawer{position:fixed;top:0;right:0;bottom:0;width:min(540px,94vw);background:#fff;border-left:1px solid #dfe5ee;box-shadow:-16px 0 40px rgba(16,24,40,.14);transform:translateX(102%);transition:transform .22s ease;z-index:120;display:flex;flex-direction:column}
+#drawer.open{transform:none}
+#drawer .dh{padding:18px 22px 14px;border-bottom:1px solid #eef2f7;display:flex;justify-content:space-between;gap:12px}
+#drawer .dh h3{font-size:20px;margin:0}
+#drawer .dh .sub{font-size:12px;color:#7b8698;margin-top:4px}
+#drawer .x{border:1px solid #dfe5ee;background:#fff;width:30px;height:30px;cursor:pointer}
+#drawer .dc{padding:18px 22px 40px;overflow:auto}
+#drawer h4{font-size:12px;letter-spacing:.12em;color:#8a6f34;margin:20px 0 8px}
+#drawer p,#drawer li{font-size:13px;line-height:1.75;color:#3c4654}
+#drawer ul{padding-left:18px;margin:0}
+#drawer table{width:100%;border-collapse:collapse;font-size:12px}
+#drawer th{text-align:left;background:#f5f7fb;padding:6px 8px;border-bottom:1px solid #e3e8ef}
+#drawer td{padding:7px 8px;border-bottom:1px solid #eef2f7;vertical-align:top;line-height:1.55}
+#drawer td:first-child{white-space:nowrap}
+.drawer-mask{position:fixed;inset:0;background:rgba(16,24,40,.28);opacity:0;pointer-events:none;transition:opacity .2s;z-index:110}
+.drawer-mask.open{opacity:1;pointer-events:auto}
+.v{font-size:11px;padding:1px 7px;border:1px solid #dfe5ee;color:#5c6676;white-space:nowrap}
+.v.重点{background:#12263f;color:#fff;border-color:#12263f}
+.v.观察{color:#9aa4b2}
+.picks{margin-top:6px}
+.led{margin:6px 0 0;padding-left:20px}
+.led li{font-size:13px;line-height:1.9;color:#3c4654}
+@media(max-width:820px){.map{grid-template-columns:1fr}}
+</style></head><body>
+<nav class="snav"><a class="brand" href="../../index.html">工业地图</a><span class="sep">/</span><span>低空经济</span><span class="sp"></span><a href="../../index.html">全部产业链</a><span class="sep">|</span><a href="../../picks/">标的清单</a><span class="sep">|</span><a href="../../versions/">历史版本</a></nav>
+<header class="hero deep-hero"><div class="wrap"><div class="kicker">政策主线 · 已深研</div><h1>低空经济</h1>
+<p class="tagline">新民航法给制度底座，适航与订单决定谁能从主题变成收入；整机弹性最大，运营最稳。</p>
+<div class="meta-row"><span class="badge solid">已深研</span><span class="badge">政策破冰 · 适航验证</span><span class="badge">6 个环节</span><span class="badge">9 只标的</span><span class="badge">数据口径 2026-12-01</span></div></div></header>
 <main class="wrap main">
-  <section class="block">
-    <h2>为什么现在看</h2>
-    <div class="sub">三条可核对的事实，而不是三条故事</div>
-    <ul class="facts"><li><i></i><div>新修订《民用航空法》2026-07-01 施行，首设“发展促进”专章，明确 300 米以下分类分级管理。</div></li>
-<li><i></i><div>民航局 2026 年 5 月设立低空安全司；《动力提升航空器适航标准》把 9 座以下、5700kg 以内纯电 eVTOL 纳入审定体系。</div></li>
-<li><i></i><div>时的科技 E20 预计 2027 年取证、在手订单超 1000 架；峰飞 5 吨级货运 eVTOL 完成转换飞行。</div></li></ul>
-  </section>
-
-  <section class="block">
-    <h2>产业链拆解</h2>
-    <div class="sub">环节 → 做什么 → 谁在做（代码为线索，不代表推荐）</div>
-    <table>
-      <thead><tr><th style="width:22%">环节</th><th style="width:36%">价值与作用</th><th>代表标的</th></tr></thead>
-      <tbody><tr><td class='stage'>整机</td><td>eVTOL、通航飞机、无人机</td><td>万丰奥威 002085 / 纵横股份 688070</td></tr>
-<tr><td class='stage'>运营</td><td>通航运营、低空文旅、物流</td><td>中信海直 000099</td></tr>
-<tr><td class='stage'>空管与信息化</td><td>空域管理、飞行服务平台</td><td>莱斯信息 688631</td></tr>
-<tr><td class='stage'>动力与配套</td><td>航空发动机、电池、复合材料</td><td>宗申动力 001696</td></tr></tbody>
-    </table>
-  </section>
-
-  <section class="block">
-    <h2>这一环难在哪</h2>
-    <div class="sub">重难点与技术分支，决定谁能吃到下一段增量</div>
-    <div class="grid3"><div class='mini'><h4>适航审定</h4><p>TC/PC 取证周期长，2027 是窗口期，进度决定商业化时点。</p></div>
-<div class='mini'><h4>空域与安全</h4><p>分类分级管理落地、航线审批与低空保险体系仍在建设。</p></div>
-<div class='mini'><h4>经济性</h4><p>电池能量密度限制航程，单座公里成本需靠规模化下降。</p></div></div>
-  </section>
-
-  <section class="block">
-    <h2>跟踪什么</h2>
-    <div class="sub">三个能证伪的指标，比结论更重要</div>
-    <ul class="metrics"><li><b>01</b><div>型号合格证（TC）与生产许可证进度</div></li>
-<li><b>02</b><div>起降场/航线开通数量</div></li>
-<li><b>03</b><div>eVTOL 在手订单与交付</div></li></ul>
-  </section>
-
-  <section class="block">
-    <h2>研究优先级</h2>
-    <div class="sub">先看 P0，再看 P1；本页为线索层，未做估值与财务核验</div>
-    <div class="prio"><span class='p0'>万丰奥威 002085</span><span class='p0'>中信海直 000099</span><span class='p0'>莱斯信息 688631</span></div>
-    <div class="prio"><span>纵横股份 688070</span><span>宗申动力 001696</span></div>
-    <a class="back" href="../../index.html">← 返回全部产业链</a>
-  </section>
-
-  <div class="note">
-    本页为产业链线索层简报，标的与代码仅用于定位，未做完整财务与估值核验，不构成投资建议。数据截至 2026-12-01，来源包括财联社、国家能源局、国家发改委、国家药监局、新华社、证券时报、新浪财经等公开报道与政策文件；个股行情以当日收盘为准。
-  </div>
+<section class="block"><h2>为什么现在看</h2><div class="sub">三条可核对的事实</div><ul class="facts"><li><i></i><div>新《民航法》2026-07-01 施行，设“发展促进”专章；民航局 2026-05 设低空安全司。</div></li><li><i></i><div>动力提升航空器适航标准覆盖 9 座以下/5700kg 纯电 eVTOL，取证路径明确。</div></li><li><i></i><div>时的科技 E20 计划 2027 年取证、订单超 1000 架；峰飞 5 吨级货运完成转换飞行。</div></li></ul></section>
+<section class="block"><h2>产业链地图</h2><div class="sub">点节点看技术分支、重难点和全部标的；代码只用于定位</div><div class="map"><div class="col"><div class="colhead"><span>1</span><b>飞行器</b></div><button class="node" data-id="eVTOL 整机">
+<div class="nh"><b>eVTOL 整机</b><span class="loc">主题</span></div>
+<p>载人/货运整机，适航取证是收入前提。</p><div class="tags">多旋翼 · 复合翼 · 倾转旋翼</div>
+<div class="who">万丰奥威 002085</div></button></div><div class="col"><div class="colhead"><span>2</span><b>动力/飞控</b></div><button class="node" data-id="无人机">
+<div class="nh"><b>无人机</b><span class="loc">配套</span></div>
+<p>工业/物流无人机，场景先落地。</p><div class="tags">多旋翼 · 固定翼 · 复合翼</div>
+<div class="who">纵横股份 688070 · 航天彩虹 002389</div></button><button class="node" data-id="动力电池">
+<div class="nh"><b>动力电池</b><span class="loc">卡口</span></div>
+<p>高比能电池，决定航程与载荷。</p><div class="tags">半固态 · 高镍 · 凝聚态</div>
+<div class="who">宁德时代 300750</div></button><button class="node" data-id="飞控/导航">
+<div class="nh"><b>飞控/导航</b><span class="loc">配套</span></div>
+<p>飞控、北斗与避障，决定可靠性。</p><div class="tags">飞控 · 北斗 · 避障</div>
+<div class="who">华测导航 300627 · 北斗星通 002151</div></button></div><div class="col"><div class="colhead"><span>3</span><b>运营/基建</b></div><button class="node" data-id="空管/雷达">
+<div class="nh"><b>空管/雷达</b><span class="loc">配套</span></div>
+<p>低空监视与空管系统，基建先行。</p><div class="tags">雷达 · ADS-B · 空管平台</div>
+<div class="who">国睿科技 600562 · 四创电子 600990</div></button><button class="node" data-id="运营/基建">
+<div class="nh"><b>运营/基建</b><span class="loc">运营</span></div>
+<p>通航运营、起降点与保障。</p><div class="tags">通航运营 · 起降点 · MRO</div>
+<div class="who">中信海直 000099</div></button></div></div></section>
+<section class="block"><h2>技术路线</h2><div class="sub">谁在哪条路线上、成熟到什么程度</div><table class="tbl"><thead><tr><th>环节</th><th>路线</th><th>成熟度</th><th>国内玩家</th><th>关键指标</th></tr></thead><tbody><tr><td>整机</td><td>多旋翼/复合翼</td><td><span class='m'>样机/取证</span></td><td>万丰奥威、时的（未上市）</td><td>适航/航程</td></tr>
+<tr><td>整机</td><td>倾转旋翼</td><td><span class='m'>研发</span></td><td>时的等</td><td>控制/安全</td></tr>
+<tr><td>动力</td><td>高比能/半固态</td><td><span class='m'>研发/导入</span></td><td>宁德时代</td><td>能量密度</td></tr>
+<tr><td>飞控</td><td>北斗/避障</td><td><span class='m'>导入</span></td><td>华测、北斗星通</td><td>可靠性</td></tr>
+<tr><td>空管</td><td>低空雷达/ADS-B</td><td><span class='m'>导入</span></td><td>国睿、四创</td><td>探测/组网</td></tr>
+<tr><td>运营</td><td>通航/起降点</td><td><span class='m'>运营</span></td><td>中信海直</td><td>利用率/资质</td></tr></tbody></table></section>
+<section class="block"><h2>标的清单</h2><div class="sub">重点＝现在可跟、能按季度验证；跟踪＝逻辑成立但信号未到；观察＝只记录</div><table class="tbl"><thead><tr><th>标的</th><th>环节</th><th>角色</th><th>优势 / 进展</th><th>档位</th></tr></thead><tbody><tr data-v='重点'><td><b>万丰奥威</b><br><span class='code'>002085</span></td><td>eVTOL 整机</td><td>通航整机</td><td>通航飞机与 eVTOL 布局，A 股主要映射</td><td><span class='v 重点'>重点</span></td></tr>
+<tr data-v='跟踪'><td><b>纵横股份</b><br><span class='code'>688070</span></td><td>无人机</td><td>工业无人机</td><td>测绘/巡检无人机</td><td><span class='v 跟踪'>跟踪</span></td></tr>
+<tr data-v='观察'><td><b>航天彩虹</b><br><span class='code'>002389</span></td><td>无人机</td><td>无人机</td><td>彩虹系列军贸/民用</td><td><span class='v 观察'>观察</span></td></tr>
+<tr data-v='跟踪'><td><b>宁德时代</b><br><span class='code'>300750</span></td><td>动力电池</td><td>动力电池</td><td>凝聚态/高比能电池</td><td><span class='v 跟踪'>跟踪</span></td></tr>
+<tr data-v='跟踪'><td><b>华测导航</b><br><span class='code'>300627</span></td><td>飞控/导航</td><td>高精导航</td><td>北斗高精度定位</td><td><span class='v 跟踪'>跟踪</span></td></tr>
+<tr data-v='观察'><td><b>北斗星通</b><br><span class='code'>002151</span></td><td>飞控/导航</td><td>北斗芯片</td><td>导航芯片与终端</td><td><span class='v 观察'>观察</span></td></tr>
+<tr data-v='跟踪'><td><b>国睿科技</b><br><span class='code'>600562</span></td><td>空管/雷达</td><td>空管雷达</td><td>空管与雷达系统</td><td><span class='v 跟踪'>跟踪</span></td></tr>
+<tr data-v='观察'><td><b>四创电子</b><br><span class='code'>600990</span></td><td>空管/雷达</td><td>雷达</td><td>气象/空管雷达</td><td><span class='v 观察'>观察</span></td></tr>
+<tr data-v='跟踪'><td><b>中信海直</b><br><span class='code'>000099</span></td><td>运营/基建</td><td>通航运营</td><td>海上石油通航龙头，低空运营</td><td><span class='v 跟踪'>跟踪</span></td></tr></tbody></table></section>
+<section class="block"><h2>本链结论：现在怎么选</h2><div class="sub">先看环节增量，再看验证信号；估值只给定性位置</div><ul class="led"><li>优先万丰奥威：整机映射最直接，但必须等适航与订单</li>
+<li>中信海直提供运营端现金流，弹性小</li>
+<li>电池/飞控是隐性瓶颈，跟踪定点</li></ul><div class="note">估值位置：本页不逐一给 PE/目标价，需以最新财报与一致预期核对；档位只代表产业与验证优先级，不构成投资建议。</div></section>
+<section class="block"><h2>跟踪指标</h2><ul class="metrics"><li><b>01</b><div>eVTOL 适航取证节点</div></li><li><b>02</b><div>低空订单/交付架数</div></li><li><b>03</b><div>起降点与空域开放进度</div></li></ul></section>
 </main>
-
-<footer class="sitefoot"><div class="wrap">工业地图 · 低空经济 · 版本 v2026.12.01</div></footer>
-</body>
-</html>
+<div class="drawer-mask" id="mask"></div><aside id="drawer"><div class="dh"><div><h3 id="dname"></h3><div class="sub" id="dsub"></div></div><button class="x" id="dclose">×</button></div><div class="dc" id="dbody"></div></aside>
+<footer class="footer"><div class="wrap">工业地图 · 低空经济 · 数据 2026-12-01</div></footer>
+<script>
+const NODES={"eVTOL 整机": {"name": "eVTOL 整机", "role": "载人/货运整机，适航取证是收入前提。", "loc": "主题", "tech": ["多旋翼", "复合翼", "倾转旋翼"], "hard": ["适航取证与安全性。", "电池能量密度与航程。"], "tickers": [{"name": "万丰奥威", "code": "002085", "role": "通航整机", "edge": "通航飞机与 eVTOL 布局，A 股主要映射", "verdict": "重点", "signal": "适航/订单节点", "kill": "取证延期、订单不及预期"}]}, "无人机": {"name": "无人机", "role": "工业/物流无人机，场景先落地。", "loc": "配套", "tech": ["多旋翼", "固定翼", "复合翼"], "hard": ["空域与运营许可。", "载荷与续航。"], "tickers": [{"name": "纵横股份", "code": "688070", "role": "工业无人机", "edge": "测绘/巡检无人机", "verdict": "跟踪", "signal": "订单", "kill": "—"}, {"name": "航天彩虹", "code": "002389", "role": "无人机", "edge": "彩虹系列军贸/民用", "verdict": "观察", "signal": "—", "kill": "—"}]}, "动力电池": {"name": "动力电池", "role": "高比能电池，决定航程与载荷。", "loc": "卡口", "tech": ["半固态", "高镍", "凝聚态"], "hard": ["能量密度与安全。", "快充/循环。"], "tickers": [{"name": "宁德时代", "code": "300750", "role": "动力电池", "edge": "凝聚态/高比能电池", "verdict": "跟踪", "signal": "eVTOL 客户定点", "kill": "—"}]}, "飞控/导航": {"name": "飞控/导航", "role": "飞控、北斗与避障，决定可靠性。", "loc": "配套", "tech": ["飞控", "北斗", "避障"], "hard": ["冗余与适航。", "城市复杂环境。"], "tickers": [{"name": "华测导航", "code": "300627", "role": "高精导航", "edge": "北斗高精度定位", "verdict": "跟踪", "signal": "低空订单", "kill": "—"}, {"name": "北斗星通", "code": "002151", "role": "北斗芯片", "edge": "导航芯片与终端", "verdict": "观察", "signal": "—", "kill": "—"}]}, "空管/雷达": {"name": "空管/雷达", "role": "低空监视与空管系统，基建先行。", "loc": "配套", "tech": ["雷达", "ADS-B", "空管平台"], "hard": ["低空探测与反制。", "多目标管理。"], "tickers": [{"name": "国睿科技", "code": "600562", "role": "空管雷达", "edge": "空管与雷达系统", "verdict": "跟踪", "signal": "低空项目", "kill": "—"}, {"name": "四创电子", "code": "600990", "role": "雷达", "edge": "气象/空管雷达", "verdict": "观察", "signal": "—", "kill": "—"}]}, "运营/基建": {"name": "运营/基建", "role": "通航运营、起降点与保障。", "loc": "运营", "tech": ["通航运营", "起降点", "MRO"], "hard": ["起降点与空域。", "运营资质。"], "tickers": [{"name": "中信海直", "code": "000099", "role": "通航运营", "edge": "海上石油通航龙头，低空运营", "verdict": "跟踪", "signal": "低空业务增量", "kill": "—"}]}};
+const drawer=document.getElementById('drawer'),mask=document.getElementById('mask');
+function openNode(k){const n=NODES[k]; if(!n)return;
+ document.getElementById('dname').textContent=n.name;
+ document.getElementById('dsub').textContent=n.loc;
+ const rows=n.tickers.map(t=>`<tr><td><b>${t.name}</b><span class="code">${t.code}</span></td><td>${t.role}</td><td>${t.edge}<br><span class="v">${t.verdict}</span></td></tr>`).join('');
+ document.getElementById('dbody').innerHTML=`<h4>环节</h4><p>${n.role}</p><h4>技术分支</h4><ul>${n.tech.map(x=>`<li>${x}</li>`).join('')}</ul><h4>重难点</h4><ul>${n.hard.map(x=>`<li>${x}</li>`).join('')}</ul><h4>标的</h4><table><thead><tr><th>标的</th><th>角色</th><th>优势 / 档位</th></tr></thead><tbody>${rows}</tbody></table>`;
+ drawer.classList.add('open');mask.classList.add('open');}
+document.querySelectorAll('.node').forEach(b=>b.addEventListener('click',()=>{openNode(b.dataset.id);history.replaceState(null,'','#'+encodeURIComponent(b.dataset.id));}));
+const h=decodeURIComponent(location.hash.slice(1)); if(h) openNode(h);
+function closeD(){drawer.classList.remove('open');mask.classList.remove('open');}
+document.getElementById('dclose').onclick=closeD;mask.onclick=closeD;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeD();});
+</script></body></html>

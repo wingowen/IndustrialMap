@@ -1,9 +1,6 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>固态电池 · 产业链简报 | 工业地图</title>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>固态电池 · 产业链图谱 | 工业地图</title>
 <style>
 :root{--navy:#0d1c30;--ink:#12263f;--line:#e3e8ef;--muted:#6b7c93;--accent:#c8a45c;--bg:#f7f8fa}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -48,75 +45,97 @@ td.stage{color:#0d1c30;font-weight:600;white-space:nowrap}
 .sitefoot{border-top:1px solid var(--line);padding:22px 0 40px;font-size:11.5px;color:#8492a6;line-height:1.9}
 .back{display:inline-block;margin-top:6px;font-size:12px;color:#8a6f34}
 @media(max-width:820px){.grid3{grid-template-columns:1fr}h1{font-size:27px}.hero{padding:34px 0 30px}table{font-size:11.5px}td,th{padding:7px 6px}}
-</style>
-</head>
-<body>
-<nav class="snav"><a class="brand" href="../../index.html">工业地图</a><span class="sep">/</span><span>产业链</span><span class="sp"></span><a href="../../index.html">全部产业链</a><span class="sep">|</span><a href="../../versions/">历史版本</a></nav>
 
-<header class="hero">
-  <div class="wrap">
-    <div class="kicker">供需与资源 · Chain 06</div>
-    <h1>固态电池</h1>
-    <p class="tagline">半固态已经上车，全固态还在工程化深水区；主题热度高，兑现要看 2027。</p>
-    <div class="meta-row">
-      <span class="badge solid">待深研</span>
-      <span class="badge">主题波动 · 工程化早期</span>
-      <span class="badge">更新 2026-12-01</span>
-      <span class="badge">数据口径 2026-12-01</span>
-    </div>
-  </div>
-</header>
-
+.deep-hero{padding:50px 0 38px}
+.map{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.col{background:#fff;border:1px solid #e3e8ef}
+.colhead{padding:13px 14px 9px;border-bottom:1px solid #eef2f7;background:#fbfcfe}
+.colhead span{font:600 11px/1 ui-monospace,Menlo,monospace;color:#b08a3e;margin-right:6px}
+.colhead b{font-size:14px}
+.node{display:block;width:100%;text-align:left;background:#fff;border:0;border-bottom:1px solid #f0f3f8;padding:12px 14px;cursor:pointer;font-family:inherit}
+.node:hover{background:#faf7ef}
+.node .nh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.node .nh b{font-size:14.5px}
+.node .loc{font-size:10.5px;color:#8a6f34;background:#f8f1df;border:1px solid #eadfc4;padding:1px 6px;white-space:nowrap}
+.node p{margin:5px 0 6px;font-size:12px;color:#5c6676;line-height:1.55}
+.node .tags{font-size:11px;color:#3c4a5e}
+.node .who{margin-top:6px;font-size:11.5px;color:#8a6f34}
+#drawer{position:fixed;top:0;right:0;bottom:0;width:min(540px,94vw);background:#fff;border-left:1px solid #dfe5ee;box-shadow:-16px 0 40px rgba(16,24,40,.14);transform:translateX(102%);transition:transform .22s ease;z-index:120;display:flex;flex-direction:column}
+#drawer.open{transform:none}
+#drawer .dh{padding:18px 22px 14px;border-bottom:1px solid #eef2f7;display:flex;justify-content:space-between;gap:12px}
+#drawer .dh h3{font-size:20px;margin:0}
+#drawer .dh .sub{font-size:12px;color:#7b8698;margin-top:4px}
+#drawer .x{border:1px solid #dfe5ee;background:#fff;width:30px;height:30px;cursor:pointer}
+#drawer .dc{padding:18px 22px 40px;overflow:auto}
+#drawer h4{font-size:12px;letter-spacing:.12em;color:#8a6f34;margin:20px 0 8px}
+#drawer p,#drawer li{font-size:13px;line-height:1.75;color:#3c4654}
+#drawer ul{padding-left:18px;margin:0}
+#drawer table{width:100%;border-collapse:collapse;font-size:12px}
+#drawer th{text-align:left;background:#f5f7fb;padding:6px 8px;border-bottom:1px solid #e3e8ef}
+#drawer td{padding:7px 8px;border-bottom:1px solid #eef2f7;vertical-align:top;line-height:1.55}
+#drawer td:first-child{white-space:nowrap}
+.drawer-mask{position:fixed;inset:0;background:rgba(16,24,40,.28);opacity:0;pointer-events:none;transition:opacity .2s;z-index:110}
+.drawer-mask.open{opacity:1;pointer-events:auto}
+.v{font-size:11px;padding:1px 7px;border:1px solid #dfe5ee;color:#5c6676;white-space:nowrap}
+.v.重点{background:#12263f;color:#fff;border-color:#12263f}
+.v.观察{color:#9aa4b2}
+.picks{margin-top:6px}
+.led{margin:6px 0 0;padding-left:20px}
+.led li{font-size:13px;line-height:1.9;color:#3c4654}
+@media(max-width:820px){.map{grid-template-columns:1fr}}
+</style></head><body>
+<nav class="snav"><a class="brand" href="../../index.html">工业地图</a><span class="sep">/</span><span>固态电池</span><span class="sp"></span><a href="../../index.html">全部产业链</a><span class="sep">|</span><a href="../../picks/">标的清单</a><span class="sep">|</span><a href="../../versions/">历史版本</a></nav>
+<header class="hero deep-hero"><div class="wrap"><div class="kicker">供需与资源 · 已深研</div><h1>固态电池</h1>
+<p class="tagline">半固态已装车，全固态仍在工程化深水区；主题热度已回落，接下来只看装车与中试数据。</p>
+<div class="meta-row"><span class="badge solid">已深研</span><span class="badge">主题退潮 · 工程化早期</span><span class="badge">4 个环节</span><span class="badge">8 只标的</span><span class="badge">数据口径 2026-12-01</span></div></div></header>
 <main class="wrap main">
-  <section class="block">
-    <h2>为什么现在看</h2>
-    <div class="sub">三条可核对的事实，而不是三条故事</div>
-    <ul class="facts"><li><i></i><div>2025 年国内半固态装车约 31.7GWh，占动力电池装机约 4%；2026 被视为半固态量产元年（新浪财经 2026-11-03）。</div></li>
-<li><i></i><div>宁德时代硫化物全固态电芯能量密度突破 500Wh/kg，规划 2027 年小批量；国轩高科“金石”突破 400Wh/kg、中试线建成。</div></li>
-<li><i></i><div>行业时间表：2027 年前后小批量装车，2030 年后规模化；固态电池指数截至 2026-11-26 较年内高点跌超七成（财新）。</div></li></ul>
-  </section>
-
-  <section class="block">
-    <h2>产业链拆解</h2>
-    <div class="sub">环节 → 做什么 → 谁在做（代码为线索，不代表推荐）</div>
-    <table>
-      <thead><tr><th style="width:22%">环节</th><th style="width:36%">价值与作用</th><th>代表标的</th></tr></thead>
-      <tbody><tr><td class='stage'>电芯</td><td>半固态/全固态电芯与中试线</td><td>宁德时代 300750 / 亿纬锂能 300014 / 国轩高科 002074</td></tr>
-<tr><td class='stage'>正极</td><td>高镍、富锂锰基</td><td>当升科技 300073 / 容百科技 688005</td></tr>
-<tr><td class='stage'>负极与设备</td><td>硅碳负极、干法电极、等静压</td><td>璞泰来 603659</td></tr>
-<tr><td class='stage'>电解质</td><td>硫化物/氧化物电解质</td><td>天赐材料 002709</td></tr></tbody>
-    </table>
-  </section>
-
-  <section class="block">
-    <h2>这一环难在哪</h2>
-    <div class="sub">重难点与技术分支，决定谁能吃到下一段增量</div>
-    <div class="grid3"><div class='mini'><h4>固-固界面</h4><p>界面阻抗与循环稳定性决定寿命，是全线最大难点。</p></div>
-<div class='mini'><h4>锂金属负极</h4><p>膨胀与枝晶问题未解，安全验证周期长。</p></div>
-<div class='mini'><h4>制造工艺</h4><p>干法电极、等静压良率与超干环境，设备仍在定型。</p></div></div>
-  </section>
-
-  <section class="block">
-    <h2>跟踪什么</h2>
-    <div class="sub">三个能证伪的指标，比结论更重要</div>
-    <ul class="metrics"><li><b>01</b><div>全固态中试线投产与装车公告（区分下线/装车/规划）</div></li>
-<li><b>02</b><div>电芯成本（元/Wh）与良率</div></li>
-<li><b>03</b><div>车企定点与小批量订单</div></li></ul>
-  </section>
-
-  <section class="block">
-    <h2>研究优先级</h2>
-    <div class="sub">先看 P0，再看 P1；本页为线索层，未做估值与财务核验</div>
-    <div class="prio"><span class='p0'>宁德时代 300750</span><span class='p0'>国轩高科 002074</span><span class='p0'>当升科技 300073</span></div>
-    <div class="prio"><span>亿纬锂能 300014</span><span>容百科技 688005</span><span>璞泰来 603659</span><span>天赐材料 002709</span></div>
-    <a class="back" href="../../index.html">← 返回全部产业链</a>
-  </section>
-
-  <div class="note">
-    本页为产业链线索层简报，标的与代码仅用于定位，未做完整财务与估值核验，不构成投资建议。数据截至 2026-12-01，来源包括财联社、国家能源局、国家发改委、国家药监局、新华社、证券时报、新浪财经等公开报道与政策文件；个股行情以当日收盘为准。
-  </div>
+<section class="block"><h2>为什么现在看</h2><div class="sub">三条可核对的事实</div><ul class="facts"><li><i></i><div>2025 年半固态装车约 31.7GWh、占比约 4%；全固态仍处中试/工程化阶段。</div></li><li><i></i><div>宁德时代硫化物路线目标 500Wh/kg，规划 2027 年小批量；国轩“金石”400Wh/kg 中试线建成。</div></li><li><i></i><div>行业节奏普遍指向 2027 年小批量、2030 年规模化；固态电池指数 2026-11-26 较年内高点跌超七成。</div></li></ul></section>
+<section class="block"><h2>产业链地图</h2><div class="sub">点节点看技术分支、重难点和全部标的；代码只用于定位</div><div class="map"><div class="col"><div class="colhead"><span>1</span><b>材料</b></div><button class="node" data-id="硫化物电解质">
+<div class="nh"><b>硫化物电解质</b><span class="loc">卡口</span></div>
+<p>离子电导率最高的路线，但空气敏感、成本高。</p><div class="tags">硫化物 · 氧化物 · 聚合物</div>
+<div class="who">当升科技 300073 · 容百科技 688005</div></button></div><div class="col"><div class="colhead"><span>2</span><b>电芯</b></div><button class="node" data-id="锂金属负极">
+<div class="nh"><b>锂金属负极</b><span class="loc">卡口</span></div>
+<p>高比能的关键，枝晶与循环寿命是难点。</p><div class="tags">锂金属 · 硅碳</div>
+<div class="who">璞泰来 603659</div></button><button class="node" data-id="固态电芯">
+<div class="nh"><b>固态电芯</b><span class="loc">核心</span></div>
+<p>半固态/全固态电芯，决定装车节奏。</p><div class="tags">半固态 · 全固态 · 硫化物</div>
+<div class="who">宁德时代 300750 · 亿纬锂能 300014 · 国轩高科 002074</div></button></div><div class="col"><div class="colhead"><span>3</span><b>装备</b></div><button class="node" data-id="固态装备">
+<div class="nh"><b>固态装备</b><span class="loc">配套</span></div>
+<p>等静压、干法电极与封装设备。</p><div class="tags">等静压 · 干法电极 · 叠片</div>
+<div class="who">先导智能 300450 · 利元亨 688499</div></button></div></div></section>
+<section class="block"><h2>技术路线</h2><div class="sub">谁在哪条路线上、成熟到什么程度</div><table class="tbl"><thead><tr><th>环节</th><th>路线</th><th>成熟度</th><th>国内玩家</th><th>关键指标</th></tr></thead><tbody><tr><td>电解质</td><td>硫化物</td><td><span class='m'>中试</span></td><td>宁德、当升</td><td>电导率/安全</td></tr>
+<tr><td>电解质</td><td>氧化物</td><td><span class='m'>中试/导入</span></td><td>当升等</td><td>界面/成本</td></tr>
+<tr><td>负极</td><td>锂金属</td><td><span class='m'>研发</span></td><td>璞泰来等</td><td>枝晶/循环</td></tr>
+<tr><td>负极</td><td>硅碳</td><td><span class='m'>导入</span></td><td>璞泰来</td><td>膨胀/寿命</td></tr>
+<tr><td>电芯</td><td>半固态</td><td><span class='m'>装车</span></td><td>宁德、亿纬、国轩</td><td>能量密度/成本</td></tr>
+<tr><td>装备</td><td>等静压/干法</td><td><span class='m'>研发/导入</span></td><td>先导智能</td><td>良率/产能</td></tr></tbody></table></section>
+<section class="block"><h2>标的清单</h2><div class="sub">重点＝现在可跟、能按季度验证；跟踪＝逻辑成立但信号未到；观察＝只记录</div><table class="tbl"><thead><tr><th>标的</th><th>环节</th><th>角色</th><th>优势 / 进展</th><th>档位</th></tr></thead><tbody><tr data-v='跟踪'><td><b>当升科技</b><br><span class='code'>300073</span></td><td>硫化物电解质</td><td>正极/电解质</td><td>高镍正极与固态材料布局</td><td><span class='v 跟踪'>跟踪</span></td></tr>
+<tr data-v='观察'><td><b>容百科技</b><br><span class='code'>688005</span></td><td>硫化物电解质</td><td>正极</td><td>高镍/固态正极</td><td><span class='v 观察'>观察</span></td></tr>
+<tr data-v='跟踪'><td><b>璞泰来</b><br><span class='code'>603659</span></td><td>锂金属负极</td><td>负极/设备</td><td>硅碳负极与涂覆</td><td><span class='v 跟踪'>跟踪</span></td></tr>
+<tr data-v='重点'><td><b>宁德时代</b><br><span class='code'>300750</span></td><td>固态电芯</td><td>电芯龙头</td><td>硫化物全固态 500Wh/kg 目标，2027 小批量</td><td><span class='v 重点'>重点</span></td></tr>
+<tr data-v='跟踪'><td><b>亿纬锂能</b><br><span class='code'>300014</span></td><td>固态电芯</td><td>电芯</td><td>半固态与圆柱，客户多元</td><td><span class='v 跟踪'>跟踪</span></td></tr>
+<tr data-v='跟踪'><td><b>国轩高科</b><br><span class='code'>002074</span></td><td>固态电芯</td><td>电芯</td><td>“金石”400Wh/kg 中试线建成</td><td><span class='v 跟踪'>跟踪</span></td></tr>
+<tr data-v='跟踪'><td><b>先导智能</b><br><span class='code'>300450</span></td><td>固态装备</td><td>锂电设备</td><td>整线设备龙头，固态产线配套</td><td><span class='v 跟踪'>跟踪</span></td></tr>
+<tr data-v='观察'><td><b>利元亨</b><br><span class='code'>688499</span></td><td>固态装备</td><td>锂电设备</td><td>叠片/装配设备</td><td><span class='v 观察'>观察</span></td></tr></tbody></table></section>
+<section class="block"><h2>本链结论：现在怎么选</h2><div class="sub">先看环节增量，再看验证信号；估值只给定性位置</div><ul class="led"><li>优先宁德时代：唯一有明确 2027 小批量时间表的龙头，跟踪中试与装车</li>
+<li>亿纬锂能作为半固态弹性；国轩看中试数据</li>
+<li>材料端波动大，等客户验证再跟</li></ul><div class="note">估值位置：本页不逐一给 PE/目标价，需以最新财报与一致预期核对；档位只代表产业与验证优先级，不构成投资建议。</div></section>
+<section class="block"><h2>跟踪指标</h2><ul class="metrics"><li><b>01</b><div>半固态装车量与车型</div></li><li><b>02</b><div>全固态中试线/装车节点</div></li><li><b>03</b><div>固态指数相对大盘的强弱</div></li></ul></section>
 </main>
-
-<footer class="sitefoot"><div class="wrap">工业地图 · 固态电池 · 版本 v2026.12.01</div></footer>
-</body>
-</html>
+<div class="drawer-mask" id="mask"></div><aside id="drawer"><div class="dh"><div><h3 id="dname"></h3><div class="sub" id="dsub"></div></div><button class="x" id="dclose">×</button></div><div class="dc" id="dbody"></div></aside>
+<footer class="footer"><div class="wrap">工业地图 · 固态电池 · 数据 2026-12-01</div></footer>
+<script>
+const NODES={"硫化物电解质": {"name": "硫化物电解质", "role": "离子电导率最高的路线，但空气敏感、成本高。", "loc": "卡口", "tech": ["硫化物", "氧化物", "聚合物"], "hard": ["硫化氢释放与生产安全。", "界面稳定性与成本。"], "tickers": [{"name": "当升科技", "code": "300073", "role": "正极/电解质", "edge": "高镍正极与固态材料布局", "verdict": "跟踪", "signal": "中试线与客户验证", "kill": "—"}, {"name": "容百科技", "code": "688005", "role": "正极", "edge": "高镍/固态正极", "verdict": "观察", "signal": "—", "kill": "—"}]}, "锂金属负极": {"name": "锂金属负极", "role": "高比能的关键，枝晶与循环寿命是难点。", "loc": "卡口", "tech": ["锂金属", "硅碳"], "hard": ["枝晶与安全。", "界面与循环。"], "tickers": [{"name": "璞泰来", "code": "603659", "role": "负极/设备", "edge": "硅碳负极与涂覆", "verdict": "跟踪", "signal": "硅碳出货", "kill": "—"}]}, "固态电芯": {"name": "固态电芯", "role": "半固态/全固态电芯，决定装车节奏。", "loc": "核心", "tech": ["半固态", "全固态", "硫化物"], "hard": ["量产良率与成本。", "循环寿命与快充。"], "tickers": [{"name": "宁德时代", "code": "300750", "role": "电芯龙头", "edge": "硫化物全固态 500Wh/kg 目标，2027 小批量", "verdict": "重点", "signal": "中试线/装车节点", "kill": "进度延期、成本失控"}, {"name": "亿纬锂能", "code": "300014", "role": "电芯", "edge": "半固态与圆柱，客户多元", "verdict": "跟踪", "signal": "装车/订单", "kill": "—"}, {"name": "国轩高科", "code": "002074", "role": "电芯", "edge": "“金石”400Wh/kg 中试线建成", "verdict": "跟踪", "signal": "中试数据", "kill": "—"}]}, "固态装备": {"name": "固态装备", "role": "等静压、干法电极与封装设备。", "loc": "配套", "tech": ["等静压", "干法电极", "叠片"], "hard": ["等静压均匀性。", "干法电极良率。"], "tickers": [{"name": "先导智能", "code": "300450", "role": "锂电设备", "edge": "整线设备龙头，固态产线配套", "verdict": "跟踪", "signal": "固态设备订单", "kill": "—"}, {"name": "利元亨", "code": "688499", "role": "锂电设备", "edge": "叠片/装配设备", "verdict": "观察", "signal": "—", "kill": "—"}]}};
+const drawer=document.getElementById('drawer'),mask=document.getElementById('mask');
+function openNode(k){const n=NODES[k]; if(!n)return;
+ document.getElementById('dname').textContent=n.name;
+ document.getElementById('dsub').textContent=n.loc;
+ const rows=n.tickers.map(t=>`<tr><td><b>${t.name}</b><span class="code">${t.code}</span></td><td>${t.role}</td><td>${t.edge}<br><span class="v">${t.verdict}</span></td></tr>`).join('');
+ document.getElementById('dbody').innerHTML=`<h4>环节</h4><p>${n.role}</p><h4>技术分支</h4><ul>${n.tech.map(x=>`<li>${x}</li>`).join('')}</ul><h4>重难点</h4><ul>${n.hard.map(x=>`<li>${x}</li>`).join('')}</ul><h4>标的</h4><table><thead><tr><th>标的</th><th>角色</th><th>优势 / 档位</th></tr></thead><tbody>${rows}</tbody></table>`;
+ drawer.classList.add('open');mask.classList.add('open');}
+document.querySelectorAll('.node').forEach(b=>b.addEventListener('click',()=>{openNode(b.dataset.id);history.replaceState(null,'','#'+encodeURIComponent(b.dataset.id));}));
+const h=decodeURIComponent(location.hash.slice(1)); if(h) openNode(h);
+function closeD(){drawer.classList.remove('open');mask.classList.remove('open');}
+document.getElementById('dclose').onclick=closeD;mask.onclick=closeD;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeD();});
+</script></body></html>
