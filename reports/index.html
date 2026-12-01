@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日观察报告 · 工业地图</title>
+<meta name="description" content="交易日盘前、午间、盘后三段观察记录：市场状态、名单、触发与失效条件、归因。">
+<style>
+:root{--navy:#0d1c30;--ink:#12263f;--line:#e3e8ef;--muted:#6b7c93;--accent:#c8a45c;--bg:#f7f8fa}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Noto Sans SC","PingFang SC",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.snav{position:sticky;top:0;z-index:80;display:flex;align-items:center;gap:10px;height:42px;padding:0 18px;background:#0d1c30;border-bottom:1px solid rgba(255,255,255,.1);font-size:12px;color:#b9c8da}
+.snav a{color:#b9c8da}.snav a:hover{color:#fff}
+.snav .brand{font-family:"Noto Serif SC","Songti SC",Georgia,serif;font-weight:700;letter-spacing:.08em;color:#fff;font-size:13px}
+.snav .sep{color:#5b6f88}.snav .sp{margin-left:auto}
+.hero{background:linear-gradient(135deg,#0d1c30,#16304f 62%,#1c3d63);color:#e8eff8;padding:46px 0 38px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-100px;top:-120px;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(200,164,92,.16),transparent 68%)}
+.kicker{font-size:10.5px;letter-spacing:.22em;color:#c8b189;text-transform:uppercase;margin-bottom:12px}
+h1{font-family:"Noto Serif SC","Songti SC",Georgia,serif;font-size:32px;font-weight:700;letter-spacing:.04em;line-height:1.3}
+.tagline{margin-top:12px;max-width:760px;color:#bac9db;font-size:13px;line-height:1.9}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;align-items:center}
+.badge{font-size:11px;padding:3px 10px;border:1px solid rgba(255,255,255,.24);color:#e8eff8;background:rgba(255,255,255,.06)}
+.badge.solid{background:#c8a45c;border-color:#c8a45c;color:#0d1c30;font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#e3e8ef;border-bottom:1px solid #e3e8ef}
+.stat{background:#fff;padding:18px 24px}
+.stat b{font-family:"Noto Serif SC","Songti SC",Georgia,serif;font-size:21px;display:block;line-height:1.25}
+.stat span{font-size:11px;color:#6b7c93;letter-spacing:.06em}
+.section{padding:34px 0 0}
+.sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+h2{font-family:"Noto Serif SC","Songti SC",Georgia,serif;font-size:19px;font-weight:700;letter-spacing:.03em}
+.sec-head em{font-style:normal;font-size:11.5px;color:#6b7c93}
+.dates{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.dchip{font-size:12px;padding:6px 12px;border:1px solid var(--line);background:#fff;color:#4a5c74;cursor:pointer}
+.dchip.on{background:#12263f;border-color:#12263f;color:#fff}
+.dchip small{display:block;font-size:10px;color:inherit;opacity:.7;letter-spacing:.04em}
+.sessions{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start}
+.scard{background:#fff;border:1px solid var(--line);display:flex;flex-direction:column}
+.scard .top{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.scard .top h3{font-family:"Noto Serif SC","Songti SC",Georgia,serif;font-size:15px;font-weight:700}
+.scard .top .t{font:10.5px ui-monospace,Menlo,monospace;color:#8a94a6}
+.scard .top .st{margin-left:auto;font-size:10px;padding:2px 8px;border:1px solid #e3e8ef;background:#fbfcfd;color:#6b7c93;white-space:nowrap}
+.scard .top .st.ok{background:#0d1c30;border-color:#0d1c30;color:#fff}
+.scard .top .st.empty{background:#fdfaf3;border-color:#e2d3ae;color:#8a6f34}
+.body{padding:14px 18px 16px;flex:1}
+.verdict{font-size:12.5px;color:#12263f;line-height:1.8;padding:10px 12px;background:#fbfcfd;border-left:2px solid var(--accent)}
+.mkt{margin-top:12px;font-size:11.5px;color:#4a5c74;line-height:1.9}
+.mkt b{color:#12263f;font-weight:600}
+.lbl{font-size:10px;letter-spacing:.14em;color:#8a94a6;text-transform:uppercase;margin:14px 0 6px}
+.mini{width:100%;border-collapse:collapse;font-size:11.5px}
+.mini th{background:#12263f;color:#e8eff8;font-weight:500;font-size:10px;letter-spacing:.04em;padding:6px 7px;text-align:left;white-space:nowrap}
+.mini td{padding:8px 7px;border-bottom:1px solid #eef2f7;vertical-align:top;color:#33475f;line-height:1.6}
+.mini .nm b{display:block;font-size:12.5px;color:#12263f}
+.mini .cd{font:10px ui-monospace,Menlo,monospace;color:#8a6f34}
+.mini .px{white-space:nowrap}
+.up{color:#b4232a}.down{color:#1a6b4a}
+.nolist{padding:14px;border:1px dashed #ddd6c6;background:#fdfaf3;font-size:12px;color:#7a6a45;line-height:1.85}
+.notes{margin-top:12px;font-size:11.5px;color:#6b7c93;line-height:1.9}
+.notes li{margin-left:14px;padding:2px 0}
+.pending{padding:22px 0;text-align:center;color:#98a4b5;font-size:12px;line-height:1.9}
+.pending b{display:block;color:#6b7c93;font-size:12.5px;margin-bottom:4px}
+.foot-meta{margin-top:10px;font-size:10.5px;color:#98a4b5;line-height:1.8}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0}
+.tools a{font-size:11.5px;padding:8px 14px;border:1px solid var(--line);background:#fff;color:#12263f}
+.tools a:hover{border-color:#c9d3e0;color:#8a6f34}
+.note{font-size:11.5px;color:#8492a6;line-height:1.9;padding:22px 0 0}
+.sitefoot{border-top:1px solid var(--line);margin-top:34px;padding:22px 0 40px;font-size:11.5px;color:#8492a6;line-height:1.9}
+@media(max-width:980px){.sessions{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}h1{font-size:26px}.mini{font-size:11px}td,th{padding:6px 5px}}
+</style>
+</head>
+<body>
+<nav class="snav"><a class="brand" href="../index.html">工业地图</a><span class="sep">/</span><span>每日观察</span><span class="sp"></span><a href="../picks/">标的清单</a><a href="../versions/">历史版本</a></nav>
+
+<header class="hero">
+<div class="wrap">
+<div class="kicker">Daily Watch · <span id="ver">v2026.12.01</span></div>
+<h1>每天三段，只记能验证的判断</h1>
+<p class="tagline">盘前出计划、午间做淘汰、盘后记归因。名单为空也是结论：门槛不过就不出票，每一段都留痕，事后可复盘胜率。</p>
+<div class="meta-row">
+<span class="badge solid">云端定时执行</span>
+<span class="badge">09:15 / 11:40 / 17:30</span>
+<span class="badge">数据 <span id="dataDate">—</span></span>
+<span class="badge">更新 <span id="upd">—</span></span>
+</div>
+</div>
+</header>
+
+<div class="stats">
+<div class="stat"><b id="kpiSessions">—</b><span>今日已生成段次</span></div>
+<div class="stat"><b id="kpiNames">—</b><span>最新名单标的</span></div>
+<div class="stat"><b id="kpiPool">26</b><span>池内标的</span></div>
+<div class="stat"><b id="kpiUnion">12</b><span>覆盖产业链</span></div>
+</div>
+
+<main class="wrap">
+<section class="section">
+<div class="sec-head"><h2>按日期查看</h2><em>默认最新一天；早、中、晚三段并排，缺段显示「待生成」</em></div>
+<div class="dates" id="dates"></div>
+<div class="sessions" id="sessions"></div>
+</section>
+
+<div class="tools">
+<a href="https://github.com/wingowen/IndustrialMap/blob/main/daily/strategy.md" target="_blank" rel="noopener">策略规则（打分卡 / 硬门槛）→</a>
+<a href="https://github.com/wingowen/IndustrialMap/blob/main/daily/ledger.csv" target="_blank" rel="noopener">复盘台账 CSV →</a>
+<a href="https://github.com/wingowen/IndustrialMap/blob/main/daily/watchlist.json" target="_blank" rel="noopener">当前标的池 JSON →</a>
+<a href="https://raw.githubusercontent.com/wingowen/IndustrialMap/main/daily/reports.json" target="_blank" rel="noopener">本页数据源 →</a>
+</div>
+
+<p class="note">页面只负责展示，数据由定时任务写入仓库 <code>daily/reports.json</code>；若某段缺失，说明当次任务未写入或非交易日。所有结论为研究记录，不构成投资建议。</p>
+</main>
+
+<footer class="sitefoot"><div class="wrap">工业地图 · IndustrialMap · <a href="../index.html" style="color:#8a6f34">返回总入口</a> · 版本 <span id="ver2">—</span> · GitHub 仓库维护，Netlify 自动部署</div></footer>
+
+<script>
+(function(){
+  const RAW = "https://raw.githubusercontent.com/wingowen/IndustrialMap/main/daily/reports.json";
+  const SESSIONS = [
+    {k:"morning", n:"盘前计划", t:"09:15"},
+    {k:"midday",  n:"午间验证", t:"11:40"},
+    {k:"evening", n:"盘后复盘", t:"17:30"}
+  ];
+  const el = id => document.getElementById(id);
+  let DATA = null, curDate = null;
+
+  function esc(s){return String(s==null?"":s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));}
+  function cls(v){ const s=String(v||""); return /−|^-/.test(s) ? "down" : (/\+\d/.test(s) ? "up" : ""); }
+
+  function renderDates(){
+    const days = (DATA.days||[]).slice().sort((a,b)=> b.date.localeCompare(a.date));
+    el("dates").innerHTML = days.map(d=>{
+      const cnt = SESSIONS.filter(s=> d.sessions && d.sessions[s.k]).length;
+      return `<button class="dchip ${d.date===curDate?"on":""}" data-d="${d.date}">${esc(d.date)}<small>${cnt}/3 段</small></button>`;
+    }).join("") || `<div class="nolist">还没有任何一段记录。</div>`;
+    el("dates").querySelectorAll(".dchip").forEach(b=> b.onclick=()=>{ curDate=b.dataset.d; renderDates(); renderSessions(); });
+  }
+
+  function sessionCard(s, sess){
+    if(!sess){
+      return `<div class="scard"><div class="top"><h3>${s.n}</h3><span class="t">${s.t}</span><span class="st">待生成</span></div>
+        <div class="body"><div class="pending"><b>这一段还没跑</b>交易日 ${s.t} 由云端任务写入；非交易日不生成。</div></div></div>`;
+    }
+    const list = sess.list||[], watch = sess.watch||[];
+    const st = list.length ? `<span class="st ok">名单 ${list.length} 只</span>` : `<span class="st empty">名单为空</span>`;
+    const rows = list.map(x=>`
+      <tr><td class="nm"><b>${esc(x.name)}</b><span class="cd">${esc(x.code)}</span></td>
+      <td>${esc(x.node||x.chain)}</td>
+      <td class="px">${esc(x.score)}</td>
+      <td class="px">${esc(x.trigger)}<br><small>不追 ${esc(x.noChase)}</small></td>
+      <td>${esc(x.why||"")}</td></tr>`).join("");
+    const wrows = watch.map(x=>`
+      <tr><td class="nm"><b>${esc(x.name)}</b><span class="cd">${esc(x.code)}</span></td>
+      <td>${esc(x.node||x.chain)}</td>
+      <td class="px">${esc(x.close)}<br><small class="${cls(x.chg)}">${esc(x.chg||"")}</small></td>
+      <td class="px">${esc(x.trigger)}<br><small>失效 ${esc(x.falsify)}</small></td></tr>`).join("");
+
+    const mkt = sess.market ? `
+      <div class="mkt"><b>指数</b> ${esc(sess.market.index||"")}<br>
+      <b>广度</b> ${esc(sess.market.breadth||"")}${sess.market.note?`　${esc(sess.market.note)}`:""}</div>` : "";
+
+    return `<div class="scard"><div class="top"><h3>${s.n}</h3><span class="t">${s.t}</span>${st}</div>
+      <div class="body">
+        <div class="verdict">${esc(sess.verdict||"")}</div>
+        ${mkt}
+        <div class="lbl">名单 / 触发</div>
+        ${list.length ? `<table class="mini"><thead><tr><th>标的</th><th>环节</th><th>分</th><th>触发</th><th>理由</th></tr></thead><tbody>${rows}</tbody></table>`
+          : `<div class="nolist">${esc((sess.notes&&sess.notes[0])||"门槛未通过，不出票。")}</div>`}
+        ${watch.length ? `<div class="lbl">观察 / 次日预备</div>
+          <table class="mini"><thead><tr><th>标的</th><th>环节</th><th>收盘</th><th>触发</th></tr></thead><tbody>${wrows}</tbody></table>`:""}
+        ${(sess.notes&&sess.notes.length)?`<ul class="notes">${sess.notes.slice(list.length?0:1).map(n=>`<li>${esc(n)}</li>`).join("")}</ul>`:""}
+        <div class="foot-meta">${esc(sess.coverage||"")}${sess.source?` · ${esc(sess.source)}`:""}${sess.generated?` · 生成 ${esc(sess.generated.slice(11,16))}`:""}</div>
+      </div></div>`;
+  }
+
+  function renderSessions(){
+    const day = (DATA.days||[]).find(d=> d.date===curDate);
+    if(!day){ el("sessions").innerHTML = `<div class="nolist">该日期没有记录。</div>`; return; }
+    el("sessions").innerHTML = SESSIONS.map(s=> sessionCard(s, day.sessions && day.sessions[s.k])).join("");
+  }
+
+  function kpis(){
+    const days=(DATA.days||[]).slice().sort((a,b)=>b.date.localeCompare(a.date));
+    const latest=days[0];
+    let names=0, seg=0;
+    if(latest){ SESSIONS.forEach(s=>{ const x=latest.sessions&&latest.sessions[s.k]; if(x){seg++; if(x.list) names+=x.list.length;} }); }
+    el("kpiSessions").textContent = seg + "/3";
+    el("kpiNames").textContent = names;
+    el("dataDate").textContent = curDate || "—";
+    el("upd").textContent = (DATA.updated||"").slice(5,16).replace("T"," ");
+    el("ver").textContent = DATA.version||"—";
+    el("ver2").textContent = DATA.version||"—";
+  }
+
+  function fail(msg){
+    el("sessions").innerHTML = `<div class="nolist">数据读取失败：${esc(msg)}。<br>可直接查看仓库文件 <a href="https://github.com/wingowen/IndustrialMap/blob/main/daily/reports.json" style="color:#8a6f34">daily/reports.json</a>；若刚推送，raw 缓存约 5 分钟。</div>`;
+  }
+
+  fetch(RAW + "?t=" + Date.now(), {cache:"no-store"})
+    .then(r=>{ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); })
+    .then(d=>{
+      DATA = d; DATA.days = d.days||[];
+      const days=DATA.days.slice().sort((a,b)=>b.date.localeCompare(a.date));
+      const qs = new URLSearchParams(location.search);
+      curDate = qs.get("date") || (days[0] && days[0].date);
+      renderDates(); renderSessions(); kpis();
+    })
+    .catch(e=> fail(e.message));
+})();
+</script>
+</body>
+</html>

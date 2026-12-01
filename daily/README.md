@@ -19,3 +19,13 @@
 
 - 图谱站点：https://wingo-industry-map.netlify.app/
 - 标的清单：https://wingo-industry-map.netlify.app/picks/
+
+## reports.json：站点 /reports/ 的数据源
+
+- 文件：`daily/reports.json`，线上页面 `https://wingo-industry-map.netlify.app/reports/`。
+- 结构：`{version, updated, days:[{date, sessions:{morning|midday|evening}}]}`。
+- 每段字段：`generated`、`verdict`、`market{index,breadth,note}`、`list[]`、`watch[]`、`notes[]`、`coverage`、`source`。
+  名单项：`code/name/chain/node/score/bucket/trigger/noChase/falsify/why`；观察项把 `score` 换成 `close/chg`。
+- 写入方式：先读现有 JSON → 按 `date`+`session` upsert → 整体回写（保持其他日期不变）。只追加，不重写历史。
+- 空名单也要写：`list: []`，并在 `verdict` 与 `notes` 说明哪条门槛没过。页面会显式渲染成「名单为空」。
+- 页面 raw 缓存约 5 分钟；推送后 30–60 秒 Netlify 生效，两者叠加，最多 5 分钟内可见。

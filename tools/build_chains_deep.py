@@ -442,7 +442,7 @@ def page(c):
 .led li{{font-size:13px;line-height:1.9;color:#3c4654}}
 @media(max-width:820px){{.map{{grid-template-columns:1fr}}}}
 </style></head><body>
-<nav class="snav"><a class="brand" href="../../index.html">工业地图</a><span class="sep">/</span><span>{esc(c['name'])}</span><span class="sp"></span><a href="../../index.html">全部产业链</a><span class="sep">|</span><a href="../../picks/">标的清单</a><span class="sep">|</span><a href="../../versions/">历史版本</a></nav>
+<nav class="snav"><a class="brand" href="../../index.html">工业地图</a><span class="sep">/</span><span>{esc(c['name'])}</span><span class="sp"></span><a href="../../index.html">全部产业链</a><span class="sep">|</span><a href="../../picks/">标的清单</a><a href="../../reports/">每日报告</a><span class="sep">|</span><a href="../../versions/">历史版本</a></nav>
 <header class="hero deep-hero"><div class="wrap"><div class="kicker">{esc(c['group'])} · 已深研</div><h1>{esc(c['name'])}</h1>
 <p class="tagline">{esc(c['tagline'])}</p>
 <div class="meta-row"><span class="badge solid">已深研</span><span class="badge">{esc(c['stage'])}</span><span class="badge">{len(c['nodes'])} 个环节</span><span class="badge">{len({t['code'] for n in c['nodes'] for t in n['tickers']})} 只标的</span><span class="badge">数据口径 2026-12-01</span></div></div></header>

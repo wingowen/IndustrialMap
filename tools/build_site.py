@@ -272,7 +272,7 @@ def chain_page(c, idx):
 <style>{CSS}</style>
 </head>
 <body>
-<nav class="snav"><a class="brand" href="../../index.html">工业地图</a><span class="sep">/</span><span>产业链</span><span class="sp"></span><a href="../../index.html">全部产业链</a><span class="sep">|</span><a href="../../versions/">历史版本</a></nav>
+<nav class="snav"><a class="brand" href="../../index.html">工业地图</a><span class="sep">/</span><span>产业链</span><span class="sp"></span><a href="../../index.html">全部产业链</a><a href="../../reports/">每日报告</a><span class="sep">|</span><a href="../../versions/">历史版本</a></nav>
 
 <header class="hero">
   <div class="wrap">
