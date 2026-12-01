@@ -68,7 +68,7 @@ CHAINS = [
    metrics=["国网/南网年度投资与特高压招标批次金额（3 月、6 月、9 月披露窗口）","特高压直流核准与开工条数（十五五规划 15 回）","龙头公司中标份额与在手订单/营收比"],
    p0=["中国西电 601179","平高电气 600312","国电南瑞 600406"], p1=["许继电气 000400","思源电气 002028","特变电工 600089"]),
 
- dict(slug="semiconductor-equipment", name="半导体设备与材料", group="政策主线", status="brief",
+ dict(slug="semiconductor-equipment", name="半导体设备与材料", group="政策主线", status="built",
    tagline="AI 需求与国产替代双轮驱动，设备材料是 2026 上半年最强的一条主线。",
    stage="主升 · 2026H1 板块 +147%",
    facts=["2026 年上半年半导体设备与材料板块上涨 147.18%，板块内近 50 只个股年内翻倍（财联社年中盘点）。",
@@ -335,6 +335,22 @@ def chain_page(c, idx):
 """
 
 
+
+WATCH = [
+ ("北方华创","002371","半导体设备与材料","刻蚀 / 薄膜平台","存储扩产下单品类最多，2026Q1 营收 +26%，刻蚀与薄膜各超百亿","季度合同负债与订单；毛利率是否止跌","毛利率继续下滑、存储份额被中微/拓荆分流"),
+ ("中微公司","688012","半导体设备与材料","刻蚀 / 薄膜 / 量检测","90:1 验证、140:1 结果、钨/钼金属化放量；前三季营收 +28%","存储客户 90:1 验收；钼 ALD 重复订单","验收延期、存储订单增速回落"),
+ ("拓荆科技","688072","半导体设备与材料","PECVD / ALD / 混合键合","2026Q1 营收 +57%，在手订单 110 亿，键合卡位 HBM/3D","混合键合设备验收；合同负债","键合验证失败、PECVD 份额被侵蚀"),
+ ("盛美上海","688082","半导体设备与材料","清洗 / 电镀 / CMP","全球清洗第四，2026-09 在手 170.73 亿 +88%，新签 +147%","季度新签订单；先进封装电镀放量","新签增速转负、清洗价格战"),
+ ("中科飞测","688361","半导体设备与材料","量检测","量检测国产化仅约 10%，是设备链最稀缺的空白之一","新机型客户验收；重复订单","验证不及预期、KLA 降价保份额"),
+ ("中际旭创","300308","AI 算力与光模块","800G / 1.6T 光模块","1.6T 开始批量交付，北美云厂 Capex 上修是核心驱动","1.6T 出货占比与毛利率；云厂 Capex 指引","Capex 下修、1.6T 良率或价格不及预期"),
+ ("阳光电源","300274","新型储能","储能 PCS / 系统集成","114 号文给出容量电价，2026H1 独立储能占比 69.3%，装机 +61%","国内独立储能招标；海外大储订单","价格战、容量电价落地延迟"),
+ ("恒瑞医药","600276","创新药","BD 出海 / 创新药","2026H1 中国创新药 BD 81 笔、约 1100 亿美元，达 2025 全年 80%","新 BD 首付与里程碑；III 期数据","临床失败、BD 节奏放缓"),
+]
+
+def watch_rows():
+    return "\n".join(f"<tr><td><b>{esc(a)}</b><br><span class='wcode'>{b}</span></td><td>{esc(c)}<br><span class='wsub'>{esc(d)}</span></td><td>{esc(e)}</td><td>{esc(f)}</td><td>{esc(g)}</td></tr>" for a,b,c,d,e,f,g in WATCH)
+
+
 def card(c):
     badge = "已建图谱" if c["status"] == "built" else "待深研"
     cls = "badge solid" if c["status"] == "built" else "badge"
@@ -349,12 +365,14 @@ def card(c):
 </a>"""
 
 
-def build_index():
+def build_index(version="v2026.12.01"):
     codes=set()
     for c in CHAINS:
         for r in c['rows']: codes.update(re.findall(r'\b\d{6}\b', r[2]))
         for x in c['p0']+c['p1']: codes.update(re.findall(r'\b\d{6}\b', x))
     n=len(codes)
+    built=sum(1 for c in CHAINS if c['status']=='built')
+    brief=len(CHAINS)-built
     cards_by_group = {g: [] for g in GROUP_ORDER}
     for c in CHAINS:
         cards_by_group[c["group"]].append(card(c))
@@ -401,7 +419,17 @@ def build_index():
 .watch p{{font-size:11.5px;color:#6b7c93;line-height:1.9}}
 .watch .chips{{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}}
 .watch .chips span{{font-size:11px;padding:3px 10px;border:1px dashed #d8dee7;color:#5f6b7a}}
-@media(max-width:900px){{.cards{{grid-template-columns:1fr 1fr}}}}
+.wtable{{width:100%;border-collapse:collapse;background:#fff;border:1px solid #e3e8ef;font-size:12px}}
+.wtable th{{text-align:left;background:#12263f;color:#fff;font-weight:600;padding:9px 10px;font-size:11px;letter-spacing:.04em}}
+.wtable td{{padding:10px;border-bottom:1px solid #eef2f7;vertical-align:top;line-height:1.65;color:#3c4654}}
+.wtable td b{{font-size:13px}}
+.wtable td:first-child,.wtable th:first-child{{width:104px;white-space:nowrap}}
+.wtable td:nth-child(2),.wtable th:nth-child(2){{width:148px}}
+.wtable{{table-layout:fixed}}
+.wcode{{font:10.5px ui-monospace,Menlo,monospace;color:#8a6f34}}
+.wsub{{display:block;font-size:11px;color:#7b8698;margin-top:2px}}
+.wnote{{margin-top:10px;font-size:11.5px;color:#7b8698;line-height:1.8}}
+@media(max-width:900px){{.cards{{grid-template-columns:1fr 1fr}}.wtable{{display:block;overflow:auto}}}}
 @media(max-width:820px){{.cards{{grid-template-columns:1fr}}.stats{{grid-template-columns:repeat(2,1fr)}}}}
 </style>
 </head>
@@ -410,22 +438,28 @@ def build_index():
 
 <header class="hero">
   <div class="wrap">
-    <div class="kicker">Industrial Map · v2026.12.01</div>
+    <div class="kicker">Industrial Map · {version}</div>
     <h1>把一条产业链拆开来看</h1>
     <p class="tagline">入口先回答“现在市场在追什么”，再回答“这条链谁在哪个环节、难在哪、谁在突破哪条技术路线”。每条链都从可核对的事实开始，而不是从概念开始。</p>
-    <div class="meta-row"><span class="badge solid">12 条产业链</span><span class="badge">1 条已深研</span><span class="badge">11 条待深研</span><span class="badge">数据 2026-12-01</span></div>
+    <div class="meta-row"><span class="badge solid">12 条产业链</span><span class="badge">{built} 条已深研</span><span class="badge">{brief} 条待深研</span><span class="badge">数据 2026-12-01</span></div>
   </div>
 </header>
 
 <div class="stats">
   <div class="stat"><b>12</b><span>已梳理产业链</span></div>
-  <div class="stat"><b>1</b><span>已建完整图谱</span></div>
+  <div class="stat"><b>{built}</b><span>已建完整图谱</span></div>
   <div class="stat"><b>{n}</b><span>跟踪标的</span></div>
   <div class="stat"><b>2026.12.01</b><span>当前版本</span></div>
 </div>
 
 <main class="wrap">
 {sections}
+  <section class="section">
+    <div class="sec-head"><h2>从图谱到标的：8 个可跟踪的观察点</h2><em>先用环节位置筛，再用验证信号排序；估值另算</em></div>
+    <table class="wtable"><thead><tr><th>标的</th><th>链 / 环节</th><th>为什么现在看</th><th>验证信号</th><th>证伪条件</th></tr></thead><tbody>{watch_rows()}</tbody></table>
+    <div class="wnote">这张表不是推荐名单。入选标准只有两条：所在环节有明确的产业增量，且未来两个季度能用订单、验收或价格验证。估值、仓位与买点不在本页结论内。</div>
+  </section>
+
   <section class="section">
     <div class="sec-head"><h2>观察池</h2><em>方向已定、时点未定，暂不单独建链</em></div>
     <div class="watch">
@@ -437,7 +471,7 @@ def build_index():
 
   <footer class="sitefoot" style="border-top:0">
     数据截至 2026-12-01；页面为研究记录，事实与假设分层，不构成投资建议。<br>
-    版本 v2026.12.01 · <a href="versions/" style="color:#8a6f34">查看历史版本</a> · 站点由 GitHub 仓库 IndustrialMap 维护，Netlify 自动部署。
+    版本 {version} · <a href="versions/" style="color:#8a6f34">查看历史版本</a> · 站点由 GitHub 仓库 IndustrialMap 维护，Netlify 自动部署。
   </footer>
 </main>
 </body>
@@ -488,15 +522,17 @@ def main():
         os.makedirs(d, exist_ok=True)
         io.open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(chain_page(c, i))
 
-    index = build_index()
+    index = build_index(a.version)
     io.open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(index)
 
     vpath = os.path.join(ROOT, "versions", "versions.json")
     versions = json.load(io.open(vpath, encoding="utf-8")) if os.path.exists(vpath) else []
-    io.open(os.path.join(ROOT, "versions", a.date + ".html"), "w", encoding="utf-8").write(
+    suffix = a.version.replace("v" + a.date.replace("-", "."), "")
+    fname = a.date + suffix + ".html"
+    io.open(os.path.join(ROOT, "versions", fname), "w", encoding="utf-8").write(
         index.replace("<head>", '<head>\n<base href="/">', 1))
     if not any(v["label"] == a.version for v in versions):
-        versions.append(dict(label=a.version, date=a.date, file=a.date + ".html", summary=a.summary))
+        versions.append(dict(label=a.version, date=a.date, file=fname, summary=a.summary))
         json.dump(versions, io.open(vpath, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     io.open(os.path.join(ROOT, "versions", "index.html"), "w", encoding="utf-8").write(build_versions(versions))
 
