@@ -3,8 +3,9 @@
 """批量生成 10 条产业链的完整图谱页 + 全站标的清单页（/picks/）。
 口径 2026-12-01：节点位置、技术分支、重难点、标的角色与验证信号；估值只给定性位置，需以最新财报核对。
 """
-import io, json, os
+import io, sys, json, os
 from build_site import CSS, ROOT, esc
+VER = next((a.split("=",1)[1] for a in sys.argv[1:] if a.startswith("--version=")), sys.argv[1] if len(sys.argv)>1 and not sys.argv[1].startswith("-") else "v2026.12.01-3")
 
 def T(name, code, role, edge, verdict="跟踪", signal="", kill=""):
     return dict(name=name, code=code, role=role, edge=edge, verdict=verdict, signal=signal, kill=kill)
@@ -498,7 +499,7 @@ def picks_page():
 @media(max-width:820px){{.how{{grid-template-columns:1fr 1fr}}.ptable{{display:block;overflow:auto}}}}
 </style></head><body>
 <nav class="snav"><a class="brand" href="../index.html">工业地图</a><span class="sep">/</span><span>标的清单</span><span class="sp"></span><a href="../index.html">全部产业链</a><span class="sep">|</span><a href="../versions/">历史版本</a></nav>
-<header class="hero pick-hero"><div class="wrap"><div class="kicker">2026-12-01 · v2026.12.01-2</div><h1>现在值得关注的标的</h1>
+<header class="hero pick-hero"><div class="wrap"><div class="kicker">2026-12-01 · {VER}</div><h1>现在值得关注的标的</h1>
 <p class="tagline">从 12 条产业链里挑出「环节有增量、两个季度内能验证」的标的。只给档位与验证信号，不给目标价；估值与买点请回到个股财报核对。</p>
 <div class="meta-row"><span class="badge solid">{len(rows.splitlines())} 只重点标的</span><span class="badge">12 条产业链</span><span class="badge">数据 2026-12-01</span></div></div></header>
 <main class="wrap main">
@@ -512,7 +513,7 @@ def picks_page():
 <table class="ptable"><thead><tr><th>标的</th><th>链 / 环节</th><th>为什么现在看</th><th>验证信号</th><th>证伪条件</th></tr></thead><tbody>{rows}</tbody></table>
 <div class="note">数据来自公开财报、公司公告/IR 与行业研报（2026Q1—Q3）；档位是研究优先级，不是买入建议。估值与仓位需结合个人约束另行判断。</div>
 </section>
-</main><footer class="footer"><div class="wrap">工业地图 · 标的清单 · v2026.12.01-2 · 数据 2026-12-01</div></footer></body></html>"""
+</main><footer class="footer"><div class="wrap">工业地图 · 标的清单 · {VER} · 数据 2026-12-01</div></footer></body></html>"""
 
 def main():
     for c in CHAINS:
