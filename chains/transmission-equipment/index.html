@@ -106,9 +106,9 @@ table.mx tr.dim{display:none;}
 
 footer{padding:15px 24px 26px;font-size:10.5px;color:#8b95a2;line-height:1.8;border-top:1px solid var(--line);background:#fff;}
 
-.scrim{position:fixed;inset:0;background:rgba(9,16,26,.45);opacity:0;pointer-events:none;transition:opacity .2s;z-index:40;}
+.scrim{position:fixed;inset:0;background:rgba(9,16,26,.45);opacity:0;pointer-events:none;transition:opacity .2s;z-index:90;}
 .scrim.on{opacity:1;pointer-events:auto;}
-.drawer{position:fixed;top:0;right:0;height:100%;width:min(560px,95vw);background:#fff;z-index:50;transform:translateX(102%);transition:transform .26s cubic-bezier(.2,.7,.3,1);display:flex;flex-direction:column;box-shadow:-8px 0 32px rgba(9,16,26,.18);}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(560px,95vw);background:#fff;z-index:100;transform:translateX(102%);transition:transform .26s cubic-bezier(.2,.7,.3,1);display:flex;flex-direction:column;box-shadow:-8px 0 32px rgba(9,16,26,.18);}
 .drawer.on{transform:translateX(0);}
 .dhead{padding:20px 22px 15px;background:linear-gradient(135deg,#12263f,#1d3a5c);color:#fff;position:relative;}
 .dhead .k{font-size:10px;letter-spacing:.16em;color:#c8b189;}
