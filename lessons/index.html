@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>复盘经验库 · 工业地图</title>
+<meta name="description" content="每次执行后沉淀的可复用规则：看到什么、改成什么规则、下次怎么用。">
+<style>
+:root{--navy:#0d1c30;--ink:#12263f;--line:#e3e8ef;--muted:#6b7c93;--accent:#c8a45c;--bg:#f7f8fa}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Noto Sans SC","PingFang SC",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+.snav{position:sticky;top:0;z-index:80;display:flex;align-items:center;gap:10px;height:42px;padding:0 18px;background:#0d1c30;border-bottom:1px solid rgba(255,255,255,.1);font-size:12px;color:#b9c8da}
+.snav a:hover{color:#fff}.snav .brand{font-family:"Noto Serif SC",Georgia,serif;font-weight:700;letter-spacing:.08em;color:#fff;font-size:13px}
+.snav .sep{color:#5b6f88}.snav .sp{margin-left:auto}
+.hero{background:linear-gradient(135deg,#0d1c30,#16304f 62%,#1c3d63);color:#e8eff8;padding:42px 0 32px}
+.kicker{font-size:10.5px;letter-spacing:.22em;color:#c8b189;text-transform:uppercase;margin-bottom:12px}
+h1{font-family:"Noto Serif SC",Georgia,serif;font-size:30px;font-weight:700}
+.tagline{margin-top:12px;max-width:760px;color:#bac9db;font-size:13px;line-height:1.9}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;font-size:11px}
+.badge{padding:3px 10px;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.06)}
+.badge.solid{background:#c8a45c;border-color:#c8a45c;color:#0d1c30;font-weight:600}
+.section{padding:28px 0 0}
+.sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+h2{font-family:"Noto Serif SC",Georgia,serif;font-size:19px}
+.sec-head em{font-style:normal;font-size:11.5px;color:#6b7c93}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.f{font-size:11.5px;padding:5px 12px;border:1px solid var(--line);background:#fff;color:#4a5c74;cursor:pointer}
+.f.on{background:#12263f;border-color:#12263f;color:#fff}
+.entry{background:#fff;border:1px solid var(--line);padding:15px 18px;margin-bottom:12px}
+.entry .h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.entry .d{font:11px ui-monospace,Menlo,monospace;color:#8a6f34}
+.entry h3{font-family:"Noto Serif SC",Georgia,serif;font-size:15.5px}
+.entry .stage{font-size:10px;padding:2px 8px;border:1px solid #e2d3ae;background:#fdfaf3;color:#8a6f34}
+.entry .row{display:grid;grid-template-columns:52px 1fr;gap:10px;margin-top:9px;font-size:12.5px;color:#33475f}
+.entry .row b{font-size:11px;color:#8a94a6;font-weight:500;padding-top:2px}
+.entry .rule{background:#fbfcfd;border-left:2px solid var(--accent);padding:8px 12px;margin-top:9px;font-size:12.5px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.tags span{font-size:10px;padding:2px 7px;background:#f2f5f9;color:#6b7c93}
+.empty{padding:22px;border:1px dashed #ddd6c6;background:#fdfaf3;color:#7a6a45;font-size:12px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 0}
+.tools a{font-size:11.5px;padding:8px 14px;border:1px solid var(--line);background:#fff}
+.note{font-size:11.5px;color:#8492a6;padding:18px 0 0;line-height:1.9}
+.sitefoot{border-top:1px solid var(--line);margin-top:30px;padding:20px 0 38px;font-size:11.5px;color:#8492a6}
+</style>
+</head>
+<body>
+<nav class="snav"><a class="brand" href="../index.html">工业地图</a><span class="sep">/</span><span>复盘经验</span><span class="sp"></span><a href="../picks/">标的清单</a><a href="../reports/">每日报告</a><a href="../macro/">宏观仪表盘</a><span class="sep">|</span><a href="../versions/">历史版本</a></nav>
+
+<header class="hero"><div class="wrap">
+<div class="kicker">Playbook · Lessons</div>
+<h1>把踩过的坑写成规则</h1>
+<p class="tagline">每条经验都必须来自一次真实执行：看到什么 → 改成什么规则。早盘段开始前先读最近 5 条，盘后再补新的。</p>
+<div class="meta-row"><span class="badge solid" id="cnt">— 条经验</span><span class="badge">更新 <span id="upd">—</span></span><span class="badge">来源 daily/lessons.json</span></div>
+</div></header>
+
+<main class="wrap">
+<section class="section">
+  <div class="sec-head"><h2>经验条目</h2><em>点击标签筛选；按日期倒序</em></div>
+  <div class="filters" id="filters"></div>
+  <div id="list"></div>
+</section>
+<div class="tools">
+<a href="https://raw.githubusercontent.com/wingowen/IndustrialMap/main/daily/lessons.json" target="_blank" rel="noopener">经验库 JSON →</a>
+<a href="https://github.com/wingowen/IndustrialMap/blob/main/daily/lessons.md" target="_blank" rel="noopener">Markdown 版本 →</a>
+<a href="../reports/">每日报告 →</a>
+</div>
+<p class="note">经验只描述执行方法，不构成投资建议。</p>
+</main>
+
+<footer class="sitefoot"><div class="wrap">工业地图 · IndustrialMap · <a href="../index.html" style="color:#8a6f34">返回总入口</a></div></footer>
+
+<script>
+(function(){
+  const SRC="https://raw.githubusercontent.com/wingowen/IndustrialMap/main/daily/lessons.json";
+  const el=id=>document.getElementById(id);
+  const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+  let DATA=[],tag="全部";
+  function render(){
+    const list=DATA.filter(e=>tag==="全部"||(e.tags||[]).includes(tag));
+    el("list").innerHTML=list.length?list.map(e=>`
+      <div class="entry"><div class="h"><span class="d">${esc(e.date)}</span><h3>${esc(e.title)}</h3><span class="stage">${esc(e.stage)}</span></div>
+        <div class="row"><b>看到</b><div>${esc(e.insight)}</div></div>
+        <div class="rule"><b style="color:#8a6f34">规则</b> · ${esc(e.rule)}</div>
+        <div class="tags">${(e.tags||[]).map(t=>`<span>${esc(t)}</span>`).join("")}</div></div>`).join(""):`<div class="empty">没有匹配的经验。</div>`;
+  }
+  function filters(){
+    const tags=["全部",...new Set(DATA.flatMap(e=>e.tags||[]))];
+    el("filters").innerHTML=tags.map(t=>`<button class="f ${t===tag?"on":""}" data-t="${esc(t)}">${esc(t)}</button>`).join("");
+    el("filters").querySelectorAll(".f").forEach(b=>b.onclick=()=>{tag=b.dataset.t;filters();render();});
+  }
+  fetch(SRC+"?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(d=>{
+    DATA=(d.entries||[]).sort((a,b)=>b.date.localeCompare(a.date));
+    el("cnt").textContent=DATA.length+" 条经验";el("upd").textContent=(d.updated||"").slice(5,16).replace("T"," ");
+    filters();render();
+  }).catch(e=>{el("list").innerHTML=`<div class="empty">读取失败：${esc(e.message)}</div>`;});
+})();
+</script>
+</body>
+</html>
