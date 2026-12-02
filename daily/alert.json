@@ -1,0 +1,6 @@
+{
+  "to": "",
+  "channel": "lark-mail",
+  "events": ["trig", "hot", "dead"],
+  "note": "收件邮箱待填。当前飞书账号未开通邮箱时，可改用 SMTP 或先填一个可收信地址。"
+}

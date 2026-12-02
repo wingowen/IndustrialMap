@@ -4,87 +4,91 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>每日观察报告 · 工业地图</title>
-<meta name="description" content="交易日盘前、午间、盘后三段观察记录：市场状态、名单、触发与失效条件、归因。">
+<meta name="description" content="盘前 / 午间 / 盘后三段观察记录，附观察池实时报价与自动刷新。">
 <style>
 :root{--navy:#0d1c30;--ink:#12263f;--line:#e3e8ef;--muted:#6b7c93;--accent:#c8a45c;--bg:#f7f8fa}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:"Noto Sans SC","PingFang SC",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
-.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+body{font-family:"Noto Sans SC","PingFang SC",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
 .snav{position:sticky;top:0;z-index:80;display:flex;align-items:center;gap:10px;height:42px;padding:0 18px;background:#0d1c30;border-bottom:1px solid rgba(255,255,255,.1);font-size:12px;color:#b9c8da}
-.snav a{color:#b9c8da}.snav a:hover{color:#fff}
-.snav .brand{font-family:"Noto Serif SC","Songti SC",Georgia,serif;font-weight:700;letter-spacing:.08em;color:#fff;font-size:13px}
+.snav a:hover{color:#fff}.snav .brand{font-family:"Noto Serif SC",Georgia,serif;font-weight:700;letter-spacing:.08em;color:#fff;font-size:13px}
 .snav .sep{color:#5b6f88}.snav .sp{margin-left:auto}
-.hero{background:linear-gradient(135deg,#0d1c30,#16304f 62%,#1c3d63);color:#e8eff8;padding:46px 0 38px;position:relative;overflow:hidden}
+.hero{background:linear-gradient(135deg,#0d1c30,#16304f 62%,#1c3d63);color:#e8eff8;padding:44px 0 34px;position:relative;overflow:hidden}
 .hero::after{content:"";position:absolute;right:-100px;top:-120px;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(200,164,92,.16),transparent 68%)}
 .kicker{font-size:10.5px;letter-spacing:.22em;color:#c8b189;text-transform:uppercase;margin-bottom:12px}
-h1{font-family:"Noto Serif SC","Songti SC",Georgia,serif;font-size:32px;font-weight:700;letter-spacing:.04em;line-height:1.3}
+h1{font-family:"Noto Serif SC",Georgia,serif;font-size:31px;font-weight:700;letter-spacing:.04em}
 .tagline{margin-top:12px;max-width:760px;color:#bac9db;font-size:13px;line-height:1.9}
-.meta-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;align-items:center}
-.badge{font-size:11px;padding:3px 10px;border:1px solid rgba(255,255,255,.24);color:#e8eff8;background:rgba(255,255,255,.06)}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;align-items:center;font-size:11px}
+.badge{padding:3px 10px;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.06)}
 .badge.solid{background:#c8a45c;border-color:#c8a45c;color:#0d1c30;font-weight:600}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#e3e8ef;border-bottom:1px solid #e3e8ef}
-.stat{background:#fff;padding:18px 24px}
-.stat b{font-family:"Noto Serif SC","Songti SC",Georgia,serif;font-size:21px;display:block;line-height:1.25}
-.stat span{font-size:11px;color:#6b7c93;letter-spacing:.06em}
-.section{padding:34px 0 0}
-.sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:14px;flex-wrap:wrap}
-h2{font-family:"Noto Serif SC","Songti SC",Georgia,serif;font-size:19px;font-weight:700;letter-spacing:.03em}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border-bottom:1px solid var(--line)}
+.stat{background:#fff;padding:16px 22px}.stat b{font-family:"Noto Serif SC",Georgia,serif;font-size:20px;display:block}
+.stat span{font-size:11px;color:#6b7c93}
+.section{padding:30px 0 0}
+.sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+h2{font-family:"Noto Serif SC",Georgia,serif;font-size:19px;font-weight:700}
 .sec-head em{font-style:normal;font-size:11.5px;color:#6b7c93}
-.dates{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.lstrip{border:1px solid var(--line);background:#fff}
+.lbar{display:flex;align-items:center;gap:10px;padding:9px 14px;border-bottom:1px solid var(--line);font-size:11px;color:#6b7c93;flex-wrap:wrap}
+.lbar .dot{width:7px;height:7px;border-radius:50%;background:#1a6b4a;animation:lp 2s infinite}
+@keyframes lp{0%{box-shadow:0 0 0 0 rgba(26,107,74,.45)}70%{box-shadow:0 0 0 6px rgba(26,107,74,0)}100%{box-shadow:0 0 0 0 rgba(26,107,74,0)}}
+.lbar button{font:inherit;font-size:11px;padding:2px 9px;border:1px solid var(--line);background:#fff;color:#4a5c74;cursor:pointer}
+.lbar .sp{margin-left:auto}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:1px;background:var(--line)}
+.lcell{background:#fff;padding:10px 13px}
+.lcell .t{display:flex;align-items:baseline;gap:6px;font-size:12px}
+.lcell .t b{color:#12263f}.lcell .t small{font:10px ui-monospace,Menlo,monospace;color:#8a94a6}
+.lcell .p{font-family:"Noto Serif SC",Georgia,serif;font-size:18px;font-variant-numeric:tabular-nums}
+.lcell .p small{font-size:11px;margin-left:6px}
+.lcell .s{font-size:10.5px;color:#8a94a6}
+.lcell .s i{font-style:normal;padding:1px 6px;border:1px solid #e3e8ef;background:#fbfcfd;color:#6b7c93;margin-right:5px}
+.st-trig i{color:#b4232a;border-color:#e8c9c9;background:#fdf4f4}
+.st-hot i{color:#8a6f34;border-color:#e2d3ae;background:#fdfaf3}
+.st-dead i{color:#1a6b4a;border-color:#c7dcd4;background:#f4faf7}
+.up{color:#b4232a}.down{color:#1a6b4a}
+.dates{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
 .dchip{font-size:12px;padding:6px 12px;border:1px solid var(--line);background:#fff;color:#4a5c74;cursor:pointer}
 .dchip.on{background:#12263f;border-color:#12263f;color:#fff}
-.dchip small{display:block;font-size:10px;color:inherit;opacity:.7;letter-spacing:.04em}
+.dchip small{display:block;font-size:10px;opacity:.7}
 .sessions{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start}
 .scard{background:#fff;border:1px solid var(--line);display:flex;flex-direction:column}
-.scard .top{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-.scard .top h3{font-family:"Noto Serif SC","Songti SC",Georgia,serif;font-size:15px;font-weight:700}
+.scard .top{padding:13px 16px;border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.scard .top h3{font-family:"Noto Serif SC",Georgia,serif;font-size:15px}
 .scard .top .t{font:10.5px ui-monospace,Menlo,monospace;color:#8a94a6}
-.scard .top .st{margin-left:auto;font-size:10px;padding:2px 8px;border:1px solid #e3e8ef;background:#fbfcfd;color:#6b7c93;white-space:nowrap}
+.scard .top .st{margin-left:auto;font-size:10px;padding:2px 8px;border:1px solid var(--line);background:#fbfcfd;color:#6b7c93;white-space:nowrap}
 .scard .top .st.ok{background:#0d1c30;border-color:#0d1c30;color:#fff}
 .scard .top .st.empty{background:#fdfaf3;border-color:#e2d3ae;color:#8a6f34}
-.body{padding:14px 18px 16px;flex:1}
-.verdict{font-size:12.5px;color:#12263f;line-height:1.8;padding:10px 12px;background:#fbfcfd;border-left:2px solid var(--accent)}
-.mkt{margin-top:12px;font-size:11.5px;color:#4a5c74;line-height:1.9}
-.mkt b{color:#12263f;font-weight:600}
-.lbl{font-size:10px;letter-spacing:.14em;color:#8a94a6;text-transform:uppercase;margin:14px 0 6px}
+.body{padding:13px 16px 15px;flex:1}
+.verdict{font-size:12.5px;line-height:1.8;padding:9px 11px;background:#fbfcfd;border-left:2px solid var(--accent)}
+.mkt{margin-top:10px;font-size:11.5px;color:#4a5c74;line-height:1.85}
+.lbl{font-size:10px;letter-spacing:.14em;color:#8a94a6;text-transform:uppercase;margin:13px 0 5px}
 .mini{width:100%;border-collapse:collapse;font-size:11.5px}
-.mini th{background:#12263f;color:#e8eff8;font-weight:500;font-size:10px;letter-spacing:.04em;padding:6px 7px;text-align:left;white-space:nowrap}
-.mini td{padding:8px 7px;border-bottom:1px solid #eef2f7;vertical-align:top;color:#33475f;line-height:1.6}
+.mini th{background:#12263f;color:#e8eff8;font-size:10px;padding:6px;text-align:left;white-space:nowrap}
+.mini td{padding:7px 6px;border-bottom:1px solid #eef2f7;vertical-align:top;color:#33475f;line-height:1.6}
 .mini .nm b{display:block;font-size:12.5px;color:#12263f}
 .mini .cd{font:10px ui-monospace,Menlo,monospace;color:#8a6f34}
-.mini .px{white-space:nowrap}
-.up{color:#b4232a}.down{color:#1a6b4a}
-.nolist{padding:14px;border:1px dashed #ddd6c6;background:#fdfaf3;font-size:12px;color:#7a6a45;line-height:1.85}
-.notes{margin-top:12px;font-size:11.5px;color:#6b7c93;line-height:1.9}
-.notes li{margin-left:14px;padding:2px 0}
-.pending{padding:22px 0;text-align:center;color:#98a4b5;font-size:12px;line-height:1.9}
-.pending b{display:block;color:#6b7c93;font-size:12.5px;margin-bottom:4px}
-.foot-meta{margin-top:10px;font-size:10.5px;color:#98a4b5;line-height:1.8}
-.tools{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0}
-.tools a{font-size:11.5px;padding:8px 14px;border:1px solid var(--line);background:#fff;color:#12263f}
-.tools a:hover{border-color:#c9d3e0;color:#8a6f34}
-.note{font-size:11.5px;color:#8492a6;line-height:1.9;padding:22px 0 0}
-.sitefoot{border-top:1px solid var(--line);margin-top:34px;padding:22px 0 40px;font-size:11.5px;color:#8492a6;line-height:1.9}
-@media(max-width:980px){.sessions{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}h1{font-size:26px}.mini{font-size:11px}td,th{padding:6px 5px}}
+.nolist{padding:12px;border:1px dashed #ddd6c6;background:#fdfaf3;font-size:12px;color:#7a6a45}
+.notes{margin-top:10px;font-size:11.5px;color:#6b7c93}
+.notes li{margin-left:14px;padding:1px 0}
+.pending{padding:20px 0;text-align:center;color:#98a4b5;font-size:12px}
+.foot-meta{margin-top:9px;font-size:10.5px;color:#98a4b5}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0}
+.tools a{font-size:11.5px;padding:8px 14px;border:1px solid var(--line);background:#fff}
+.note{font-size:11.5px;color:#8492a6;padding:20px 0 0}
+.sitefoot{border-top:1px solid var(--line);margin-top:30px;padding:20px 0 38px;font-size:11.5px;color:#8492a6}
+@media(max-width:980px){.sessions{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}h1{font-size:26px}}
 </style>
 </head>
 <body>
-<nav class="snav"><a class="brand" href="../index.html">工业地图</a><span class="sep">/</span><span>每日观察</span><span class="sp"></span><a href="../picks/">标的清单</a><a href="../versions/">历史版本</a></nav>
+<nav class="snav"><a class="brand" href="../index.html">工业地图</a><span class="sep">/</span><span>每日观察</span><span class="sp"></span><a href="../picks/">标的清单</a><a href="../macro/">宏观</a><a href="../lessons/">经验</a><a href="../versions/">历史版本</a></nav>
 
-<header class="hero">
-<div class="wrap">
+<header class="hero"><div class="wrap">
 <div class="kicker">Daily Watch · <span id="ver">v2026.12.01</span></div>
 <h1>每天三段，只记能验证的判断</h1>
 <p class="tagline">盘前出计划、午间做淘汰、盘后记归因。名单为空也是结论：门槛不过就不出票，每一段都留痕，事后可复盘胜率。</p>
-<div class="meta-row">
-<span class="badge solid">云端定时执行</span>
-<span class="badge">09:15 / 11:40 / 17:30</span>
-<span class="badge">数据 <span id="dataDate">—</span></span>
-<span class="badge">更新 <span id="upd">—</span></span>
-</div>
-</div>
-</header>
+<div class="meta-row"><span class="badge solid">云端定时执行</span><span class="badge">09:15 / 11:40 / 17:30</span>
+<span class="badge">数据 <span id="dataDate">—</span></span><span class="badge">更新 <span id="upd">—</span></span></div>
+</div></header>
 
 <div class="stats">
 <div class="stat"><b id="kpiSessions">—</b><span>今日已生成段次</span></div>
@@ -95,116 +99,130 @@ h2{font-family:"Noto Serif SC","Songti SC",Georgia,serif;font-size:19px;font-wei
 
 <main class="wrap">
 <section class="section">
+<div class="sec-head"><h2>观察池实时</h2><em>每 20 秒刷新；按最新一段的触发价 / 不追高线 / 失效价判断状态</em></div>
+<div class="lstrip">
+  <div class="lbar"><span class="dot"></span><span>实时行情</span><span id="liveClock" style="font:10.5px ui-monospace,Menlo,monospace">—</span>
+  <span class="sp"></span><span id="liveStamp">等待刷新</span><button id="liveToggle">暂停</button><button id="liveMore">显示全部</button></div>
+  <div class="lgrid" id="liveGrid"><div class="lcell"><div class="t"><b>加载中…</b></div></div></div>
+</div>
+</section>
+
+<section class="section">
 <div class="sec-head"><h2>按日期查看</h2><em>默认最新一天；早、中、晚三段并排，缺段显示「待生成」</em></div>
 <div class="dates" id="dates"></div>
 <div class="sessions" id="sessions"></div>
 </section>
 
 <div class="tools">
-<a href="https://github.com/wingowen/IndustrialMap/blob/main/daily/strategy.md" target="_blank" rel="noopener">策略规则（打分卡 / 硬门槛）→</a>
-<a href="https://github.com/wingowen/IndustrialMap/blob/main/daily/ledger.csv" target="_blank" rel="noopener">复盘台账 CSV →</a>
-<a href="https://github.com/wingowen/IndustrialMap/blob/main/daily/watchlist.json" target="_blank" rel="noopener">当前标的池 JSON →</a>
-<a href="https://raw.githubusercontent.com/wingowen/IndustrialMap/main/daily/reports.json" target="_blank" rel="noopener">本页数据源 →</a>
+<a href="https://github.com/wingowen/IndustrialMap/blob/main/daily/strategy.md" target="_blank" rel="noopener">策略规则 →</a>
+<a href="https://github.com/wingowen/IndustrialMap/blob/main/daily/ledger.csv" target="_blank" rel="noopener">复盘台账 →</a>
+<a href="../macro/">宏观仪表盘 →</a>
+<a href="../lessons/">复盘经验库 →</a>
 </div>
-
-<p class="note">页面只负责展示，数据由定时任务写入仓库 <code>daily/reports.json</code>；若某段缺失，说明当次任务未写入或非交易日。所有结论为研究记录，不构成投资建议。</p>
+<p class="note">数据由定时任务写入仓库 <code>daily/reports.json</code>；实时报价由页面直接拉取公开行情源，不落盘。所有结论为研究记录，不构成投资建议。</p>
 </main>
 
-<footer class="sitefoot"><div class="wrap">工业地图 · IndustrialMap · <a href="../index.html" style="color:#8a6f34">返回总入口</a> · 版本 <span id="ver2">—</span> · GitHub 仓库维护，Netlify 自动部署</div></footer>
+<footer class="sitefoot"><div class="wrap">工业地图 · IndustrialMap · <a href="../index.html" style="color:#8a6f34">返回总入口</a> · 版本 <span id="ver2">—</span> · GitHub Pages 自动部署</div></footer>
 
 <script>
 (function(){
-  const RAW = "https://raw.githubusercontent.com/wingowen/IndustrialMap/main/daily/reports.json";
-  const SESSIONS = [
-    {k:"morning", n:"盘前计划", t:"09:15"},
-    {k:"midday",  n:"午间验证", t:"11:40"},
-    {k:"evening", n:"盘后复盘", t:"17:30"}
-  ];
-  const el = id => document.getElementById(id);
-  let DATA = null, curDate = null;
+  const RAW="https://raw.githubusercontent.com/wingowen/IndustrialMap/main/daily/reports.json";
+  const S=[{k:"morning",n:"盘前计划",t:"09:15"},{k:"midday",n:"午间验证",t:"11:40"},{k:"evening",n:"盘后复盘",t:"17:30"}];
+  const el=id=>document.getElementById(id);
+  const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+  const cls=v=>{const s=String(v||"");return /−|^-/.test(s)?"down":(/\+\d/.test(s)?"up":"");};
+  let DATA=null,cur=null;
 
-  function esc(s){return String(s==null?"":s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));}
-  function cls(v){ const s=String(v||""); return /−|^-/.test(s) ? "down" : (/\+\d/.test(s) ? "up" : ""); }
-
-  function renderDates(){
-    const days = (DATA.days||[]).slice().sort((a,b)=> b.date.localeCompare(a.date));
-    el("dates").innerHTML = days.map(d=>{
-      const cnt = SESSIONS.filter(s=> d.sessions && d.sessions[s.k]).length;
-      return `<button class="dchip ${d.date===curDate?"on":""}" data-d="${d.date}">${esc(d.date)}<small>${cnt}/3 段</small></button>`;
-    }).join("") || `<div class="nolist">还没有任何一段记录。</div>`;
-    el("dates").querySelectorAll(".dchip").forEach(b=> b.onclick=()=>{ curDate=b.dataset.d; renderDates(); renderSessions(); });
+  function dates(){
+    const ds=(DATA.days||[]).slice().sort((a,b)=>b.date.localeCompare(a.date));
+    el("dates").innerHTML=ds.map(d=>{const c=S.filter(s=>d.sessions&&d.sessions[s.k]).length;
+      return `<button class="dchip ${d.date===cur?"on":""}" data-d="${d.date}">${esc(d.date)}<small>${c}/3 段</small></button>`;}).join("");
+    el("dates").querySelectorAll(".dchip").forEach(b=>b.onclick=()=>{cur=b.dataset.d;dates();cards();});
   }
-
-  function sessionCard(s, sess){
-    if(!sess){
-      return `<div class="scard"><div class="top"><h3>${s.n}</h3><span class="t">${s.t}</span><span class="st">待生成</span></div>
-        <div class="body"><div class="pending"><b>这一段还没跑</b>交易日 ${s.t} 由云端任务写入；非交易日不生成。</div></div></div>`;
-    }
-    const list = sess.list||[], watch = sess.watch||[];
-    const st = list.length ? `<span class="st ok">名单 ${list.length} 只</span>` : `<span class="st empty">名单为空</span>`;
-    const rows = list.map(x=>`
-      <tr><td class="nm"><b>${esc(x.name)}</b><span class="cd">${esc(x.code)}</span></td>
-      <td>${esc(x.node||x.chain)}</td>
-      <td class="px">${esc(x.score)}</td>
-      <td class="px">${esc(x.trigger)}<br><small>不追 ${esc(x.noChase)}</small></td>
-      <td>${esc(x.why||"")}</td></tr>`).join("");
-    const wrows = watch.map(x=>`
-      <tr><td class="nm"><b>${esc(x.name)}</b><span class="cd">${esc(x.code)}</span></td>
-      <td>${esc(x.node||x.chain)}</td>
-      <td class="px">${esc(x.close)}<br><small class="${cls(x.chg)}">${esc(x.chg||"")}</small></td>
-      <td class="px">${esc(x.trigger)}<br><small>失效 ${esc(x.falsify)}</small></td></tr>`).join("");
-
-    const mkt = sess.market ? `
-      <div class="mkt"><b>指数</b> ${esc(sess.market.index||"")}<br>
-      <b>广度</b> ${esc(sess.market.breadth||"")}${sess.market.note?`　${esc(sess.market.note)}`:""}</div>` : "";
-
-    return `<div class="scard"><div class="top"><h3>${s.n}</h3><span class="t">${s.t}</span>${st}</div>
-      <div class="body">
-        <div class="verdict">${esc(sess.verdict||"")}</div>
-        ${mkt}
-        <div class="lbl">名单 / 触发</div>
-        ${list.length ? `<table class="mini"><thead><tr><th>标的</th><th>环节</th><th>分</th><th>触发</th><th>理由</th></tr></thead><tbody>${rows}</tbody></table>`
-          : `<div class="nolist">${esc((sess.notes&&sess.notes[0])||"门槛未通过，不出票。")}</div>`}
-        ${watch.length ? `<div class="lbl">观察 / 次日预备</div>
-          <table class="mini"><thead><tr><th>标的</th><th>环节</th><th>收盘</th><th>触发</th></tr></thead><tbody>${wrows}</tbody></table>`:""}
-        ${(sess.notes&&sess.notes.length)?`<ul class="notes">${sess.notes.slice(list.length?0:1).map(n=>`<li>${esc(n)}</li>`).join("")}</ul>`:""}
-        <div class="foot-meta">${esc(sess.coverage||"")}${sess.source?` · ${esc(sess.source)}`:""}${sess.generated?` · 生成 ${esc(sess.generated.slice(11,16))}`:""}</div>
+  function card(s,x){
+    if(!x) return `<div class="scard"><div class="top"><h3>${s.n}</h3><span class="t">${s.t}</span><span class="st">待生成</span></div>
+      <div class="body"><div class="pending">这一段还没跑<br>交易日 ${s.t} 由云端任务写入</div></div></div>`;
+    const L=x.list||[],W=x.watch||[];
+    const st=L.length?`<span class="st ok">名单 ${L.length} 只</span>`:`<span class="st empty">名单为空</span>`;
+    const rows=L.map(i=>`<tr><td class="nm"><b>${esc(i.name)}</b><span class="cd">${esc(i.code)}</span></td><td>${esc(i.node||i.chain)}</td>
+      <td>${esc(i.score)}</td><td>${esc(i.trigger)}<br><small>不追 ${esc(i.noChase)}</small></td><td>${esc(i.why||"")}</td></tr>`).join("");
+    const wrows=W.map(i=>`<tr><td class="nm"><b>${esc(i.name)}</b><span class="cd">${esc(i.code)}</span></td><td>${esc(i.node||i.chain)}</td>
+      <td>${esc(i.close)}<br><small class="${cls(i.chg)}">${esc(i.chg||"")}</small></td><td>${esc(i.trigger)}<br><small>失效 ${esc(i.falsify)}</small></td></tr>`).join("");
+    return `<div class="scard"><div class="top"><h3>${s.n}</h3><span class="t">${s.t}</span>${st}</div><div class="body">
+      <div class="verdict">${esc(x.verdict||"")}</div>
+      ${x.market?`<div class="mkt"><b>指数</b> ${esc(x.market.index||"")}<br><b>广度</b> ${esc(x.market.breadth||"")}</div>`:""}
+      <div class="lbl">名单 / 触发</div>
+      ${L.length?`<table class="mini"><thead><tr><th>标的</th><th>环节</th><th>分</th><th>触发</th><th>理由</th></tr></thead><tbody>${rows}</tbody></table>`
+        :`<div class="nolist">${esc((x.notes&&x.notes[0])||"门槛未通过，不出票。")}</div>`}
+      ${W.length?`<div class="lbl">观察 / 次日预备</div><table class="mini"><thead><tr><th>标的</th><th>环节</th><th>收盘</th><th>触发</th></tr></thead><tbody>${wrows}</tbody></table>`:""}
+      ${(x.notes&&x.notes.length)?`<ul class="notes">${x.notes.slice(L.length?0:1).map(n=>`<li>${esc(n)}</li>`).join("")}</ul>`:""}
+      <div class="foot-meta">${esc(x.coverage||"")}${x.source?` · ${esc(x.source)}`:""}${x.generated?` · 生成 ${esc(x.generated.slice(11,16))}`:""}</div>
       </div></div>`;
   }
-
-  function renderSessions(){
-    const day = (DATA.days||[]).find(d=> d.date===curDate);
-    if(!day){ el("sessions").innerHTML = `<div class="nolist">该日期没有记录。</div>`; return; }
-    el("sessions").innerHTML = SESSIONS.map(s=> sessionCard(s, day.sessions && day.sessions[s.k])).join("");
+  function cards(){
+    const d=(DATA.days||[]).find(x=>x.date===cur);
+    el("sessions").innerHTML=d?S.map(s=>card(s,d.sessions&&d.sessions[s.k])).join(""):`<div class="nolist">该日期没有记录。</div>`;
   }
-
-  function kpis(){
-    const days=(DATA.days||[]).slice().sort((a,b)=>b.date.localeCompare(a.date));
-    const latest=days[0];
-    let names=0, seg=0;
-    if(latest){ SESSIONS.forEach(s=>{ const x=latest.sessions&&latest.sessions[s.k]; if(x){seg++; if(x.list) names+=x.list.length;} }); }
-    el("kpiSessions").textContent = seg + "/3";
-    el("kpiNames").textContent = names;
-    el("dataDate").textContent = curDate || "—";
-    el("upd").textContent = (DATA.updated||"").slice(5,16).replace("T"," ");
-    el("ver").textContent = DATA.version||"—";
-    el("ver2").textContent = DATA.version||"—";
+  function kpi(){
+    const ds=(DATA.days||[]).slice().sort((a,b)=>b.date.localeCompare(a.date)),t=ds[0];
+    let seg=0,names=0;if(t)S.forEach(s=>{const x=t.sessions&&t.sessions[s.k];if(x){seg++;names+=(x.list||[]).length;}});
+    el("kpiSessions").textContent=seg+"/3";el("kpiNames").textContent=names;
+    el("dataDate").textContent=cur||"—";el("upd").textContent=(DATA.updated||"").slice(5,16).replace("T"," ");
+    el("ver").textContent=DATA.version||"—";el("ver2").textContent=DATA.version||"—";
   }
-
-  function fail(msg){
-    el("sessions").innerHTML = `<div class="nolist">数据读取失败：${esc(msg)}。<br>可直接查看仓库文件 <a href="https://github.com/wingowen/IndustrialMap/blob/main/daily/reports.json" style="color:#8a6f34">daily/reports.json</a>；若刚推送，raw 缓存约 5 分钟。</div>`;
+  function load(){
+    fetch(RAW+"?t="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json();})
+    .then(d=>{DATA=d;DATA.days=d.days||[];const ds=DATA.days.slice().sort((a,b)=>b.date.localeCompare(a.date));
+      cur=new URLSearchParams(location.search).get("date")||(ds[0]&&ds[0].date);dates();cards();kpi();})
+    .catch(e=>{el("sessions").innerHTML=`<div class="nolist">数据读取失败：${esc(e.message)}。可直接看 daily/reports.json。</div>`;});
   }
+  load();setInterval(load,60000);
+})();
 
-  fetch(RAW + "?t=" + Date.now(), {cache:"no-store"})
-    .then(r=>{ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); })
-    .then(d=>{
-      DATA = d; DATA.days = d.days||[];
-      const days=DATA.days.slice().sort((a,b)=>b.date.localeCompare(a.date));
-      const qs = new URLSearchParams(location.search);
-      curDate = qs.get("date") || (days[0] && days[0].date);
-      renderDates(); renderSessions(); kpis();
-    })
-    .catch(e=> fail(e.message));
+(function(){
+  const POOL="https://raw.githubusercontent.com/wingowen/IndustrialMap/main/daily/watchlist.json";
+  const REP="https://raw.githubusercontent.com/wingowen/IndustrialMap/main/daily/reports.json";
+  const Q="https://qt.gtimg.cn/q=";
+  const el=id=>document.getElementById(id);
+  const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+  const pre=c=>c.startsWith("6")?"sh":((c.startsWith("0")||c.startsWith("3"))?"sz":"bj");
+  const num=v=>{const n=parseFloat(String(v==null?"":v).replace(/[^\d.]/g,""));return isNaN(n)?null:n;};
+  let pool=[],trig={},on=true,showAll=false,Q0=null;
+
+  function parse(raw){const o={};raw.split(";").forEach(seg=>{const m=seg.match(/v_([A-Za-z0-9_]+)="([^"]*)"/);if(!m)return;
+    const f=m[2].split("~");o[m[1]]={price:+f[3],chg:+f[32],amount:+(f[37]||0)/10000};});return o;}
+  function st(x){if(!x.trigger)return["wait","无触发价"];if(x.falsify&&x.price<=x.falsify)return["dead","已破失效"];
+    if(x.price>=x.trigger)return[(x.noChase&&x.price>=x.noChase)?"hot":"trig",(x.noChase&&x.price>=x.noChase)?"超不追高":"已触发"];
+    return["wait","待触发"];}
+  function render(q){Q0=q;
+    const list=showAll?pool:(pool.filter(s=>trig[s.code]).length?pool.filter(s=>trig[s.code]):pool.slice(0,6));
+    el("liveGrid").innerHTML=list.map(s=>{const k=pre(s.code)+s.code,x=q[k],t=trig[s.code]||{};
+      if(!x)return `<div class="lcell"><div class="t"><b>${esc(s.name)}</b><small>${esc(s.code)}</small></div><div class="p">—</div><div class="s"><i>无行情</i></div></div>`;
+      const a=st({price:x.price,trigger:t.trigger,noChase:t.noChase,falsify:t.falsify}),[key,lab]=a;
+      const c=x.chg||0,cl=c>0?"up":(c<0?"down":"");
+      const dist=t.trigger?((x.price-t.trigger)/t.trigger*100):null;
+      return `<div class="lcell st-${key}"><div class="t"><b>${esc(s.name)}</b><small>${esc(s.code)}</small></div>
+        <div class="p ${cl}">${x.price.toFixed(2)}<small class="${cl}">${c>0?"+":""}${c.toFixed(2)}%</small></div>
+        <div class="s"><i>${lab}</i>${dist==null?"":(dist>=0?`高于触发 ${dist.toFixed(1)}%`:`距触发 ${(-dist).toFixed(1)}%`)}</div></div>`;}).join("");
+  }
+  async function tick(){try{
+    const r=await fetch(Q+pool.map(s=>pre(s.code)+s.code).join(","),{cache:"no-store"});
+    render(parse(new TextDecoder("gbk").decode(await r.arrayBuffer())));
+    const d=new Date();el("liveClock").textContent=d.toTimeString().slice(0,8);
+    el("liveStamp").textContent="已刷新 "+d.toTimeString().slice(0,8)+" · 20s";
+  }catch(e){el("liveStamp").textContent="刷新失败："+e.message;}}
+  function buildTrig(d){trig={};const ds=(d.days||[]).slice().sort((a,b)=>b.date.localeCompare(a.date)),day=ds[0];
+    if(!day||!day.sessions)return;
+    for(const k of ["evening","midday","morning"]){const s=day.sessions[k];if(!s)continue;
+      (s.list||[]).forEach(x=>trig[x.code]={trigger:num(x.trigger),noChase:num(x.noChase),falsify:num(x.falsify)});
+      (s.watch||[]).forEach(x=>{if(!trig[x.code])trig[x.code]={trigger:num(x.trigger),falsify:num(x.falsify)};});
+      break;}}
+  Promise.all([fetch(POOL+"?t="+Date.now()).then(r=>r.json()),fetch(REP+"?t="+Date.now()).then(r=>r.json()).catch(()=>null)])
+    .then(([p,d])=>{pool=p.stocks||[];if(d)buildTrig(d);el("liveMore").textContent="显示全部 "+pool.length+" 只";tick();});
+  el("liveToggle").onclick=()=>{on=!on;el("liveToggle").textContent=on?"暂停":"继续";if(on)tick();};
+  el("liveMore").onclick=()=>{showAll=!showAll;el("liveMore").textContent=showAll?"只看今日标的":("显示全部 "+pool.length+" 只");if(Q0)render(Q0);};
+  setInterval(()=>{if(on)tick();},20000);
+  setInterval(()=>{fetch(REP+"?t="+Date.now()).then(r=>r.json()).then(buildTrig).catch(()=>{});},60000);
 })();
 </script>
 </body>
