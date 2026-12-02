@@ -1,0 +1,27 @@
+{
+  "asOf": "2026-12-02",
+  "version": "v2026.12.01-3",
+  "updated": "2026-12-02T12:20:00+08:00",
+  "note": "月度指标为官方口径最新已公布值；实时指数由页面每 20 秒向前端行情源拉取，不写入本文件。",
+  "monthly": [
+    {"key": "pmi", "name": "制造业 PMI", "period": "2026-11", "value": 49.4, "prev": 49.3, "unit": "", "threshold": 50, "interpret": "连续两个月回升，但仍处荣枯线下，属弱修复而非扩张", "chainRead": "设备与材料订单边际改善，但不构成扩产级信号"},
+    {"key": "pmi_prod", "name": "PMI 生产", "period": "2026-11", "value": 50.5, "prev": 49.8, "unit": "", "threshold": 50, "interpret": "生产重回扩张，供给端先于需求修复", "chainRead": "上游材料、电力设备排产受益"},
+    {"key": "pmi_neworder", "name": "PMI 新订单", "period": "2026-11", "value": 49.4, "prev": 49.4, "unit": "", "threshold": 50, "interpret": "新订单持平且在荣枯线下，需求未确认", "chainRead": "设备链仅可按订单个股看，不可按行业整体加仓"},
+    {"key": "cpi", "name": "CPI 同比", "period": "2026-10", "value": 0.7, "prev": 0.9, "unit": "%", "threshold": null, "interpret": "同比回落、环比 0.0%，需求端价格仍弱", "chainRead": "消费与医药缺涨价逻辑，创新药靠产品周期而非通胀"},
+    {"key": "ppi", "name": "PPI 环比", "period": "2026-10", "value": 0.7, "prev": 1.2, "unit": "%", "threshold": null, "interpret": "环比连续为正但斜率放缓，上游价格修复中", "chainRead": "稀土、特高压、储能等资源与材料链价格逻辑成立"}
+  ],
+  "pending": [
+    {"name": "1 年期 LPR", "reason": "本轮未取到可核验的官方值，标待核"},
+    {"name": "社融存量同比", "reason": "本轮未取到可核验的官方值，标待核"}
+  ],
+  "calendar": [
+    {"date": "2026-12-09", "event": "中国 11 月 CPI / PPI 公布（预计）", "tag": "价格"},
+    {"date": "2026-12-15", "event": "中国 11 月社融、工业增加值（预计）", "tag": "信用"},
+    {"date": "2026-12-17", "event": "美联储 FOMC 议息（北京时间次日凌晨）", "tag": "海外"},
+    {"date": "2026-12-31", "event": "中国 12 月官方制造业 PMI", "tag": "景气"}
+  ],
+  "sources": [
+    {"name": "中经数据 · 制造业 PMI / CPI / PPI", "url": "https://aka.doubaocdn.com/l/h2Iy2WiXUQ"},
+    {"name": "国家统计局（口径）", "url": "https://www.stats.gov.cn/"}
+  ]
+}

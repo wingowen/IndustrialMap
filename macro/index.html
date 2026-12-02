@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>宏观仪表盘 · 工业地图</title>
+<meta name="description" content="指数实时报价 + 中国月度景气/价格指标 + 宏观到产业链的传导映射。">
+<style>
+:root{--navy:#0d1c30;--ink:#12263f;--line:#e3e8ef;--muted:#6b7c93;--accent:#c8a45c;--bg:#f7f8fa}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Noto Sans SC","PingFang SC",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.snav{position:sticky;top:0;z-index:80;display:flex;align-items:center;gap:10px;height:42px;padding:0 18px;background:#0d1c30;border-bottom:1px solid rgba(255,255,255,.1);font-size:12px;color:#b9c8da}
+.snav a:hover{color:#fff}.snav .brand{font-family:"Noto Serif SC",Georgia,serif;font-weight:700;letter-spacing:.08em;color:#fff;font-size:13px}
+.snav .sep{color:#5b6f88}.snav .sp{margin-left:auto}
+.hero{background:linear-gradient(135deg,#0d1c30,#16304f 62%,#1c3d63);color:#e8eff8;padding:42px 0 32px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-100px;top:-120px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(200,164,92,.16),transparent 68%)}
+.kicker{font-size:10.5px;letter-spacing:.22em;color:#c8b189;text-transform:uppercase;margin-bottom:12px}
+h1{font-family:"Noto Serif SC",Georgia,serif;font-size:30px;font-weight:700;letter-spacing:.04em}
+.tagline{margin-top:12px;max-width:800px;color:#bac9db;font-size:13px;line-height:1.9}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;align-items:center;font-size:11px}
+.badge{padding:3px 10px;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.06)}
+.badge.solid{background:#c8a45c;border-color:#c8a45c;color:#0d1c30;font-weight:600}
+.live{background:#fff;border-bottom:1px solid var(--line)}
+.live .top{display:flex;align-items:center;gap:10px;padding:13px 24px 8px;font-size:11px;color:#6b7c93;flex-wrap:wrap}
+.dot{width:7px;height:7px;border-radius:50%;background:#1a6b4a;animation:p 2s infinite}
+@keyframes p{0%{box-shadow:0 0 0 0 rgba(26,107,74,.45)}70%{box-shadow:0 0 0 7px rgba(26,107,74,0)}100%{box-shadow:0 0 0 0 rgba(26,107,74,0)}}
+.auto{margin-left:auto;display:flex;align-items:center;gap:8px}
+.auto button{font:inherit;font-size:11px;padding:3px 10px;border:1px solid var(--line);background:#fff;color:#4a5c74;cursor:pointer}
+.qgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line)}
+.qcard{background:#fff;padding:13px 18px}
+.qcard .n{font-size:11.5px;color:#6b7c93;display:flex;gap:6px;align-items:center}
+.qcard .p{font-family:"Noto Serif SC",Georgia,serif;font-size:22px;line-height:1.3;margin-top:2px;font-variant-numeric:tabular-nums}
+.qcard .c{font-size:11.5px;font-variant-numeric:tabular-nums}
+.up{color:#b4232a}.down{color:#1a6b4a}.flat{color:#6b7c93}
+.section{padding:30px 0 0}
+.sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+h2{font-family:"Noto Serif SC",Georgia,serif;font-size:19px;font-weight:700}
+.sec-head em{font-style:normal;font-size:11.5px;color:#6b7c93}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:#fff;border:1px solid var(--line);padding:16px 18px 14px;display:flex;flex-direction:column;gap:4px}
+.card .tag{font-size:10px;letter-spacing:.1em;color:#8a6f34;text-transform:uppercase}
+.card .v{font-family:"Noto Serif SC",Georgia,serif;font-size:26px;line-height:1.2;font-variant-numeric:tabular-nums}
+.card .sub{font-size:11px;color:#8a94a6}
+.card .note{font-size:12px;color:#33475f;line-height:1.75;margin-top:6px}
+.card .chain{font-size:11.5px;color:#8a6f34;border-top:1px dashed #eee3cd;padding-top:8px;margin-top:auto}
+.maplist{background:#fff;border:1px solid var(--line)}
+.mrow{display:grid;grid-template-columns:150px 1fr 220px;gap:14px;padding:12px 16px;border-bottom:1px solid #eef2f7;font-size:12px}
+.mrow b{color:#12263f}.mrow .c{color:#8a6f34}.mrow:last-child{border-bottom:0}
+.cal{background:#fff;border:1px solid var(--line)}
+.crow{display:flex;gap:14px;padding:11px 16px;border-bottom:1px solid #eef2f7;font-size:12px;align-items:baseline}
+.crow:last-child{border-bottom:0}
+.crow .d{font:11px ui-monospace,Menlo,monospace;color:#8a6f34;white-space:nowrap}
+.pending{font-size:11.5px;color:#8a6f34;background:#fdfaf3;border:1px dashed #e2d3ae;padding:10px 14px;margin-top:12px}
+.note{font-size:11.5px;color:#8492a6;line-height:1.9;padding:22px 0 0}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}
+.tools a{font-size:11.5px;padding:8px 14px;border:1px solid var(--line);background:#fff}
+.sitefoot{border-top:1px solid var(--line);margin-top:32px;padding:20px 0 38px;font-size:11.5px;color:#8492a6}
+@media(max-width:900px){.qgrid{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:1fr}.mrow{grid-template-columns:1fr;gap:4px}}
+</style>
+</head>
+<body>
+<nav class="snav"><a class="brand" href="../index.html">工业地图</a><span class="sep">/</span><span>宏观仪表盘</span><span class="sp"></span><a href="../picks/">标的清单</a><a href="../reports/">每日报告</a><a href="../lessons/">复盘经验</a><span class="sep">|</span><a href="../versions/">历史版本</a></nav>
+
+<header class="hero"><div class="wrap">
+<div class="kicker">Macro Board · <span id="ver">v2026.12.01-3</span></div>
+<h1>先看宏观，再看链</h1>
+<p class="tagline">上面是实时价格（指数每 20 秒刷新），下面是月度景气与价格指标。宏观只回答一个问题：今天哪条链的叙事有数据支撑，哪条只能靠情绪。</p>
+<div class="meta-row"><span class="badge solid">20 秒自动刷新</span><span class="badge">口径：官方月度</span>
+<span class="badge">指标期 <span id="asof">—</span></span><span class="badge">更新 <span id="upd">—</span></span></div>
+</div></header>
+
+<div class="live">
+  <div class="top"><span class="dot"></span><span>实时行情</span><span style="font:10.5px ui-monospace,Menlo,monospace" id="ts">—</span>
+    <span class="auto"><span style="font:10.5px ui-monospace,Menlo,monospace" id="stamp">等待刷新</span><button id="toggle">暂停</button></span></div>
+  <div class="qgrid" id="quotes"><div class="qcard"><div class="n">加载中…</div></div></div>
+</div>
+
+<main class="wrap">
+<section class="section">
+  <div class="sec-head"><h2>月度指标</h2><em>最新已公布值；同比/环比按官方口径</em></div>
+  <div class="cards" id="metricCards"></div>
+  <div id="pendingBox"></div>
+</section>
+
+<section class="section">
+  <div class="sec-head"><h2>宏观 → 产业链传导</h2><em>指标只给方向，选股仍回到图谱的环节与个股</em></div>
+  <div class="maplist" id="mapList"></div>
+</section>
+
+<section class="section">
+  <div class="sec-head"><h2>未来两周日历</h2><em>数据公布与议息窗口，提前一天在早盘段提示</em></div>
+  <div class="cal" id="cal"></div>
+</section>
+
+<div class="tools">
+<a href="https://raw.githubusercontent.com/wingowen/IndustrialMap/main/daily/macro.json" target="_blank" rel="noopener">本页月度数据源 →</a>
+<a href="../reports/">每日观察报告 →</a>
+<a href="../lessons/">复盘经验库 →</a>
+</div>
+<p class="note">实时指数来自腾讯行情公开接口，页面直接拉取，不在仓库落盘；月度指标来自中经数据 / 国家统计局口径，标期为最新已公布月份。宏观判断不构成投资建议。</p>
+</main>
+
+<footer class="sitefoot"><div class="wrap">工业地图 · IndustrialMap · <a href="../index.html" style="color:#8a6f34">返回总入口</a> · 数据每日随任务更新 · 不构成投资建议</div></footer>
+
+<script>
+(function(){
+  const MACRO="https://raw.githubusercontent.com/wingowen/IndustrialMap/main/daily/macro.json";
+  const Q="https://qt.gtimg.cn/q=";
+  const IDX=[["sh000001","上证指数"],["sz399001","深证成指"],["sz399006","创业板指"],["sh000688","科创50"],
+             ["r_hkHSI","恒生指数"],["usDJI","道琼斯"],["usIXIC","纳斯达克"],["usINX","标普500"]];
+  const el=id=>document.getElementById(id);
+  const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+  const cls=v=>v>0?"up":(v<0?"down":"flat");
+  let on=true;
+
+  function parse(raw){const o={};raw.split(";").forEach(seg=>{const m=seg.match(/v_([A-Za-z0-9_]+)="([^"]*)"/);if(!m)return;
+    const f=m[2].split("~");o[m[1]]={price:+f[3],chg:+f[32],high:+f[33],low:+f[34]};});return o;}
+  async function load(){
+    try{
+      const r=await fetch(Q+IDX.map(x=>x[0]).join(","),{cache:"no-store"});
+      const q=parse(new TextDecoder("gbk").decode(await r.arrayBuffer()));
+      el("quotes").innerHTML=IDX.map(([k,label])=>{
+        const x=q[k];if(!x)return `<div class="qcard"><div class="n">${label}</div><div class="p">—</div></div>`;
+        const c=x.chg||0;
+        return `<div class="qcard"><div class="n">${esc(label)}<span style="font:10px ui-monospace,Menlo,monospace;color:#a7b3c2">${esc(k.startsWith("r_")?"HK":(k.startsWith("us")?"US":k.slice(2)))}</span></div>
+          <div class="p ${cls(c)}">${x.price?x.price.toFixed(2):"—"}</div>
+          <div class="c ${cls(c)}">${c>0?"+":""}${c.toFixed(2)}%</div></div>`;
+      }).join("");
+      const d=new Date();el("ts").textContent=d.toLocaleDateString("zh-CN")+" "+d.toTimeString().slice(0,8);
+      el("stamp").textContent="已刷新 "+d.toTimeString().slice(0,8)+" · 20s";
+    }catch(e){el("stamp").textContent="刷新失败："+e.message;}
+  }
+  el("toggle").onclick=()=>{on=!on;el("toggle").textContent=on?"暂停":"继续";if(on)load();};
+
+  fetch(MACRO+"?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(d=>{
+    el("ver").textContent=d.version||"—";
+    el("asof").textContent=(d.monthly&&d.monthly[0]&&d.monthly[0].period)||"—";
+    el("upd").textContent=(d.updated||"").slice(5,16).replace("T"," ");
+    el("metricCards").innerHTML=(d.monthly||[]).map(m=>{
+      const diff=(m.prev!=null&&m.value!=null)?(m.value-m.prev):null;
+      const dir=diff==null?"":(diff>0?"↑":(diff<0?"↓":"—"));
+      return `<div class="card"><div class="tag">${esc(m.key)} · ${esc(m.period)}</div>
+        <div class="v ${cls(diff)}">${esc(m.value)}<span style="font-size:14px;color:#8a94a6">${esc(m.unit||"")}</span>
+        <span style="font-size:12px;color:#8a94a6;margin-left:8px">${dir} 前值 ${esc(m.prev==null?"—":m.prev)}</span></div>
+        <div class="sub">${esc(m.name)}</div><div class="note">${esc(m.interpret)}</div>
+        <div class="chain">链上含义：${esc(m.chainRead)}</div></div>`;}).join("");
+    const pen=(d.pending||[]);
+    el("pendingBox").innerHTML=pen.length?`<div class="pending"><b>待核项</b>　${pen.map(p=>`${esc(p.name)}：${esc(p.reason)}`).join("；")}</div>`:"";
+    el("mapList").innerHTML=(d.monthly||[]).map(m=>`<div class="mrow"><b>${esc(m.name)} ${esc(m.value)}${esc(m.unit||"")}</b><div>${esc(m.interpret)}</div><div class="c">${esc(m.chainRead)}</div></div>`).join("");
+    el("cal").innerHTML=(d.calendar||[]).map(c=>`<div class="crow"><span class="d">${esc(c.date)}</span><span>${esc(c.event)}</span><span style="margin-left:auto;color:#8a94a6;font-size:11px">${esc(c.tag)}</span></div>`).join("");
+  }).catch(e=>{el("metricCards").innerHTML=`<div class="pending">月度数据读取失败：${esc(e.message)}</div>`;});
+
+  load();setInterval(()=>{if(on)load();},20000);
+})();
+</script>
+</body>
+</html>
