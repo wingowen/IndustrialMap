@@ -45,6 +45,8 @@ h2{font-family:"Noto Serif SC",Georgia,serif;font-size:19px;font-weight:700}
 .st-trig i{color:#b4232a;border-color:#e8c9c9;background:#fdf4f4}
 .st-hot i{color:#8a6f34;border-color:#e2d3ae;background:#fdfaf3}
 .st-dead i{color:#1a6b4a;border-color:#c7dcd4;background:#f4faf7}
+.st-near i{color:#4a5c74;border-color:#d7dee8;background:#f7f9fc}
+.st-warn i{color:#8a5a34;border-color:#e6d3bd;background:#fdf8f2}
 .up{color:#b4232a}.down{color:#1a6b4a}
 .dates{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
 .dchip{font-size:12px;padding:6px 12px;border:1px solid var(--line);background:#fff;color:#4a5c74;cursor:pointer}
@@ -191,8 +193,12 @@ h2{font-family:"Noto Serif SC",Georgia,serif;font-size:19px;font-weight:700}
 
   function parse(raw){const o={};raw.split(";").forEach(seg=>{const m=seg.match(/v_([A-Za-z0-9_]+)="([^"]*)"/);if(!m)return;
     const f=m[2].split("~");o[m[1]]={price:+f[3],chg:+f[32],amount:+(f[37]||0)/10000};});return o;}
-  function st(x){if(!x.trigger)return["wait","无触发价"];if(x.falsify&&x.price<=x.falsify)return["dead","已破失效"];
+  const BAND=0.03; // 点位容差带，见 daily/strategy.md §4.1
+  function st(x){if(!x.trigger)return["wait","无触发价"];
+    if(x.falsify&&x.price<x.falsify*(1-BAND))return["dead","已破失效"];
+    if(x.falsify&&x.price<=x.falsify)return["warn","破线警戒"];
     if(x.price>=x.trigger)return[(x.noChase&&x.price>=x.noChase)?"hot":"trig",(x.noChase&&x.price>=x.noChase)?"超不追高":"已触发"];
+    if(x.price>=x.trigger*(1-BAND))return["near","贴近触发"];
     return["wait","待触发"];}
   function render(q){Q0=q;
     const list=showAll?pool:(pool.filter(s=>trig[s.code]).length?pool.filter(s=>trig[s.code]):pool.slice(0,6));

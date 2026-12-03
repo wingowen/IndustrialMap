@@ -7,7 +7,8 @@
   python3 tools/intraday_monitor.py --email    # 有触发事件时发邮件（需 daily/alert.json 填收件人）
 
 数据源：腾讯 qt.gtimg.cn（GBK，CORS 开放，页面也可直接复用）。
-状态：wait 待触发 / trig 已触发 / hot 超不追高 / dead 已破失效
+状态：wait 待触发 / near 贴近触发 / trig 已触发 / hot 超不追高 / warn 破线警戒 / dead 已破失效
+定位容差：BAND=±3%（策略 §4.1，来自 wencai 回测，3% 是期望拐点），带内状态不报警、不判死。
 """
 import argparse
 import json
@@ -21,6 +22,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DAILY = os.path.join(ROOT, "daily")
 CST = timezone(timedelta(hours=8))
 QURL = "https://qt.gtimg.cn/q="
+BAND = 0.03  # 点位容差带：触发价 ×(1-BAND) 起算「贴近触发」，失效价 ×(1-BAND) 以下才判死
 
 
 def load(name, default=None):
@@ -100,16 +102,27 @@ def trigger_map(reports):
     return tmap, day["date"]
 
 
-def state_of(price, t):
+def state_of(price, t, band=BAND):
+    """带容差的状态判定：见 daily/strategy.md §4.1。
+
+    near：进入触发价 ×(1-band) 到触发价之间，只记录、不判死；
+    warn：跌破失效价但在失效价 ×(1-band) 之上，只记录；
+    dead：跌破失效价 ×(1-band)，才算真失效。
+    """
     if not t or t.get("trigger") is None:
         return "wait", "无触发价"
     trig, no, fal = t["trigger"], t.get("noChase"), t.get("falsify")
-    if fal is not None and price <= fal:
-        return "dead", "已破失效"
+    if fal is not None:
+        if price < fal * (1 - band):
+            return "dead", "已破失效"
+        if price <= fal:
+            return "warn", "破线警戒"
     if price >= trig:
         if no is not None and price >= no:
             return "hot", "超不追高"
         return "trig", "已触发"
+    if price >= trig * (1 - band):
+        return "near", "贴近触发"
     return "wait", "待触发"
 
 
@@ -157,10 +170,13 @@ def main():
                "price": q["price"], "prev": q["prev"], "chg": q["chg"], "high": q["high"], "low": q["low"],
                "amount": q["amount"], "trigger": t.get("trigger"), "noChase": t.get("noChase"),
                "falsify": t.get("falsify"), "state": st, "label": label,
+               "band": BAND,
+               "triggerLow": round(t["trigger"] * (1 - BAND), 2) if t.get("trigger") else None,
+               "deadLine": round(t["falsify"] * (1 - BAND), 2) if t.get("falsify") else None,
                "dist": round((q["price"] - t["trigger"]) / t["trigger"] * 100, 2) if t.get("trigger") else None}
         rows.append(row)
         old = prev_states.get(s["code"])
-        if old and old != st and st in ("trig", "hot", "dead"):
+        if old and old != st and st in ("trig", "hot", "warn", "dead"):
             alerts.append({"ts": now.strftime("%Y-%m-%d %H:%M:%S"), "code": s["code"], "name": s["name"],
                            "chain": s.get("chain"), "from": old, "to": st, "price": q["price"], "chg": q["chg"],
                            "trigger": t.get("trigger"), "falsify": t.get("falsify"),
