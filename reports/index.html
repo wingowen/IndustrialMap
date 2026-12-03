@@ -78,6 +78,21 @@ h2{font-family:"Noto Serif SC",Georgia,serif;font-size:19px;font-weight:700}
 .tools a{font-size:11.5px;padding:8px 14px;border:1px solid var(--line);background:#fff}
 .note{font-size:11.5px;color:#8492a6;padding:20px 0 0}
 .sitefoot{border-top:1px solid var(--line);margin-top:30px;padding:20px 0 38px;font-size:11.5px;color:#8492a6}
+.mstrip{border:1px solid var(--line);background:#fff}
+.mbar{display:flex;align-items:center;gap:10px;padding:9px 14px;border-bottom:1px solid var(--line);font-size:11px;color:#6b7c93;flex-wrap:wrap}
+.mbar .dot{width:7px;height:7px;border-radius:50%;background:#c8a45c}
+.mbar .sp{margin-left:auto}
+.mrow{display:grid;grid-template-columns:40px 1fr 104px;gap:12px;padding:11px 14px;border-bottom:1px solid #eef2f7;font-size:11.5px;line-height:1.75}
+.mrow:last-child{border-bottom:0}
+.tier{font:10px ui-monospace,Menlo,monospace;text-align:center;padding:2px 0;height:19px;border:1px solid #dde3ea;background:#f2f4f7;color:#6b7c93}
+.tier.A{background:#0d1c30;border-color:#0d1c30;color:#fff}
+.tier.B{background:#fdfaf3;border-color:#e2d3ae;color:#8a6f34}
+.mrow .ttl b{display:block;color:#12263f;font-size:12.5px;line-height:1.6}
+.mrow .ttl a:hover{color:#8a6f34}
+.mrow .meta{color:#8a94a6;font-size:10.5px;margin-top:3px}
+.mrow .cl{color:#4a5c74;margin-top:4px}
+.mrow .rt{text-align:right;font-size:10.5px;color:#6b7c93;line-height:1.7}
+.mrow .rt .h{display:block;color:#8a6f34}
 @media(max-width:980px){.sessions{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}h1{font-size:26px}}
 </style>
 </head>
@@ -113,6 +128,15 @@ h2{font-family:"Noto Serif SC",Georgia,serif;font-size:19px;font-weight:700}
 <div class="sec-head"><h2>按日期查看</h2><em>默认最新一天；早、中、晚三段并排，缺段显示「待生成」</em></div>
 <div class="dates" id="dates"></div>
 <div class="sessions" id="sessions"></div>
+</section>
+
+<section class="section">
+<div class="sec-head"><h2>信息源 · 媒体舆情</h2><em>A 权威可作催化证据（≤8 分，海外映射 ≤12 分）；B 只作线索（≤3 分）；C 自媒体 0 分，只读情绪</em></div>
+<div class="mstrip">
+  <div class="mbar"><span class="dot"></span><span>媒体层</span><span id="mDate" style="font:10.5px ui-monospace,Menlo,monospace">—</span>
+  <span class="sp"></span><span id="mCover">—</span><a href="https://github.com/wingowen/IndustrialMap/blob/main/daily/media.json" target="_blank" rel="noopener" style="color:#8a6f34">原始数据 →</a></div>
+  <div id="mList"><div class="mrow"><span class="tier C">…</span><div class="ttl">加载中…</div><div class="rt">—</div></div></div>
+</div>
 </section>
 
 <div class="tools">
@@ -229,6 +253,28 @@ h2{font-family:"Noto Serif SC",Georgia,serif;font-size:19px;font-weight:700}
   el("liveMore").onclick=()=>{showAll=!showAll;el("liveMore").textContent=showAll?"只看今日标的":("显示全部 "+pool.length+" 只");if(Q0)render(Q0);};
   setInterval(()=>{if(on)tick();},20000);
   setInterval(()=>{fetch(REP+"?t="+Date.now()).then(r=>r.json()).then(buildTrig).catch(()=>{});},60000);
+})();
+
+</script>
+<script>
+(function(){
+  const RAW="https://raw.githubusercontent.com/wingowen/IndustrialMap/main/daily/media.json";
+  const el=id=>document.getElementById(id);
+  const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+  const T={A:"A 权威",B:"B 线索",C:"C 情绪"};
+  fetch(RAW+"?t="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json();})
+  .then(d=>{
+    el("mDate").textContent=d.date||"—";
+    el("mCover").textContent=(d.coverage||"")+(d.merged?`，合并 ${d.merged} 篇`: "");
+    const it=(d.items||[]).slice().sort((a,b)=>("ABC".indexOf(a.tier)-"ABC".indexOf(b.tier))||((b.heat||0)-(a.heat||0)));
+    el("mList").innerHTML=it.length?it.map(x=>`<div class="mrow">
+      <span class="tier ${esc(x.tier)}">${esc(T[x.tier]||x.tier)}</span>
+      <div class="ttl"><b><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a></b>
+        <div class="meta">${esc(x.source)} · ${esc(x.time)}${x.crossCheck?" · 已交叉验证":""}</div>
+        <div class="cl">${esc(x.claim||"")}</div></div>
+      <div class="rt">${esc(x.chain)}<span class="h">热度 ${esc(x.heat)}/3</span>${esc((x.codes||[]).join("·")||"链跟踪")}</div>
+    </div>`).join(""):`<div class="mrow"><span class="tier C">—</span><div class="ttl">今日无入库条目</div><div class="rt">—</div></div>`;
+  }).catch(e=>{el("mList").innerHTML=`<div class="mrow"><span class="tier C">!</span><div class="ttl">媒体层读取失败：${esc(e.message)}</div><div class="rt">—</div></div>`;});
 })();
 </script>
 </body>
