@@ -1,0 +1,53 @@
+name: reports-upsert
+on:
+  push:
+    paths:
+      - daily/_inbox/**
+permissions:
+  contents: write
+jobs:
+  upsert:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Upsert reports.json
+        run: |
+          python3 - <<'PY'
+          import glob, json, copy
+          p = "daily/reports.json"
+          base = json.load(open(p))
+          new = copy.deepcopy(base)
+          for f in sorted(glob.glob("daily/_inbox/*.json")):
+              inc = json.load(open(f))
+              d = inc["date"]
+              idx = None
+              for i, x in enumerate(new["days"]):
+                  if x.get("date") == d:
+                      idx = i
+              sess = inc.get("session")
+              data = inc.get("sessionData")
+              if idx is None:
+                  day = {"date": d, "version": inc.get("version"), "sessions": {}, "disposition": inc.get("disposition", []), "avoid": inc.get("avoid", [])}
+                  if sess and data:
+                      day["sessions"][sess] = data
+                  new["days"].insert(0, day)
+              else:
+                  if sess and data:
+                      new["days"][idx].setdefault("sessions", {})[sess] = data
+                  if "disposition" in inc:
+                      new["days"][idx]["disposition"] = inc["disposition"]
+                  if "avoid" in inc:
+                      new["days"][idx]["avoid"] = inc["avoid"]
+              if inc.get("updated"):
+                  new["updated"] = inc["updated"]
+          s = json.dumps(new, ensure_ascii=True, separators=(",", ":")) + "\n"
+          open(p, "w").write(s)
+          print("bytes", len(s))
+          PY
+      - name: Commit
+        run: |
+          git config user.name "Wingo"
+          git config user.email "1318263468@qq.com"
+          git add daily/reports.json
+          git commit -m "chore(reports): upsert session" || exit 0
+          git push || true
