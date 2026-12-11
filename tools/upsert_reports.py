@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """把 daily/_inbox/reports-*.json 的最新一段 upsert 进 daily/reports.json。
 
-inbox 两种模式：
+inbox 支持三种写法：
+0) {"inbox_b64": "<base64 的完整 inbox JSON>"} —— 规避引号转义，优先。
 1) content_url：下载整份 reports.json，校验天数与 md5 后直接覆盖（大文件用）。
 2) payload：本地增量 upsert 单段（小文件用）。
 
@@ -9,6 +10,7 @@ inbox 两种模式：
 或    {content_url, expect_days, expect_md5, updated}
 只改本次段与本日 day 项，其他日期与其他段一律不动。
 """
+import base64
 import glob
 import hashlib
 import json
@@ -33,6 +35,9 @@ def main():
         print("no inbox file, skip")
         return
     inbox = json.load(open(files[-1], encoding="utf-8"))
+    if inbox.get("inbox_b64"):
+        inbox = json.loads(base64.b64decode(inbox["inbox_b64"]).decode("utf-8"))
+        print("inbox decoded:", inbox.get("date"), inbox.get("session"))
 
     if inbox.get("content_url"):
         raw = urllib.request.urlopen(inbox["content_url"], timeout=60).read()
@@ -65,9 +70,10 @@ def main():
     d["updated"] = inbox["updated"]
     txt = write(d)
     chk = json.load(open(REPORTS, encoding="utf-8"))
-    assert chk["days"][0]["sessions"][sess] == payload
+    day_chk = next(x for x in chk["days"] if x["date"] == date)
+    assert day_chk["sessions"][sess] == payload
     print("upsert ok", len(txt.encode("utf-8")), "bytes; days", len(d["days"]),
-          "; sessions", list(chk["days"][0]["sessions"].keys()))
+          "; sessions", list(day_chk["sessions"].keys()))
 
 
 if __name__ == "__main__":
