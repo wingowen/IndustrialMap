@@ -1,0 +1,38 @@
+name: live-refresh
+
+on:
+  push:
+    paths:
+      - 'daily/_inbox/live-*.json'
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: run monitor
+        run: python3 tools/intraday_monitor.py --quiet
+
+      - name: compact live.json
+        run: |
+          python3 - <<'PY'
+          import json
+          p = "daily/live.json"
+          d = json.load(open(p, encoding="utf-8"))
+          t = json.dumps(d, ensure_ascii=True, separators=(",", ":"))
+          open(p, "w", encoding="utf-8").write(t)
+          print("compact", len(t.encode("utf-8")), "bytes", d.get("updated"))
+          PY
+
+      - name: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add daily/live.json
+          git commit -m "bot: refresh live.json [skip ci]" || echo "nothing to commit"
+          git push
