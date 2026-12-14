@@ -1,0 +1,61 @@
+name: evening-upsert
+
+on:
+  push:
+    paths:
+      - 'daily/_inbox/evening-*.json'
+
+permissions:
+  contents: write
+
+jobs:
+  upsert:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: fetch payload
+        run: curl -fsSL -o /tmp/pl.json "https://aka.doubaocdn.com/s/59iUGeXjZA"
+
+      - name: upsert evening + ledger
+        run: |
+          python3 - <<'PY'
+          import json
+
+          p = "daily/reports.json"
+          d = json.load(open(p, encoding="utf-8"))
+          pl = json.load(open("/tmp/pl.json", encoding="utf-8"))
+
+          day = None
+          for x in d["days"]:
+              if x["date"] == pl["date"]:
+                  day = x
+                  break
+          if day is None:
+              day = {"date": pl["date"], "version": d["version"], "sessions": {},
+                     "disposition": [], "avoid": []}
+              d["days"].insert(0, day)
+
+          day["sessions"]["evening"] = pl["segment"]
+          d["updated"] = pl["segment"]["generated"]
+          open(p, "w", encoding="utf-8").write(json.dumps(d, ensure_ascii=True, separators=(",", ":")) + "\n")
+
+          lp = "daily/ledger.csv"
+          lines = open(lp, encoding="utf-8").read().splitlines()
+          exist = {tuple(l.split(",")[:3]) for l in lines[1:] if len(l.split(",")) >= 3}
+          add = [r for r in pl["ledger"] if tuple(r.split(",")[:3]) not in exist]
+          if add:
+              with open(lp, "a", encoding="utf-8") as f:
+                  for r in add:
+                      f.write(r + "\n")
+          print("added", len(add), "days", len(d["days"]), "sessions", list(day["sessions"].keys()))
+          PY
+
+      - name: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add daily/reports.json daily/ledger.csv
+          git commit -m "bot: evening 2026-12-14 [skip ci]" || echo "nothing to commit"
+          git push
