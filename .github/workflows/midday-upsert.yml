@@ -14,10 +14,9 @@ jobs:
           fetch-depth: 0
       - name: Upsert midday segment
         run: |
-          curl -fsSL "https://aka.doubaocdn.com/s/VQMBNbITkM" -o /tmp/seg.json
           python3 - <<'PY'
           import json
-          seg = json.load(open('/tmp/seg.json'))
+          seg = json.load(open('daily/_inbox/midday-20261215.json'))
           p = 'daily/reports.json'
           d = json.load(open(p))
           day = next(x for x in d['days'] if x['date'] == seg['date'])
@@ -25,7 +24,7 @@ jobs:
           d['updated'] = seg['segment']['generated']
           out = json.dumps(d, ensure_ascii=True, separators=(',', ':')) + "\n"
           open(p, 'w').write(out)
-          print('bytes', len(out.encode()))
+          print('bytes', len(out.encode()), 'sessions', list(day['sessions'].keys()))
           PY
       - name: Commit
         run: |
