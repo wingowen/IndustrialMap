@@ -1,0 +1,58 @@
+name: morning-upsert
+
+on:
+  push:
+    paths:
+      - 'daily/_inbox/morning-*.json'
+
+permissions:
+  contents: write
+
+jobs:
+  upsert:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: fetch payload
+        run: curl -fsSL -o /tmp/pl.json "https://aka.doubaocdn.com/s/ZJlv8uGClI"
+
+      - name: upsert morning
+        run: |
+          python3 - <<'PY'
+          import json
+
+          p = "daily/reports.json"
+          d = json.load(open(p, encoding="utf-8"))
+          pl = json.load(open("/tmp/pl.json", encoding="utf-8"))
+
+          day = None
+          for x in d["days"]:
+              if x["date"] == pl["date"]:
+                  day = x
+                  break
+          if day is None:
+              day = {"date": pl["date"], "version": d["version"], "sessions": {},
+                     "disposition": [], "avoid": []}
+              d["days"].insert(0, day)
+
+          day["sessions"]["morning"] = pl["segment"]
+          if pl.get("disposition"):
+              day["disposition"] = pl["disposition"]
+          if pl.get("avoid"):
+              day["avoid"] = pl["avoid"]
+          d["updated"] = pl["segment"]["generated"]
+
+          open(p, "w", encoding="utf-8").write(
+              json.dumps(d, ensure_ascii=True, separators=(",", ":")) + "\n")
+          print("days", len(d["days"]), "sessions", list(day["sessions"].keys()), "list", len(pl["segment"]["list"]))
+          PY
+
+      - name: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add daily/reports.json
+          git commit -m "bot: morning 2026-12-15 [skip ci]" || echo "nothing to commit"
+          git push
