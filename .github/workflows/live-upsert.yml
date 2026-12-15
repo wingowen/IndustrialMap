@@ -1,0 +1,26 @@
+name: live-upsert
+on:
+  push:
+    paths:
+      - "daily/_inbox/live-20261215-0946.json"
+permissions:
+  contents: write
+jobs:
+  upsert:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Download payload
+        run: |
+          curl -fsSL "https://aka.doubaocdn.com/s/5HDNHMoOhr" -o daily/live.json
+          wc -c daily/live.json
+          md5sum daily/live.json
+      - name: Commit
+        run: |
+          git config user.name "wingo-bot"
+          git config user.email "bot@wingo.local"
+          git add daily/live.json
+          git commit -m "bot: live 2026-12-15 09:46 [skip ci]" || echo "no change"
+          git push
