@@ -1,0 +1,29 @@
+name: mid-upsert
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/mid-upsert.yml"
+permissions:
+  contents: write
+jobs:
+  up:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch
+        run: |
+          set -e
+          curl -fsSL --retry 3 --retry-delay 3 -A "Mozilla/5.0" -o /tmp/reports.json https://aka.doubaocdn.com/s/O09VzzH7j7
+      - name: Verify
+        run: |
+          set -e
+          echo "aca9771a04581027639e828b78729925  /tmp/reports.json" | md5sum -c -
+      - name: Commit
+        run: |
+          cp /tmp/reports.json daily/reports.json
+          git config user.name "wingo-bot"
+          git config user.email "bot@wingo.local"
+          git add daily/reports.json
+          git commit -m "bot: reports 2026-12-17 midday [skip ci]" || echo "no change"
+          git push
