@@ -1,0 +1,29 @@
+name: moring-upsert
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/morning-upsert.yml"
+permissions:
+  contents: write
+jobs:
+  up:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch
+        run: |
+          set -e
+          curl -fsSL --retry 3 -A "Mozilla/5.0" -o /tmp/reports.json https://aka.doubaocdn.com/s/pnpY4rMsH5
+      - name: Verify
+        run: |
+          set -e
+          echo "6303538a3b494e89c1b24d89e5db44e3  /tmp/reports.json" | md5sum -c -
+      - name: Commit
+        run: |
+          cp /tmp/reports.json daily/reports.json
+          git config user.name "wingo-bot"
+          git config user.email "bot@wingo.local"
+          git add daily/reports.json
+          git commit -m "bot: reports 12-18 morning [skip ci]" || echo "no change"
+          git push
