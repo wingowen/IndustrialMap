@@ -1,0 +1,29 @@
+name: live-upsert
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/live-upsert.yml"
+permissions:
+  contents: write
+jobs:
+  up:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch
+        run: |
+          set -e
+          curl -fsSL --retry 3 -A "Mozilla/5.0" -o /tmp/live.json https://aka.doubaocdn.com/s/Y1w6zDv7U9
+      - name: Verify
+        run: |
+          set -e
+          echo "d62b51c1926fc895a39b24e6d8b2b332  /tmp/live.json" | md5sum -c -
+      - name: Commit
+        run: |
+          cp /tmp/live.json daily/live.json
+          git config user.name "wingo-bot"
+          git config user.email "bot@wingo.local"
+          git add daily/live.json
+          git commit -m "bot: live 12-18 11:45 slot [skip ci]" || echo "no change"
+          git push
