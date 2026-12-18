@@ -1,4 +1,5 @@
-name: moring-upsert
+# trigger 1
+name: morning-upsert
 on:
   workflow_dispatch:
   push:
