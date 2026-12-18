@@ -1,0 +1,32 @@
+name: evening-upsert
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/evening-upsert.yml"
+permissions:
+  contents: write
+jobs:
+  up:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch
+        run: |
+          set -e
+          curl -fsSL --retry 3 -A "Mozilla/5.0" -o /tmp/reports.json https://aka.doubaocdn.com/s/8aBwu1M0Ub
+          curl -fsSL --retry 3 -A "Mozilla/5.0" -o /tmp/ledger.csv https://aka.doubaocdn.com/s/qOga2Pqdan
+      - name: Verify
+        run: |
+          set -e
+          echo "68fd00f0d08bee3eccfe15ecce5bbc1b  /tmp/reports.json" | md5sum -c -
+          echo "8355c7c645ebb0da9feff554212d15f8  /tmp/ledger.csv" | md5sum -c -
+      - name: Commit
+        run: |
+          cp /tmp/reports.json daily/reports.json
+          cp /tmp/ledger.csv daily/ledger.csv
+          git config user.name "wingo-bot"
+          git config user.email "bot@wingo.local"
+          git add daily/reports.json daily/ledger.csv
+          git commit -m "bot: reports 2026-12-18 evening + ledger [skip ci]" || echo "no change"
+          git push
