@@ -1,0 +1,32 @@
+name: lessons-upsert
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/lessons-upsert.yml"
+permissions:
+  contents: write
+jobs:
+  up:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch
+        run: |
+          set -e
+          curl -fsSL --retry 3 -A "Mozilla/5.0" -o /tmp/lessons.json https://aka.doubaocdn.com/s/jaLKodLIp9
+          curl -fsSL --retry 3 -A "Mozilla/5.0" -o /tmp/lessons.md https://aka.doubaocdn.com/s/4JK5W3S8jr
+      - name: Verify
+        run: |
+          set -e
+          echo "f36d99d3d8783ea9dc510449e5880b1c  /tmp/lessons.json" | md5sum -c -
+          echo "9a605954e9845f834c09a9ad6110392e  /tmp/lessons.md" | md5sum -c -
+      - name: Commit
+        run: |
+          cp /tmp/lessons.json daily/lessons.json
+          cp /tmp/lessons.md daily/lessons.md
+          git config user.name "wingo-bot"
+          git config user.email "bot@wingo.local"
+          git add daily/lessons.json daily/lessons.md
+          git commit -m "bot: lessons 32 条（新增 L20261218-01/02） [skip ci]" || echo "no change"
+          git push
