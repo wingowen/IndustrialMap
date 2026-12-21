@@ -1,9 +1,9 @@
 name: lessons-upsert
-# trigger bump 3
 on:
   workflow_dispatch:
   push:
     paths:
+      - "daily/_inbox/lessons_add_1221.json"
       - ".github/workflows/lessons-upsert.yml"
 permissions:
   contents: write
@@ -15,26 +15,47 @@ jobs:
         with:
           ref: main
           fetch-depth: 0
-      - name: Fetch
+      - name: Merge
         run: |
           set -e
-          curl -fsSL --retry 3 -A "Mozilla/5.0" -o /tmp/lessons.json https://aka.doubaocdn.com/s/Epqk242DD4
-          curl -fsSL --retry 3 -A "Mozilla/5.0" -o /tmp/lessons.md https://aka.doubaocdn.com/s/zGLlm84SBW
-      - name: Verify
-        run: |
-          set -e
-          ls -l /tmp/lessons.json /tmp/lessons.md
-          echo "87f7598c7a653c3dc0ef03247ebbd7a8  /tmp/lessons.json" | md5sum -c -
-          echo "d8884864a425db74c0b01023bb092951  /tmp/lessons.md" | md5sum -c -
+          python3 - <<'PY'
+          import json
+          add = json.load(open('daily/_inbox/lessons_add_1221.json', encoding='utf-8'))
+          d = json.load(open('daily/lessons.json', encoding='utf-8'))
+          ids = {e['id'] for e in d['entries']}
+          new = [e for e in add['entries'] if e['id'] not in ids]
+          d['entries'] = new + d['entries']
+          d['updated'] = add['updated']
+          out = json.dumps(d, ensure_ascii=False, separators=(',', ':'))
+          open('daily/lessons.json', 'w', encoding='utf-8').write(out)
+
+          md = open('daily/lessons.md', encoding='utf-8').read()
+          blocks = ''
+          for e in new:
+              head = "## %s · %s" % (e['date'], e['stage'])
+              if head in md:
+                  continue
+              blocks += "## %s · %s · %s\n\n- 看到：%s\n- 规则：%s\n\n" % (
+                  e['date'], e['stage'], e['title'], e['insight'], e['rule'])
+          anchor = '---\n\n## '
+          assert md.count(anchor) == 1
+          md = md.replace(anchor, '---\n\n' + blocks + '## ', 1)
+          open('daily/lessons.md', 'w', encoding='utf-8').write(md)
+
+          import hashlib
+          for p in ('daily/lessons.json', 'daily/lessons.md'):
+              b = open(p, 'rb').read()
+              print(p, len(b), hashlib.md5(b).hexdigest())
+          print('entries', len(d['entries']))
+          PY
       - name: Commit
         run: |
           set -e
           git checkout -B main
-          cp /tmp/lessons.json daily/lessons.json
-          cp /tmp/lessons.md daily/lessons.md
           git config user.name "wingo-bot"
           git config user.email "bot@wingo.local"
           git add daily/lessons.json daily/lessons.md
+          git rm -q daily/_inbox/lessons_add_1221.json
           git commit -m "bot: lessons 2026-12-21 (34 entries) [skip ci]"
           git push origin main
           git log --oneline -1
