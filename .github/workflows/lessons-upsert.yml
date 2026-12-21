@@ -1,5 +1,5 @@
 name: lessons-upsert
-# trigger bump 2
+# trigger bump 3
 on:
   workflow_dispatch:
   push:
@@ -12,6 +12,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
       - name: Fetch
         run: |
           set -e
@@ -20,14 +23,18 @@ jobs:
       - name: Verify
         run: |
           set -e
+          ls -l /tmp/lessons.json /tmp/lessons.md
           echo "87f7598c7a653c3dc0ef03247ebbd7a8  /tmp/lessons.json" | md5sum -c -
           echo "d8884864a425db74c0b01023bb092951  /tmp/lessons.md" | md5sum -c -
       - name: Commit
         run: |
+          set -e
+          git checkout -B main
           cp /tmp/lessons.json daily/lessons.json
           cp /tmp/lessons.md daily/lessons.md
           git config user.name "wingo-bot"
           git config user.email "bot@wingo.local"
           git add daily/lessons.json daily/lessons.md
-          git commit -m "bot: lessons 2026-12-21 (34 entries) [skip ci]" || echo "no change"
-          git push
+          git commit -m "bot: lessons 2026-12-21 (34 entries) [skip ci]"
+          git push origin main
+          git log --oneline -1
