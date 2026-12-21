@@ -1,0 +1,54 @@
+name: live-apply
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "daily/_inbox/live_patch_1221_0945.json"
+      - ".github/workflows/live-apply.yml"
+permissions:
+  contents: write
+jobs:
+  ap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Apply
+        run: |
+          set -e
+          python3 - <<'PY'
+          import json, hashlib, sys
+          old = json.load(open('daily/live.json', encoding='utf-8'))
+          patch = json.load(open('daily/_inbox/live_patch_1221_0945.json', encoding='utf-8'))
+          for k in ('updated', 'source', 'pricesAsOf', 'coverage', 'missing'):
+              old[k] = patch[k]
+          by = {q['code']: q for q in patch['quotes']}
+          assert len(by) == 15, len(by)
+          for q in old['quotes']:
+              p = by[q['code']]
+              for k, v in p.items():
+                  if k != 'code':
+                      q[k] = v
+          out = json.dumps(old, ensure_ascii=False, indent=2)
+          b = out.encode()
+          md5 = hashlib.md5(b).hexdigest()
+          print(len(b), md5)
+          exp = '2843eb5152bf507007dc8a6f911dba25'
+          if md5 != exp:
+              print('MD5 MISMATCH expected', exp)
+              sys.exit(1)
+          open('daily/live.json', 'w', encoding='utf-8').write(out)
+          PY
+      - name: Commit
+        run: |
+          set -e
+          git checkout -B main
+          git config user.name "wingo-bot"
+          git config user.email "bot@wingo.local"
+          git add daily/live.json
+          git rm -q daily/_inbox/live_patch_1221_0945.json
+          git commit -m "bot: live snapshot 2026-12-21 09:45 [skip ci]"
+          git push origin main
+          git log --oneline -1
