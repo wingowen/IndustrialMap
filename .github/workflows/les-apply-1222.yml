@@ -1,0 +1,57 @@
+name: lessons-apply-1222
+on:
+  push:
+    paths:
+      - 'daily/_inbox/les_1222.json'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Apply
+        run: |
+          set -e
+          python3 - <<'PY'
+          import json, hashlib
+          box = json.load(open('daily/_inbox/les_1222.json', encoding='utf-8'))
+          lp = 'daily/lessons.json'
+          d = json.load(open(lp, encoding='utf-8'))
+          old = d['entries']
+          assert len(old) == 34, len(old)
+          assert old[0]['id'] == 'L20261221-01'
+          d['entries'] = box['entries'] + old
+          d['updated'] = box['updated']
+          assert d['entries'][0]['id'] == 'L20261222-01'
+          b = json.dumps(d, ensure_ascii=False, separators=(',', ':')).encode('utf-8')
+          h = hashlib.md5(b).hexdigest()
+          assert h == box['expect']['lessons_json'], (h, box['expect']['lessons_json'])
+          open(lp, 'wb').write(b)
+          mp = 'daily/lessons.md'
+          m = open(mp, encoding='utf-8').read()
+          sep = '---\n\n'
+          i = m.index(sep) + len(sep)
+          nm = m[:i] + box['md'] + m[i:]
+          mb = nm.encode('utf-8')
+          hm = hashlib.md5(mb).hexdigest()
+          assert hm == box['expect']['lessons_md'], (hm, box['expect']['lessons_md'])
+          assert nm.count('\n## ') == 36, nm.count('\n## ')
+          open(mp, 'wb').write(mb)
+          print('ok', len(b), h, len(mb), hm)
+          PY
+      - name: Commit
+        run: |
+          set -e
+          git config user.name 'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git checkout -B main
+          git add daily/lessons.json daily/lessons.md
+          git commit -m 'bot: lessons 36 条 2026-12-22 盘前复盘 [skip ci]'
+          git rm -q daily/_inbox/les_1222.json
+          git commit -m 'chore: rm les_1222 inbox [skip ci]'
+          git push origin main
