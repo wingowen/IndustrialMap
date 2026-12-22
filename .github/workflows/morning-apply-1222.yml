@@ -1,0 +1,66 @@
+name: morning-1222
+on:
+  push:
+    paths:
+      - 'daily/_inbox/m_1222_c.json'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Apply
+        run: |
+          set -e
+          python3 - <<'PY'
+          import json, hashlib
+          EXPM = 'c1ac1b8ea32819856fb7516defd2e9b8'
+          a = json.load(open('daily/_inbox/m_1222_a.json', encoding='utf-8'))
+          b = json.load(open('daily/_inbox/m_1222_b.json', encoding='utf-8'))
+          c = json.load(open('daily/_inbox/m_1222_c.json', encoding='utf-8'))
+          seg = dict(a)
+          seg.update(b)
+          seg.update(c)
+          rp = 'daily/reports.json'
+          r = json.load(open(rp, encoding='utf-8'))
+          old = r['days']
+          hist_before = json.dumps([d for d in old if d['date'] != '2026-12-22'], ensure_ascii=False, sort_keys=True)
+          if old[0]['date'] == '2026-12-22':
+              old[0]['sessions']['morning'] = seg
+          else:
+              old.insert(0, {'date': '2026-12-22', 'version': r['version'], 'sessions': {'morning': seg}, 'disposition': [], 'avoid': []})
+          r['updated'] = seg['generated']
+          hist_after = json.dumps([d for d in r['days'] if d['date'] != '2026-12-22'], ensure_ascii=False, sort_keys=True)
+          assert hist_before == hist_after
+          assert len(r['days']) == 16, len(r['days'])
+          bb = json.dumps(r, ensure_ascii=True, separators=(',', ':')).encode('utf-8') + b'\n'
+          h = hashlib.md5(bb).hexdigest()
+          if h != EXPM:
+              open('daily/_diag.txt', 'w', encoding='utf-8').write('FAIL m=' + h + ' expect ' + EXPM + ' len=' + str(len(bb)) + '\n')
+          else:
+              open(rp, 'wb').write(bb)
+              print('ok', len(bb), h)
+          PY
+      - name: Commit
+        run: |
+          set -e
+          git config user.name 'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git checkout -B main
+          if [ -f daily/_diag.txt ]; then
+            git add daily/_diag.txt
+            git rm -q daily/_inbox/m_1222_a.json daily/_inbox/m_1222_b.json daily/_inbox/m_1222_c.json
+            git commit -m 'bot: morning 1222 校验失败 写入诊断 [skip ci]'
+            git push origin main
+            exit 0
+          fi
+          git add daily/reports.json
+          git commit -m 'bot: reports morning 2026-12-22 [skip ci]'
+          git rm -q daily/_inbox/m_1222_a.json daily/_inbox/m_1222_b.json daily/_inbox/m_1222_c.json
+          git commit -m 'chore: rm m_1222 inbox [skip ci]'
+          git push origin main
